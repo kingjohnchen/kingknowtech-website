@@ -1,0 +1,113 @@
+<svg viewBox="0 0 680 540" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <style>
+    .layer-label{font-size:11px;fill:#555;font-weight:bold}
+    .node-text{font-size:10px;fill:#fff;text-anchor:middle;font-weight:500}
+    .ttl{font-size:15px;font-weight:bold;fill:#333;text-anchor:middle}
+    .sub{font-size:10px;fill:#999;text-anchor:middle}
+    .arrow-line{stroke:#bbb;stroke-width:1.5}
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#bbb"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="540" fill="#fafafa" rx="8"/>
+  <text x="340" y="24" class="ttl">后台管理系统架构图</text>
+  <text x="340" y="40" class="sub">React 18 + TypeScript + Ant Design 5.x · SPA</text>
+
+  <!-- Layer 1: 用户访问层 -->
+  <rect x="30" y="55" width="620" height="55" rx="8" fill="#E3F2FD" stroke="#90CAF9" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="48" y="72" class="layer-label" fill="#1565C0">用户访问层</text>
+  <rect x="100" y="72" width="140" height="30" rx="6" fill="#1565C0"/>
+  <text x="170" y="92" class="node-text">超级管理员</text>
+  <rect x="270" y="72" width="140" height="30" rx="6" fill="#1565C0"/>
+  <text x="340" y="92" class="node-text">内容编辑员</text>
+  <rect x="440" y="72" width="140" height="30" rx="6" fill="#1565C0"/>
+  <text x="510" y="92" class="node-text">加盟审核员</text>
+
+  <!-- Arrow -->
+  <line x1="340" y1="110" x2="340" y2="128" class="arrow-line" marker-end="url(#arr)"/>
+
+  <!-- Layer 2: 功能模块层 -->
+  <rect x="30" y="128" width="620" height="75" rx="8" fill="#E8F5E9" stroke="#A5D6A7" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="48" y="145" class="layer-label" fill="#2E7D32">功能模块层</text>
+  <text x="48" y="158" font-size="9" fill="#66BB6A">Pages / Modules</text>
+  <rect x="40" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="77" y="182" class="node-text">数据看板</text>
+  <rect x="122" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="159" y="182" class="node-text">产品管理</text>
+  <rect x="204" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="241" y="182" class="node-text">新闻管理</text>
+  <rect x="286" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="323" y="182" class="node-text">门店管理</text>
+  <rect x="368" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="405" y="182" class="node-text">加盟管理</text>
+  <rect x="450" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="487" y="182" class="node-text">Banner</text>
+  <rect x="532" y="163" width="75" height="28" rx="5" fill="#2E7D32"/>
+  <text x="569" y="182" class="node-text">招聘管理</text>
+
+  <!-- Arrow -->
+  <line x1="340" y1="203" x2="340" y2="221" class="arrow-line" marker-end="url(#arr)"/>
+
+  <!-- Layer 3: 通用组件层 -->
+  <rect x="30" y="221" width="620" height="68" rx="8" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="48" y="238" class="layer-label" fill="#E65100">通用组件层</text>
+  <text x="48" y="251" font-size="9" fill="#FFA726">Ant Design 5.x</text>
+  <rect x="45" y="255" width="95" height="26" rx="5" fill="#E65100"/>
+  <text x="92" y="273" class="node-text">DataTable</text>
+  <rect x="150" y="255" width="95" height="26" rx="5" fill="#E65100"/>
+  <text x="197" y="273" class="node-text">SearchFilter</text>
+  <rect x="255" y="255" width="95" height="26" rx="5" fill="#E65100"/>
+  <text x="302" y="273" class="node-text">ImageUpload</text>
+  <rect x="360" y="255" width="95" height="26" rx="5" fill="#E65100"/>
+  <text x="407" y="273" class="node-text">RichTextEditor</text>
+  <rect x="465" y="255" width="95" height="26" rx="5" fill="#E65100"/>
+  <text x="512" y="273" class="node-text">StatusBadge</text>
+  <rect x="570" y="255" width="70" height="26" rx="5" fill="#E65100"/>
+  <text x="605" y="273" class="node-text">Modal</text>
+
+  <!-- Arrow -->
+  <line x1="340" y1="289" x2="340" y2="307" class="arrow-line" marker-end="url(#arr)"/>
+
+  <!-- Layer 4: 状态与服务层 -->
+  <rect x="30" y="307" width="620" height="68" rx="8" fill="#F3E5F5" stroke="#CE93D8" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="48" y="324" class="layer-label" fill="#7B1FA2">状态与服务层</text>
+  <text x="48" y="337" font-size="9" fill="#AB47BC">State &amp; Services</text>
+  <rect x="80" y="341" width="130" height="26" rx="5" fill="#7B1FA2"/>
+  <text x="145" y="359" class="node-text">authStore (Zustand)</text>
+  <rect x="230" y="341" width="130" height="26" rx="5" fill="#7B1FA2"/>
+  <text x="295" y="359" class="node-text">Axios + Token 拦截器</text>
+  <rect x="380" y="341" width="130" height="26" rx="5" fill="#7B1FA2"/>
+  <text x="445" y="359" class="node-text">React Router v6</text>
+  <rect x="530" y="341" width="100" height="26" rx="5" fill="#7B1FA2"/>
+  <text x="580" y="359" class="node-text">权限守卫</text>
+
+  <!-- Arrow -->
+  <line x1="340" y1="375" x2="340" y2="393" class="arrow-line" marker-end="url(#arr)"/>
+
+  <!-- Layer 5: 基础设施层 -->
+  <rect x="30" y="393" width="620" height="55" rx="8" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="48" y="410" class="layer-label" fill="#455A64">基础设施层</text>
+  <rect x="80" y="413" width="100" height="26" rx="5" fill="#455A64"/>
+  <text x="130" y="431" class="node-text">Vite 构建</text>
+  <rect x="200" y="413" width="120" height="26" rx="5" fill="#455A64"/>
+  <text x="260" y="431" class="node-text">Ant Design 5.x</text>
+  <rect x="340" y="413" width="120" height="26" rx="5" fill="#455A64"/>
+  <text x="400" y="431" class="node-text">TypeScript 5.4</text>
+  <rect x="480" y="413" width="120" height="26" rx="5" fill="#455A64"/>
+  <text x="540" y="431" class="node-text">Docker 容器</text>
+
+  <!-- Arrow -->
+  <line x1="340" y1="448" x2="340" y2="466" class="arrow-line" marker-end="url(#arr)"/>
+
+  <!-- Layer 6: API 通信层 -->
+  <rect x="30" y="466" width="620" height="48" rx="8" fill="#FBE9E7" stroke="#FFAB91" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="48" y="483" class="layer-label" fill="#BF360C">API 通信层</text>
+  <rect x="140" y="476" width="400" height="28" rx="6" fill="#BF360C"/>
+  <text x="340" y="495" class="node-text">REST API → FastAPI 后端 (/api/v1/*) · JWT Bearer 认证</text>
+
+  <!-- Legend -->
+  <text x="340" y="530" class="sub">数据流向：用户 → 功能模块 → 通用组件 → 状态/服务 → 基础设施 → API 通信</text>
+</svg>

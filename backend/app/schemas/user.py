@@ -1,0 +1,44 @@
+from pydantic import BaseModel, Field
+from typing import Optional
+
+
+class UserCreate(BaseModel):
+    username: str = Field(..., min_length=1, max_length=50)
+    email: str = Field(..., max_length=100)
+    password: str = Field(..., min_length=6, max_length=128)
+    real_name: str = Field(..., max_length=50)
+    avatar: Optional[str] = None
+    is_active: bool = True
+    is_superuser: bool = False
+    role_ids: list[int] = []
+
+
+class UserUpdate(BaseModel):
+    email: Optional[str] = Field(None, max_length=100)
+    password: Optional[str] = Field(None, min_length=6, max_length=128)
+    real_name: Optional[str] = Field(None, max_length=50)
+    avatar: Optional[str] = None
+    is_active: Optional[bool] = None
+    is_superuser: Optional[bool] = None
+    role_ids: Optional[list[int]] = None
+
+
+class UserResponse(BaseModel):
+    id: int
+    username: str
+    email: str
+    real_name: str
+    avatar: Optional[str] = None
+    is_active: bool
+    is_superuser: bool
+    last_login_at: Optional[str] = None
+    created_at: str
+
+    model_config = {"from_attributes": True}
+
+
+class UserListResponse(BaseModel):
+    items: list[UserResponse]
+    total: int
+    page: int
+    page_size: int

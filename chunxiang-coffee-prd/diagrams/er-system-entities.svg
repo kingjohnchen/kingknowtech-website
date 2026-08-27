@@ -1,0 +1,115 @@
+<svg viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <style>
+    .title{font-size:15px;font-weight:bold;fill:#1a1a2e;text-anchor:middle}
+    .tbl{fill:#f8f7ff;stroke:#5c6bc0;stroke-width:1.5;rx:6}
+    .tbl-hdr{fill:#5c6bc0;rx:6}
+    .tbl-hdr-b{fill:#3949ab;rx:6}
+    .hdr-txt{font-size:12px;font-weight:bold;fill:#fff;text-anchor:middle}
+    .fld{font-size:10px;fill:#333}
+    .pk{font-size:9px;fill:#e65100;font-weight:bold}
+    .fk{font-size:9px;fill:#1565c0}
+    .uk{font-size:9px;fill:#2e7d32}
+    .edge{stroke:#78909c;stroke-width:1.5;fill:none}
+    .card{font-size:10px;fill:#555;font-weight:bold}
+    .note{font-size:9px;fill:#888}
+    .legend{font-size:10px;fill:#555}
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#78909c"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text class="title" x="340" y="24">系统实体 ER 图（v1.1）</text>
+
+  <!-- ===== admin_users ===== -->
+  <rect class="tbl" x="30" y="60" width="200" height="280"/>
+  <rect class="tbl-hdr-b" x="30" y="60" width="200" height="24"/>
+  <text class="hdr-txt" x="130" y="77">admin_users</text>
+  <text class="fld" x="42" y="100">id</text><text class="pk" x="170" y="100">PK</text>
+  <text class="fld" x="42" y="116">username</text><text class="uk" x="170" y="116">UK</text>
+  <text class="fld" x="42" y="132">email</text><text class="uk" x="170" y="132">UK</text>
+  <text class="fld" x="42" y="148">hashed_password</text>
+  <text class="fld" x="42" y="164">real_name</text>
+  <text class="fld" x="42" y="180">avatar</text>
+  <text class="fld" x="42" y="196">is_active</text>
+  <text class="fld" x="42" y="212">is_superuser</text>
+  <text class="fld" x="42" y="228" fill="#c62828">is_deleted</text><text class="note" x="170" y="228">NEW</text>
+  <text class="fld" x="42" y="244" fill="#c62828">deleted_by</text><text class="fk" x="170" y="244">FK</text>
+  <text class="fld" x="42" y="260" fill="#c62828">deleted_at</text>
+  <text class="fld" x="42" y="276">last_login_at</text>
+  <text class="fld" x="42" y="292">created_at</text>
+  <text class="fld" x="42" y="308">updated_at</text>
+  <text class="note" x="42" y="330">管理员用户表</text>
+
+  <!-- ===== roles ===== -->
+  <rect class="tbl" x="450" y="60" width="200" height="150"/>
+  <rect class="tbl-hdr" x="450" y="60" width="200" height="24"/>
+  <text class="hdr-txt" x="550" y="77">roles</text>
+  <text class="fld" x="462" y="100">id</text><text class="pk" x="590" y="100">PK</text>
+  <text class="fld" x="462" y="116">name</text><text class="uk" x="590" y="116">UK</text>
+  <text class="fld" x="462" y="132">code</text><text class="uk" x="590" y="132">UK</text>
+  <text class="fld" x="462" y="148">description</text>
+  <text class="fld" x="462" y="164">is_system</text>
+  <text class="fld" x="462" y="180">created_at</text>
+  <text class="fld" x="462" y="196" fill="#c62828">updated_at</text><text class="note" x="590" y="196">NEW</text>
+
+  <!-- ===== permissions ===== -->
+  <rect class="tbl" x="450" y="260" width="200" height="130"/>
+  <rect class="tbl-hdr" x="450" y="260" width="200" height="24"/>
+  <text class="hdr-txt" x="550" y="277">permissions</text>
+  <text class="fld" x="462" y="300">id</text><text class="pk" x="590" y="300">PK</text>
+  <text class="fld" x="462" y="316">code</text><text class="uk" x="590" y="316">UK</text>
+  <text class="fld" x="462" y="332">name</text>
+  <text class="fld" x="462" y="348">module</text>
+  <text class="fld" x="462" y="364">created_at</text>
+
+  <!-- ===== user_roles ===== -->
+  <rect class="tbl" x="260" y="60" width="160" height="80"/>
+  <rect class="tbl-hdr" x="260" y="60" width="160" height="24"/>
+  <text class="hdr-txt" x="340" y="77">user_roles</text>
+  <text class="fld" x="272" y="100">user_id</text><text class="pk" x="370" y="100">PK</text><text class="fk" x="395" y="100">FK</text>
+  <text class="fld" x="272" y="116">role_id</text><text class="pk" x="370" y="116">PK</text><text class="fk" x="395" y="116">FK</text>
+
+  <!-- ===== role_permissions ===== -->
+  <rect class="tbl" x="260" y="260" width="160" height="80"/>
+  <rect class="tbl-hdr" x="260" y="260" width="160" height="24"/>
+  <text class="hdr-txt" x="340" y="277">role_permissions</text>
+  <text class="fld" x="272" y="300">role_id</text><text class="pk" x="370" y="300">PK</text><text class="fk" x="395" y="300">FK</text>
+  <text class="fld" x="272" y="316">permission_id</text><text class="pk" x="370" y="316">PK</text><text class="fk" x="395" y="316">FK</text>
+
+  <!-- ===== Edges ===== -->
+  <!-- admin_users → user_roles -->
+  <line class="edge" x1="230" y1="90" x2="260" y2="90" marker-end="url(#arr)"/>
+  <text class="card" x="236" y="84">1</text>
+  <text class="card" x="252" y="84">N</text>
+
+  <!-- roles → user_roles -->
+  <line class="edge" x1="450" y1="100" x2="420" y2="100" marker-end="url(#arr)"/>
+  <text class="card" x="432" y="94">N</text>
+  <text class="card" x="444" y="94">1</text>
+
+  <!-- roles → role_permissions -->
+  <line class="edge" x1="450" y1="290" x2="420" y2="290" marker-end="url(#arr)"/>
+  <text class="card" x="432" y="284">1</text>
+  <text class="card" x="444" y="284">N</text>
+
+  <!-- permissions → role_permissions -->
+  <line class="edge" x1="450" y1="310" x2="420" y2="310" marker-end="url(#arr)"/>
+  <text class="card" x="432" y="304">1</text>
+  <text class="card" x="444" y="304">N</text>
+
+  <!-- admin_users self-ref deleted_by -->
+  <path class="edge" d="M30,240 Q10,240 10,200 Q10,160 30,160" marker-end="url(#arr)" fill="none"/>
+  <text class="note" x="2" y="200" font-size="8">deleted_by</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="30" y="460" width="620" height="44" rx="6" fill="#fafafa" stroke="#e0e0e0"/>
+  <text class="legend" x="50" y="480">PK = 主键</text>
+  <text class="pk" x="50" y="494">PK</text><text class="legend" x="66" y="494">主键</text>
+  <text class="uk" x="120" y="494">UK</text><text class="legend" x="136" y="494">唯一约束</text>
+  <text class="fk" x="200" y="494">FK</text><text class="legend" x="216" y="494">外键</text>
+  <text class="legend" x="280" y="480" fill="#c62828">红色 = v1.1 新增字段</text>
+  <text class="legend" x="460" y="480">M:N = 多对多关系</text>
+</svg>

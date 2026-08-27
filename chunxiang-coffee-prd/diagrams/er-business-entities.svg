@@ -1,0 +1,243 @@
+<svg viewBox="0 0 680 700" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <style>
+    .title{font-size:15px;font-weight:bold;fill:#1a1a2e;text-anchor:middle}
+    .tbl{fill:#f8f7ff;stroke:#5c6bc0;stroke-width:1.2;rx:5}
+    .hdr-c{fill:#5c6bc0;rx:5}
+    .hdr-p{fill:#2e7d32;rx:5}
+    .hdr-n{fill:#e65100;rx:5}
+    .hdr-b{fill:#1565c0;rx:5}
+    .hdr-s{fill:#6a1b9a;rx:5}
+    .hdr-g{fill:#00695c;rx:5}
+    .ht{font-size:11px;font-weight:bold;fill:#fff;text-anchor:middle}
+    .f{font-size:9px;fill:#333}
+    .pk{font-size:8px;fill:#e65100;font-weight:bold}
+    .fk{font-size:8px;fill:#1565c0}
+    .nw{font-size:8px;fill:#c62828;font-weight:bold}
+    .edge{stroke:#90a4ae;stroke-width:1.2;fill:none}
+    .card{font-size:9px;fill:#555;font-weight:bold}
+    .note{font-size:8px;fill:#888}
+    .leg{font-size:9px;fill:#555}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#90a4ae"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="340" y="22">业务实体 ER 图（v1.1）</text>
+
+  <!-- ===== Row 1: product_categories, products, news_categories, news ===== -->
+  <!-- product_categories -->
+  <rect class="tbl" x="20" y="40" width="145" height="110"/>
+  <rect class="hdr-p" x="20" y="40" width="145" height="20"/>
+  <text class="ht" x="92" y="54">product_categories</text>
+  <text class="f" x="28" y="72">id</text><text class="pk" x="120" y="72">PK</text>
+  <text class="f" x="28" y="84">name_zh / name_en</text>
+  <text class="f" x="28" y="96">parent_id</text><text class="fk" x="120" y="96">FK↻</text>
+  <text class="f" x="28" y="108">sort_order, is_active</text>
+  <text class="f" x="28" y="120" fill="#c62828">is_deleted, deleted_by</text><text class="nw" x="140" y="120">+</text>
+  <text class="f" x="28" y="132">created_at, updated_at</text>
+
+  <!-- products -->
+  <rect class="tbl" x="185" y="40" width="145" height="130"/>
+  <rect class="hdr-p" x="185" y="40" width="145" height="20"/>
+  <text class="ht" x="257" y="54">products</text>
+  <text class="f" x="193" y="72">id</text><text class="pk" x="285" y="72">PK</text>
+  <text class="f" x="193" y="84">name_zh / name_en</text>
+  <text class="f" x="193" y="96" fill="#c62828">brief_zh / brief_en</text><text class="nw" x="310" y="96">NEW</text>
+  <text class="f" x="193" y="108">category_id</text><text class="fk" x="285" y="108">FK</text>
+  <text class="f" x="193" y="120">price, cover_image</text>
+  <text class="f" x="193" y="132" fill="#c62828">is_featured</text><text class="nw" x="310" y="132">NEW</text>
+  <text class="f" x="193" y="144">description_zh/en</text>
+  <text class="f" x="193" y="156">is_active, is_deleted</text>
+  <text class="f" x="193" y="168">created_by, updated_by</text>
+
+  <!-- news_categories -->
+  <rect class="tbl" x="350" y="40" width="145" height="90"/>
+  <rect class="hdr-n" x="350" y="40" width="145" height="20"/>
+  <text class="ht" x="422" y="54">news_categories</text>
+  <text class="f" x="358" y="72">id</text><text class="pk" x="450" y="72">PK</text>
+  <text class="f" x="358" y="84">name_zh / name_en</text>
+  <text class="f" x="358" y="96">sort_order, is_active</text>
+  <text class="f" x="358" y="108">created_at, updated_at</text>
+  <text class="nw" x="460" y="72">NEW</text>
+
+  <!-- news -->
+  <rect class="tbl" x="515" y="40" width="145" height="130"/>
+  <rect class="hdr-n" x="515" y="40" width="145" height="20"/>
+  <text class="ht" x="587" y="54">news</text>
+  <text class="f" x="523" y="72">id</text><text class="pk" x="615" y="72">PK</text>
+  <text class="f" x="523" y="84">title_zh / title_en</text>
+  <text class="f" x="523" y="96" fill="#c62828">summary_zh / summary_en</text><text class="nw" x="640" y="96">NEW</text>
+  <text class="f" x="523" y="108" fill="#c62828">category_id</text><text class="fk" x="615" y="108">FK</text>
+  <text class="f" x="523" y="120" fill="#c62828">slug</text><text class="nw" x="640" y="120">NEW</text>
+  <text class="f" x="523" y="132">content_zh/en</text>
+  <text class="f" x="523" y="144">is_published, view_count</text>
+  <text class="f" x="523" y="156">is_deleted, deleted_by</text>
+  <text class="f" x="523" y="168">created_by, updated_by</text>
+
+  <!-- ===== Row 2: banners, cases, case_products, case_images ===== -->
+  <!-- banners -->
+  <rect class="tbl" x="20" y="195" width="145" height="110"/>
+  <rect class="hdr-c" x="20" y="195" width="145" height="20"/>
+  <text class="ht" x="92" y="209">banners</text>
+  <text class="f" x="28" y="227">id</text><text class="pk" x="120" y="227">PK</text>
+  <text class="f" x="28" y="239">title_zh / title_en</text>
+  <text class="f" x="28" y="251" fill="#c62828">subtitle_zh / subtitle_en</text><text class="nw" x="140" y="251">NEW</text>
+  <text class="f" x="28" y="263">image_url, link_url</text>
+  <text class="f" x="28" y="275">position, sort_order</text>
+  <text class="f" x="28" y="287">is_active, is_deleted</text>
+
+  <!-- cases -->
+  <rect class="tbl" x="185" y="195" width="145" height="110"/>
+  <rect class="hdr-c" x="185" y="195" width="145" height="20"/>
+  <text class="ht" x="257" y="209">cases</text>
+  <text class="f" x="193" y="227">id</text><text class="pk" x="285" y="227">PK</text>
+  <text class="f" x="193" y="239">title_zh / title_en</text>
+  <text class="f" x="193" y="251">description_zh/en</text>
+  <text class="f" x="193" y="263" fill="#c62828">slug</text><text class="nw" x="310" y="263">NEW</text>
+  <text class="f" x="193" y="275">cover_image, sort_order</text>
+  <text class="f" x="193" y="287">is_active, is_deleted</text>
+  <text class="f" x="193" y="299" fill="#c62828">updated_by, updated_at</text><text class="nw" x="310" y="299">NEW</text>
+
+  <!-- case_products -->
+  <rect class="tbl" x="350" y="195" width="145" height="60"/>
+  <rect class="hdr-c" x="350" y="195" width="145" height="20"/>
+  <text class="ht" x="422" y="209">case_products</text>
+  <text class="f" x="358" y="227">case_id</text><text class="pk" x="450" y="227">PK</text><text class="fk" x="470" y="227">FK</text>
+  <text class="f" x="358" y="239">product_id</text><text class="pk" x="450" y="239">PK</text><text class="fk" x="470" y="239">FK</text>
+  <text class="nw" x="460" y="227">NEW</text>
+
+  <!-- case_images -->
+  <rect class="tbl" x="515" y="195" width="145" height="70"/>
+  <rect class="hdr-c" x="515" y="195" width="145" height="20"/>
+  <text class="ht" x="587" y="209">case_images</text>
+  <text class="f" x="523" y="227">id</text><text class="pk" x="615" y="227">PK</text>
+  <text class="f" x="523" y="239">case_id</text><text class="fk" x="615" y="239">FK</text>
+  <text class="f" x="523" y="251">image_url, sort_order</text>
+  <text class="nw" x="625" y="227">NEW</text>
+
+  <!-- ===== Row 3: stores, franchise_applications, recruitments ===== -->
+  <!-- stores -->
+  <rect class="tbl" x="20" y="340" width="145" height="120"/>
+  <rect class="hdr-b" x="20" y="340" width="145" height="20"/>
+  <text class="ht" x="92" y="354">stores</text>
+  <text class="f" x="28" y="372">id</text><text class="pk" x="120" y="372">PK</text>
+  <text class="f" x="28" y="384">name, address</text>
+  <text class="f" x="28" y="396" fill="#c62828">province</text><text class="nw" x="140" y="396">NEW</text>
+  <text class="f" x="28" y="408">city, district</text>
+  <text class="f" x="28" y="420">latitude, longitude</text>
+  <text class="f" x="28" y="432" fill="#c62828">cover_image</text><text class="nw" x="140" y="432">NEW</text>
+  <text class="f" x="28" y="444">business_hours, phone</text>
+  <text class="f" x="28" y="456" fill="#c62828">created_by, updated_by</text><text class="nw" x="140" y="456">NEW</text>
+
+  <!-- franchise_applications -->
+  <rect class="tbl" x="185" y="340" width="145" height="120"/>
+  <rect class="hdr-b" x="185" y="340" width="145" height="20"/>
+  <text class="ht" x="257" y="354">franchise_applications</text>
+  <text class="f" x="193" y="372">id</text><text class="pk" x="285" y="372">PK</text>
+  <text class="f" x="193" y="384">applicant_name, phone</text>
+  <text class="f" x="193" y="396">email (NOT NULL)</text>
+  <text class="f" x="193" y="408">city</text>
+  <text class="f" x="193" y="420" fill="#c62828">investment_budget(V)</text><text class="nw" x="310" y="420">CHG</text>
+  <text class="f" x="193" y="432" fill="#c62828">status: pending/contacted</text>
+  <text class="f" x="193" y="444" fill="#c62828">/converted/rejected</text><text class="nw" x="310" y="444">CHG</text>
+  <text class="f" x="193" y="456">reviewed_by, remark</text>
+
+  <!-- recruitments -->
+  <rect class="tbl" x="350" y="340" width="145" height="130"/>
+  <rect class="hdr-b" x="350" y="340" width="145" height="20"/>
+  <text class="ht" x="422" y="354">recruitments</text>
+  <text class="f" x="358" y="372">id</text><text class="pk" x="450" y="372">PK</text>
+  <text class="f" x="358" y="384">title_zh / title_en</text>
+  <text class="f" x="358" y="396" fill="#c62828">channel (social/campus)</text><text class="nw" x="470" y="396">CHG</text>
+  <text class="f" x="358" y="408" fill="#c62828">job_type (FT/PT)</text><text class="nw" x="470" y="408">NEW</text>
+  <text class="f" x="358" y="420" fill="#c62828">responsibilities_zh/en</text><text class="nw" x="470" y="420">NEW</text>
+  <text class="f" x="358" y="432" fill="#c62828">requirements_zh/en</text><text class="nw" x="470" y="432">NEW</text>
+  <text class="f" x="358" y="444" fill="#c62828">benefits_zh/en</text><text class="nw" x="470" y="444">NEW</text>
+  <text class="f" x="358" y="456">salary_min/max</text>
+  <text class="f" x="358" y="468">is_active, is_deleted</text>
+
+  <!-- ===== Row 4: milestones, campus_timeline, campus_projects, page_views ===== -->
+  <!-- milestones -->
+  <rect class="tbl" x="20" y="495" width="145" height="90"/>
+  <rect class="hdr-g" x="20" y="495" width="145" height="20"/>
+  <text class="ht" x="92" y="509">milestones</text>
+  <text class="f" x="28" y="527">id</text><text class="pk" x="120" y="527">PK</text>
+  <text class="f" x="28" y="539">event_date</text>
+  <text class="f" x="28" y="551">title_zh / title_en</text>
+  <text class="f" x="28" y="563">description_zh/en</text>
+  <text class="f" x="28" y="575">image_url, sort_order</text>
+  <text class="nw" x="120" y="527">NEW</text>
+
+  <!-- campus_timeline -->
+  <rect class="tbl" x="185" y="495" width="145" height="70"/>
+  <rect class="hdr-g" x="185" y="495" width="145" height="20"/>
+  <text class="ht" x="257" y="509">campus_timeline</text>
+  <text class="f" x="193" y="527">id</text><text class="pk" x="285" y="527">PK</text>
+  <text class="f" x="193" y="539">stage_zh / stage_en</text>
+  <text class="f" x="193" y="551">month, sort_order</text>
+  <text class="nw" x="295" y="527">NEW</text>
+
+  <!-- campus_projects -->
+  <rect class="tbl" x="350" y="495" width="145" height="80"/>
+  <rect class="hdr-g" x="350" y="495" width="145" height="20"/>
+  <text class="ht" x="422" y="509">campus_projects</text>
+  <text class="f" x="358" y="527">id</text><text class="pk" x="450" y="527">PK</text>
+  <text class="f" x="358" y="539">title_zh / title_en</text>
+  <text class="f" x="358" y="551">content_zh/en</text>
+  <text class="f" x="358" y="563">cover_image, sort_order</text>
+  <text class="nw" x="460" y="527">NEW</text>
+
+  <!-- page_views -->
+  <rect class="tbl" x="515" y="495" width="145" height="80"/>
+  <rect class="hdr-s" x="515" y="495" width="145" height="20"/>
+  <text class="ht" x="587" y="509">page_views</text>
+  <text class="f" x="523" y="527">id</text><text class="pk" x="615" y="527">PK</text>
+  <text class="f" x="523" y="539">session_id</text>
+  <text class="f" x="523" y="551">page_path</text>
+  <text class="f" x="523" y="563">ip_address, user_agent</text>
+  <text class="f" x="523" y="575">visited_at</text>
+  <text class="nw" x="625" y="527">NEW</text>
+
+  <!-- ===== Edges ===== -->
+  <!-- product_categories → products (1:N) -->
+  <line class="edge" x1="165" y1="95" x2="185" y2="95" marker-end="url(#a)"/>
+  <text class="card" x="168" y="90">1</text><text class="card" x="178" y="90">N</text>
+
+  <!-- product_categories self-ref -->
+  <path class="edge" d="M92,40 Q92,30 110,30 Q128,30 128,40" marker-end="url(#a)" fill="none"/>
+  <text class="note" x="96" y="30">parent_id</text>
+
+  <!-- products → product_images (implied, arrow down) -->
+
+  <!-- news_categories → news (1:N) -->
+  <line class="edge" x1="495" y1="85" x2="515" y2="85" marker-end="url(#a)"/>
+  <text class="card" x="498" y="80">1</text><text class="card" x="508" y="80">N</text>
+
+  <!-- cases → case_products (1:N) -->
+  <line class="edge" x1="330" y1="230" x2="350" y2="230" marker-end="url(#a)"/>
+  <text class="card" x="333" y="225">1</text><text class="card" x="343" y="225">N</text>
+
+  <!-- cases → case_images (1:N) -->
+  <line class="edge" x1="330" y1="250" x2="370" y2="250" stroke="#90a4ae" stroke-width="1.2" fill="none"/>
+  <path class="edge" d="M370,250 Q510,250 515,230" marker-end="url(#a)"/>
+  <text class="card" x="333" y="245">1</text><text class="card" x="343" y="245">N</text>
+
+  <!-- products → case_products (M:N via join) -->
+  <path class="edge" d="M257,170 Q257,185 350,195" marker-end="url(#a)" stroke-dasharray="4,3"/>
+  <text class="note" x="280" y="185">M:N</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="20" y="620" width="640" height="60" rx="6" fill="#fafafa" stroke="#e0e0e0"/>
+  <text class="leg" x="40" y="638" font-weight="bold" fill="#333">图例：</text>
+  <rect x="40" y="645" width="12" height="12" rx="2" fill="#2e7d32"/><text class="leg" x="56" y="656">内容-产品</text>
+  <rect x="120" y="645" width="12" height="12" rx="2" fill="#e65100"/><text class="leg" x="136" y="656">内容-新闻</text>
+  <rect x="200" y="645" width="12" height="12" rx="2" fill="#5c6bc0"/><text class="leg" x="216" y="656">内容-展示</text>
+  <rect x="280" y="645" width="12" height="12" rx="2" fill="#1565c0"/><text class="leg" x="296" y="656">业务管理</text>
+  <rect x="360" y="645" width="12" height="12" rx="2" fill="#00695c"/><text class="leg" x="376" y="656">品牌/校招</text>
+  <rect x="440" y="645" width="12" height="12" rx="2" fill="#6a1b9a"/><text class="leg" x="456" y="656">系统运维</text>
+  <text class="leg" x="40" y="672" fill="#c62828">NEW = v1.1 新增表/字段</text>
+  <text class="leg" x="220" y="672" fill="#c62828">CHG = v1.1 修改字段</text>
+  <text class="leg" x="400" y="672">PK=主键 FK=外键 UK=唯一</text>
+</svg>
