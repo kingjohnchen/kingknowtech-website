@@ -13,12 +13,12 @@ interface CaseRecord {
 }
 
 const mockCases: CaseRecord[] = [
-  { id: 1, title_zh: '城市花园主题店', description_zh: '将自然融入都市空间，打造城市中的绿色咖啡绿洲', is_active: true, sort_order: 1, created_at: '2026-06-01' },
-  { id: 2, title_zh: '企业定制下午茶服务', description_zh: '为知名企业定制专属下午茶方案', is_active: true, sort_order: 2, created_at: '2026-05-15' },
-  { id: 3, title_zh: '咖啡文化公益课堂', description_zh: '面向社区开设免费咖啡文化课堂', is_active: true, sort_order: 3, created_at: '2026-05-01' },
-  { id: 4, title_zh: '产地溯源之旅', description_zh: '组织咖啡爱好者前往云南产区', is_active: true, sort_order: 4, created_at: '2026-04-15' },
-  { id: 5, title_zh: '跨界艺术联名', description_zh: '携手知名艺术家推出联名系列', is_active: true, sort_order: 5, created_at: '2026-04-01' },
-  { id: 6, title_zh: '绿色环保计划', description_zh: '全面推行可降解包装和咖啡渣回收计划', is_active: true, sort_order: 6, created_at: '2026-03-15' },
+  { id: 1, title_zh: '制造企业数字化转型', description_zh: '为客户构建覆盖生产、供应链与质量管理的数字化平台，实现业务流程全面打通。', is_active: true, sort_order: 1, created_at: '2026-06-01' },
+  { id: 2, title_zh: '金融机构云平台建设', description_zh: '助力客户完成核心业务系统云化改造，构建高可用、高安全的混合云架构。', is_active: true, sort_order: 2, created_at: '2026-05-15' },
+  { id: 3, title_zh: '连锁零售数据中台', description_zh: '整合线上线下全渠道数据，构建统一的数据资产平台与智能分析体系。', is_active: true, sort_order: 3, created_at: '2026-05-01' },
+  { id: 4, title_zh: '智慧政务平台', description_zh: '打造一体化政务服务与协同办公平台，实现业务流程电子化与数据共享。', is_active: true, sort_order: 4, created_at: '2026-04-15' },
+  { id: 5, title_zh: '医疗信息系统集成', description_zh: '打通集团下属多家医院的信息系统，建立统一的数据标准与集成平台。', is_active: true, sort_order: 5, created_at: '2026-04-01' },
+  { id: 6, title_zh: '智慧校园建设', description_zh: '构建覆盖教学、管理与服务的智慧校园生态，融合在线教学与学情分析。', is_active: true, sort_order: 6, created_at: '2026-03-15' },
 ];
 
 export function CasesPage() {

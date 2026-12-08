@@ -1,13 +1,30 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { demoBanners, demoProducts, demoNews } from '../services/demoData'
+import { demoBanners, siteConfig } from '../services/demoData'
+import { getNews, getProducts } from '../services/contentApi'
+import type { News, Product } from '../services/types'
 import './HomePage.css'
 
 export function HomePage() {
   const [currentBanner, setCurrentBanner] = useState(0)
-  const featuredProducts = demoProducts.filter(p => p.is_featured)
-  const latestNews = demoNews.slice(0, 3)
+  const [products, setProducts] = useState<Product[]>([])
+  const [news, setNews] = useState<News[]>([])
+
+  useEffect(() => {
+    let mounted = true
+    Promise.all([
+      getProducts({ is_active: true, is_featured: true }),
+      getNews({ is_published: true }),
+    ])
+      .then(([productList, newsList]) => {
+        if (!mounted) return
+        setProducts(productList)
+        setNews(newsList)
+      })
+      .catch(error => console.error('首页数据加载失败', error))
+    return () => { mounted = false }
+  }, [])
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -16,11 +33,14 @@ export function HomePage() {
     return () => clearInterval(timer)
   }, [])
 
+  const featuredProducts = products.filter(p => p.is_featured)
+  const latestNews = news.slice(0, 3)
+
   return (
     <>
       <Helmet>
-        <title>醇香咖啡 - 百年传承，匠心烘焙</title>
-        <meta name="description" content="醇香咖啡，百年传承，匠心烘焙。提供高品质咖啡产品和加盟服务。" />
+        <title>{siteConfig.name} - {siteConfig.slogan}</title>
+        <meta name="description" content={siteConfig.description} />
       </Helmet>
 
       <div className="home-page">
@@ -64,15 +84,10 @@ export function HomePage() {
                 </div>
               </div>
               <div className="brand-story-content">
-                <h2 className="section-title left">关于醇香咖啡</h2>
-                <p>
-                  醇香咖啡源自1905年，历经百年传承，始终坚持匠心烘焙的理念。
-                  我们精选全球优质咖啡豆，严格把控每一道工序，只为给您带来每一刻的美好时光。
-                </p>
-                <p>
-                  从上海南京路的第一家门店到如今遍布全国50+城市的200+家门店，
-                  醇香咖啡始终不忘初心，致力于为每一位顾客呈现最纯正的咖啡风味。
-                </p>
+                <h2 className="section-title left">关于锦囊信息</h2>
+                {siteConfig.homeIntro.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
                 <Link to="/about" className="link-arrow">
                   了解更多 <span>&rarr;</span>
                 </Link>
@@ -83,7 +98,7 @@ export function HomePage() {
 
         <section className="featured-products-section">
           <div className="container">
-            <h2 className="section-title">招牌推荐</h2>
+            <h2 className="section-title">核心服务</h2>
             <div className="products-grid">
               {featuredProducts.map(product => (
                 <Link
@@ -95,19 +110,19 @@ export function HomePage() {
                     <div className="image-placeholder square">
                       <span>{product.name_zh}</span>
                     </div>
-                    {product.is_featured && <span className="product-badge">招牌</span>}
+                    {product.is_featured && <span className="product-badge">热门</span>}
                   </div>
                   <div className="product-info">
                     <h3 className="product-name">{product.name_zh}</h3>
                     <p className="product-brief">{product.brief_zh}</p>
-                    <p className="product-price">&yen;{product.price}</p>
+                    <p className="product-price">&yen;{product.price} 起</p>
                   </div>
                 </Link>
               ))}
             </div>
             <div className="section-action">
               <Link to="/products" className="btn btn-outline">
-                查看全部产品
+                查看全部服务
               </Link>
             </div>
           </div>
@@ -117,25 +132,25 @@ export function HomePage() {
           <div className="container">
             <div className="stats-grid">
               <div className="stat-item">
-                <span className="stat-number">200+</span>
-                <span className="stat-label">全国门店</span>
+                <span className="stat-number">1000+</span>
+                <span className="stat-label">服务客户</span>
               </div>
               <div className="stat-item">
                 <span className="stat-number">50+</span>
-                <span className="stat-label">覆盖城市</span>
+                <span className="stat-label">行业案例</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">20</span>
-                <span className="stat-label">年品牌历程</span>
+                <span className="stat-number">5</span>
+                <span className="stat-label">年专业积累</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">1000万+</span>
-                <span className="stat-label">忠实顾客</span>
+                <span className="stat-number">99.9%</span>
+                <span className="stat-label">客户满意度</span>
               </div>
             </div>
             <div className="section-action">
               <Link to="/stores" className="btn btn-outline-light">
-                查看全部门店
+                查看全部网点
               </Link>
             </div>
           </div>
@@ -143,27 +158,27 @@ export function HomePage() {
 
         <section className="franchise-section">
           <div className="container">
-            <h2 className="section-title">加盟醇香</h2>
+            <h2 className="section-title">合作共赢</h2>
             <div className="franchise-grid">
               <div className="franchise-card">
                 <div className="franchise-icon">&#x1F3E2;</div>
                 <h3>成熟模式</h3>
-                <p>20年连锁运营经验，成熟的门店管理模式</p>
+                <p>5年专业积累，成熟的项目交付体系</p>
               </div>
               <div className="franchise-card">
                 <div className="franchise-icon">&#x1F4AA;</div>
                 <h3>全程扶持</h3>
-                <p>从选址到运营，全方位加盟支持服务</p>
+                <p>从规划到上线，全方位技术支持服务</p>
               </div>
               <div className="franchise-card">
                 <div className="franchise-icon">&#x1F31F;</div>
                 <h3>品牌赋能</h3>
-                <p>200+门店品牌势能，共享品牌红利</p>
+                <p>1000+客户成功实践，共享数字化红利</p>
               </div>
             </div>
             <div className="section-action">
               <Link to="/franchise" className="btn btn-primary-dark">
-                了解加盟详情
+                了解合作详情
               </Link>
             </div>
           </div>
@@ -181,12 +196,12 @@ export function HomePage() {
                 >
                   <div className="news-image">
                     <div className="image-placeholder landscape">
-                      <span>{news.category_name_zh}</span>
+                      <span>{news.category_name_zh || '新闻动态'}</span>
                     </div>
                   </div>
                   <div className="news-info">
                     <div className="news-meta">
-                      <span className="news-category">{news.category_name_zh}</span>
+                      <span className="news-category">{news.category_name_zh || '新闻动态'}</span>
                       <span className="news-date">{news.published_at}</span>
                     </div>
                     <h3 className="news-title">{news.title_zh}</h3>

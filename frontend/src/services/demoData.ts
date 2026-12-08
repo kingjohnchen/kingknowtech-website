@@ -3,109 +3,167 @@ import type { Product, ProductCategory, News, NewsCategory, Store, CaseItem, Rec
 export const demoBanners: Banner[] = [
   {
     id: 1,
-    title_zh: '百年传承，匠心烘焙',
-    title_en: 'Century Heritage, Artisan Roasting',
-    subtitle_zh: '醇香咖啡，为您带来每一刻的美好时光',
-    subtitle_en: 'Chunxiang Coffee, bringing you wonderful moments',
+    title_zh: '技术驱动，智慧未来',
+    title_en: 'Tech-Driven, Smart Future',
+    subtitle_zh: '锦囊信息，专业的数字化转型与智能技术咨询服务商',
+    subtitle_en: 'Kingknow Tech, professional digital & intelligent technology consulting',
     image_url: '',
     link_url: '/products',
-    link_text_zh: '探索产品',
-    link_text_en: 'Explore Products',
+    link_text_zh: '探索服务',
+    link_text_en: 'Explore Services',
     sort_order: 1,
     is_active: true,
   },
   {
     id: 2,
-    title_zh: '源自1905年的咖啡传奇',
-    title_en: 'Coffee Legend Since 1905',
-    subtitle_zh: '了解我们的品牌故事',
-    subtitle_en: 'Discover our brand story',
+    title_zh: '深耕信息咨询五年',
+    title_en: '5 Years of IT Consulting',
+    subtitle_zh: '了解我们的发展历程',
+    subtitle_en: 'Discover our journey',
     image_url: '',
     link_url: '/about',
-    link_text_zh: '了解品牌',
+    link_text_zh: '了解我们',
     link_text_en: 'Learn More',
     sort_order: 2,
     is_active: true,
   },
   {
     id: 3,
-    title_zh: '携手共创咖啡事业',
-    title_en: 'Join Our Coffee Business',
-    subtitle_zh: '200+门店，50+城市，期待您的加入',
-    subtitle_en: '200+ stores, 50+ cities, welcome to join',
+    title_zh: '携手共创数字未来',
+    title_en: 'Join Our Digital Future',
+    subtitle_zh: '5年专业积累，50+行业案例，期待与您合作',
+    subtitle_en: '5 years of expertise, 50+ cases, welcome to partner',
     image_url: '',
     link_url: '/franchise',
-    link_text_zh: '了解加盟',
-    link_text_en: 'Learn Franchise',
+    link_text_zh: '了解合作',
+    link_text_en: 'Learn Partnership',
     sort_order: 3,
     is_active: true,
   },
 ]
 
 export const demoCategories: ProductCategory[] = [
-  { id: 1, name_zh: '经典咖啡', name_en: 'Classic Coffee', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 1, is_active: true },
-  { id: 2, name_zh: '特调饮品', name_en: 'Special Drinks', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 2, is_active: true },
-  { id: 3, name_zh: '非咖啡饮品', name_en: 'Non-Coffee', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 3, is_active: true },
-  { id: 4, name_zh: '甜点', name_en: 'Desserts', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 4, is_active: true },
-  { id: 5, name_zh: '轻食', name_en: 'Light Meals', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 5, is_active: true },
+  { id: 1, name_zh: '数字化转型', name_en: 'Digital Transformation', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 1, is_active: true },
+  { id: 2, name_zh: '企业级物联网', name_en: 'Enterprise IoT', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 2, is_active: true },
+  { id: 3, name_zh: '光储充技术', name_en: 'Solar-Storage-Charging', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 3, is_active: true },
+  { id: 4, name_zh: '具身智能', name_en: 'Embodied Intelligence', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 4, is_active: true },
+  { id: 5, name_zh: '咨询服务', name_en: 'Consulting Services', description_zh: '', description_en: '', cover_image: '', parent_id: null, sort_order: 5, is_active: true },
 ]
 
 export const demoProducts: Product[] = [
-  { id: 1, name_zh: '经典拿铁', name_en: 'Classic Latte', brief_zh: '意式浓缩与丝滑牛奶的完美融合', brief_en: 'Perfect blend of espresso and silky milk', description_zh: '精选阿拉比卡咖啡豆，深度烘焙后萃取浓郁意式浓缩，搭配新鲜蒸热的牛奶，呈现出丝滑顺口的经典风味。', description_en: '', price: 32, cover_image: '', category_id: 1, is_featured: true, is_active: true, sort_order: 1, created_at: '', updated_at: '' },
-  { id: 2, name_zh: '醇香摩卡', name_en: 'Mocha', brief_zh: '巧克力与咖啡的浪漫邂逅', brief_en: 'Romantic encounter of chocolate and coffee', description_zh: '浓郁意式浓缩与比利时巧克力酱完美融合， topped with绵密奶泡，每一口都是味蕾的享受。', description_en: '', price: 36, cover_image: '', category_id: 1, is_featured: true, is_active: true, sort_order: 2, created_at: '', updated_at: '' },
-  { id: 3, name_zh: '手冲单品', name_en: 'Pour Over', brief_zh: '单一产区，手工冲泡，纯粹风味', brief_en: 'Single origin, hand brewed, pure flavor', description_zh: '甄选埃塞俄比亚耶加雪菲产区精品豆，中浅烘焙保留花果香气，由资深咖啡师手工冲泡，呈现咖啡最本真的风味。', description_en: '', price: 42, cover_image: '', category_id: 1, is_featured: true, is_active: true, sort_order: 3, created_at: '', updated_at: '' },
-  { id: 4, name_zh: '冰萃冷泡', name_en: 'Cold Brew', brief_zh: '12小时低温萃取，清爽顺滑', brief_en: '12-hour cold extraction, refreshing and smooth', description_zh: '精选哥伦比亚咖啡豆粗研磨，经12小时低温慢速萃取，口感清爽顺滑，带有淡淡的巧克力和坚果风味。', description_en: '', price: 28, cover_image: '', category_id: 2, is_featured: true, is_active: true, sort_order: 4, created_at: '', updated_at: '' },
-  { id: 5, name_zh: '焦糖玛奇朵', name_en: 'Caramel Macchiato', brief_zh: '香甜焦糖与浓郁咖啡的层次之美', brief_en: 'Layered beauty of sweet caramel and rich coffee', description_zh: '香草风味牛奶为基底，注入浓缩咖啡，顶部淋上手工熬制的焦糖酱，层次分明，口感丰富。', description_en: '', price: 35, cover_image: '', category_id: 2, is_featured: false, is_active: true, sort_order: 5, created_at: '', updated_at: '' },
-  { id: 6, name_zh: '抹茶拿铁', name_en: 'Matcha Latte', brief_zh: '日式宇治抹茶与鲜牛奶的清新组合', brief_en: 'Japanese Uji matcha with fresh milk', description_zh: '选用日本宇治高品质抹茶粉，与新鲜牛奶调和，既有抹茶的清新回甘，又有牛奶的丝滑醇厚。', description_en: '', price: 30, cover_image: '', category_id: 3, is_featured: false, is_active: true, sort_order: 6, created_at: '', updated_at: '' },
-  { id: 7, name_zh: '提拉米苏', name_en: 'Tiramisu', brief_zh: '经典意式甜点，浓郁咖啡风味', brief_en: 'Classic Italian dessert with rich coffee flavor', description_zh: '手工制作经典意式提拉米苏，选用马斯卡彭芝士与浓缩咖啡浸泡的手指饼干，撒上可可粉，口感细腻绵密。', description_en: '', price: 38, cover_image: '', category_id: 4, is_featured: false, is_active: true, sort_order: 7, created_at: '', updated_at: '' },
-  { id: 8, name_zh: '牛油果三明治', name_en: 'Avocado Sandwich', brief_zh: '新鲜牛油果配全麦面包，健康轻食', brief_en: 'Fresh avocado on whole wheat bread, healthy light meal', description_zh: '新鲜牛油果泥搭配全麦吐司，配以水波蛋、樱桃番茄和混合生菜，营养均衡，清爽可口。', description_en: '', price: 35, cover_image: '', category_id: 5, is_featured: false, is_active: true, sort_order: 8, created_at: '', updated_at: '' },
+  { id: 1, name_zh: '“速派电”充电', name_en: 'Super Electric Charge', brief_zh: '让补能更加智能，致力于构建高效、智能、覆盖广泛的充电网络', brief_en: 'From strategy to execution', description_zh: '用户至上、智能、本分，成为用户最信赖的“电力快递员”', description_en: '', price: 0, cover_image: '', category_id: 1, is_featured: true, is_active: true, sort_order: 1, created_at: '', updated_at: '' },
+  { id: 2, name_zh: '企业资源管理平台', name_en: 'ERP Platform', brief_zh: '一体化企业管理，让业务流程高效协同', brief_en: 'Integrated management for efficient collaboration', description_zh: '面向中大型企业的数字化转型管理平台，覆盖财务、供应链、生产制造、人力资源等核心业务模块，支持灵活配置与快速实施，帮助企业实现业务流程数字化与精细化管理。', description_en: '', price: 199000, cover_image: '', category_id: 1, is_featured: true, is_active: true, sort_order: 2, created_at: '', updated_at: '' },
+  { id: 3, name_zh: '企业级物联网平台', name_en: 'Enterprise IoT Platform', brief_zh: '连接设备与业务，释放数据价值', brief_en: 'Connect devices and business, unlock data value', description_zh: '面向工业制造、楼宇园区、能源管理等场景的物联网平台，提供设备接入、数据采集、边缘计算、可视化监控与智能分析能力，帮助企业构建全要素感知与智能决策体系。', description_en: '', price: 158000, cover_image: '', category_id: 2, is_featured: true, is_active: true, sort_order: 3, created_at: '', updated_at: '' },
+  { id: 4, name_zh: '工业物联网网关', name_en: 'Industrial IoT Gateway', brief_zh: '打通设备壁垒，实现互联互通', brief_en: 'Bridge devices for seamless connectivity', description_zh: '支持多种工业协议的高性能边缘网关，实现设备数据采集、协议转换、边缘计算与安全传输，广泛应用于智能制造、智慧工厂等工业物联网场景。', description_en: '', price: 88000, cover_image: '', category_id: 2, is_featured: true, is_active: true, sort_order: 4, created_at: '', updated_at: '' },
+  { id: 5, name_zh: '光储充一体化解决方案', name_en: 'Solar-Storage-Charging Solution', brief_zh: '清洁高效，构建绿色能源未来', brief_en: 'Clean and efficient, building green energy future', description_zh: '整合光伏发电、储能系统与智能充电设施的一体化解决方案，提供方案设计、设备选型、系统集成与运营管理服务，助力企业降低用能成本、实现碳中和目标。', description_en: '', price: 58000, cover_image: '', category_id: 3, is_featured: false, is_active: true, sort_order: 5, created_at: '', updated_at: '' },
+  { id: 6, name_zh: '智慧能源管理平台', name_en: 'Smart Energy Platform', brief_zh: '能耗可视可管，优化用能效率', brief_en: 'Visualize and optimize energy consumption', description_zh: '面向园区、工厂与商业建筑的智慧能源管理平台，实现光伏发电监控、储能调度、充电管理与能耗分析，通过AI算法优化用能策略，降低综合能源成本。', description_en: '', price: 68000, cover_image: '', category_id: 3, is_featured: false, is_active: true, sort_order: 6, created_at: '', updated_at: '' },
+  { id: 7, name_zh: '具身智能开发平台', name_en: 'Embodied Intelligence Platform', brief_zh: '让智能走进物理世界', brief_en: 'Bring intelligence into the physical world', description_zh: '融合大模型、视觉感知与运动控制的具身智能开发平台，提供仿真训练、算法部署、场景适配与应用开发工具，助力企业快速构建具身智能应用。', description_en: '', price: 280000, cover_image: '', category_id: 4, is_featured: false, is_active: true, sort_order: 7, created_at: '', updated_at: '' },
+  { id: 8, name_zh: '智能机器人集成方案', name_en: 'Smart Robot Integration', brief_zh: '场景化机器人应用，提升作业效率', brief_en: 'Scenario-based robotics for efficiency', description_zh: '面向巡检、物流、服务、制造等场景的具身智能机器人集成方案，结合行业需求提供机器人选型、系统集成、算法优化与运维服务。', description_en: '', price: 36000, cover_image: '', category_id: 4, is_featured: false, is_active: true, sort_order: 8, created_at: '', updated_at: '' },
 ]
 
 export const demoNewsCategories: NewsCategory[] = [
   { id: 1, name_zh: '企业新闻', name_en: 'Corporate News', description_zh: '', description_en: '', sort_order: 1, is_active: true },
-  { id: 2, name_zh: '行业资讯', name_en: 'Industry News', description_zh: '', description_en: '', sort_order: 2, is_active: true },
-  { id: 3, name_zh: '门店动态', name_en: 'Store News', description_zh: '', description_en: '', sort_order: 3, is_active: true },
+  { id: 2, name_zh: '行业洞察', name_en: 'Industry Insights', description_zh: '', description_en: '', sort_order: 2, is_active: true },
+  { id: 3, name_zh: '技术动态', name_en: 'Tech Updates', description_zh: '', description_en: '', sort_order: 3, is_active: true },
 ]
 
 export const demoNews: News[] = [
-  { id: 1, title_zh: '醇香咖啡荣获"2026年度最佳咖啡连锁品牌"', title_en: '', summary_zh: '在第十二届中国餐饮行业颁奖典礼上，醇香咖啡凭借卓越的产品品质和品牌影响力，荣获"2026年度最佳咖啡连锁品牌"殊荣。', summary_en: '', content_zh: '<p>在第十二届中国餐饮行业颁奖典礼上，醇香咖啡凭借卓越的产品品质和品牌影响力，荣获"2026年度最佳咖啡连锁品牌"殊荣。这是继2024年获得"最具投资价值咖啡品牌"之后，醇香咖啡获得的又一重要荣誉。</p><p>评委会表示，醇香咖啡在品牌传承、产品创新、门店扩张和消费者口碑等方面均表现出色，是当之无愧的行业标杆。</p>', content_en: '', cover_image: '', category_id: 1, slug: 'best-coffee-brand-2026', is_published: true, published_at: '2026-08-15', created_at: '', updated_at: '', category_name_zh: '企业新闻' },
-  { id: 2, title_zh: '第200家门店落户成都太古里', title_en: '', summary_zh: '醇香咖啡全国第200家门店在成都太古里正式开业，标志着品牌在全国布局中迈出了重要一步。', summary_en: '', content_zh: '<p>醇香咖啡全国第200家门店在成都太古里正式开业。成都作为中国西南地区的消费中心城市，是醇香咖啡全国布局的重要战略节点。</p><p>太古里店以"城市花园"为设计主题，融合了成都本地的茶文化元素与醇香咖啡的百年烘焙传统，打造出独特的消费体验空间。</p>', content_en: '', cover_image: '', category_id: 3, slug: 'store-200-chengdu', is_published: true, published_at: '2026-08-10', created_at: '', updated_at: '', category_name_zh: '门店动态' },
-  { id: 3, title_zh: '2026年中国咖啡市场趋势报告', title_en: '', summary_zh: '据最新行业报告显示，2026年中国咖啡市场规模突破5000亿元，连锁咖啡品牌市场集中度持续提升。', summary_en: '', content_zh: '<p>据中国咖啡行业协会发布的最新报告显示，2026年中国咖啡市场规模已突破5000亿元大关，年增长率达到18%。</p><p>报告指出，消费者对咖啡品质的要求日益提高，精品咖啡和特色饮品成为市场增长的主要驱动力。连锁品牌凭借标准化的品质管控和强大的供应链优势，市场集中度持续提升。</p>', content_en: '', cover_image: '', category_id: 2, slug: 'market-trend-2026', is_published: true, published_at: '2026-08-05', created_at: '', updated_at: '', category_name_zh: '行业资讯' },
-  { id: 4, title_zh: '醇香咖啡与云南咖啡产区达成战略合作', title_en: '', summary_zh: '醇香咖啡与云南省普洱市、保山市等核心咖啡产区签署战略合作协议，从源头把控咖啡豆品质。', summary_en: '', content_zh: '<p>醇香咖啡近日与云南省普洱市、保山市等核心咖啡产区签署了长期战略合作协议。此次合作将覆盖超过5000亩的优质咖啡种植基地。</p><p>通过深度合作，醇香咖啡将从源头把控咖啡豆品质，同时帮助当地咖农提升种植技术和管理水平，实现互利共赢。</p>', content_en: '', cover_image: '', category_id: 1, slug: 'yunnan-cooperation', is_published: true, published_at: '2026-07-28', created_at: '', updated_at: '', category_name_zh: '企业新闻' },
-  { id: 5, title_zh: '夏季新品发布会：冰爽系列惊艳亮相', title_en: '', summary_zh: '醇香咖啡2026夏季新品发布会在上海举行，推出6款冰爽系列新品，为消费者带来夏日清凉体验。', summary_en: '', content_zh: '<p>醇香咖啡2026夏季新品发布会在上海隆重举行。本次发布会推出了包括冰萃冷泡、水果气泡咖啡等在内的6款夏季新品。</p><p>其中，"热带风暴"系列以百香果、芒果等热带水果搭配冷萃咖啡，清新爽口，成为发布会上的最大亮点。</p>', content_en: '', cover_image: '', category_id: 1, slug: 'summer-new-products', is_published: true, published_at: '2026-07-20', created_at: '', updated_at: '', category_name_zh: '企业新闻' },
+  { id: 1, title_zh: '锦囊信息荣获"2026年度优秀数字化转型服务商"', title_en: '', summary_zh: '在第十届中国企业数字化发展论坛上，锦囊信息凭借领先的技术实力与卓越的客户口碑，荣获"2026年度优秀数字化转型服务商"称号。', summary_en: '', content_zh: '<p>在第十届中国企业数字化发展论坛上，锦囊信息凭借领先的技术实力与卓越的客户口碑，荣获"2026年度优秀数字化转型服务商"称号。这是继2024年获得"最具创新力信息咨询品牌"之后，公司获得的又一重要荣誉。</p><p>评委会表示，锦囊信息在技术创新、项目交付、客户满意度等方面均表现突出，是数字化转型服务领域的优秀代表。</p>', content_en: '', cover_image: '', category_id: 1, slug: 'best-digital-service-2026', is_published: true, published_at: '2026-08-15', created_at: '', updated_at: '', category_name_zh: '企业新闻' },
+  { id: 2, title_zh: '成都研发中心正式启用，强化西南区域服务能力', title_en: '', summary_zh: '锦囊信息成都研发中心在成都高新区正式揭牌启用，将重点投入物联网与人工智能技术研发，并为西南地区客户提供本地化服务。', summary_en: '', content_zh: '<p>锦囊信息成都研发中心在成都高新区正式揭牌启用。作为公司重要的区域研发布局，成都中心将重点投入物联网、人工智能与光储充技术等前沿技术研发。</p><p>中心建成后，将大幅提升公司对西南地区客户的本地化响应速度与服务能力，形成上海、北京、成都三地协同的研发服务体系。</p>', content_en: '', cover_image: '', category_id: 3, slug: 'chengdu-rd-center', is_published: true, published_at: '2026-08-10', created_at: '', updated_at: '', category_name_zh: '技术动态' },
+  { id: 3, title_zh: '2026年中国企业数字化转型趋势洞察', title_en: '', summary_zh: '最新研究报告显示，2026年中国企业数字化投入持续增长，物联网、人工智能与数据要素成为转型的核心驱动力。', summary_en: '', content_zh: '<p>据行业研究机构发布的最新报告显示，2026年中国企业数字化转型投入持续增长，物联网、人工智能与数据要素成为转型的核心驱动力。</p><p>报告指出，企业正从单一系统建设转向全链路数字化重构，对一体化解决方案、数据治理与安全合规的需求显著提升。具备行业理解与交付能力的信息咨询服务商将获得更多市场机会。</p>', content_en: '', cover_image: '', category_id: 2, slug: 'digital-trend-2026', is_published: true, published_at: '2026-08-05', created_at: '', updated_at: '', category_name_zh: '行业洞察' },
+  { id: 4, title_zh: '锦囊信息与华东理工大学达成产学研战略合作', title_en: '', summary_zh: '双方将在人工智能、具身智能技术人才培养与科研成果转化等领域展开深度合作，共建产学研创新平台。', summary_en: '', content_zh: '<p>锦囊信息与华东理工大学近日签署产学研战略合作协议。双方将在人工智能、具身智能、物联网技术人才培养、关键技术研发与科研成果转化等领域展开深度合作。</p><p>通过共建联合实验室与实习实践基地，双方将推动前沿技术研究成果向产业应用转化，同时为公司持续输送高素质技术人才，实现校企合作共赢。</p>', content_en: '', cover_image: '', category_id: 1, slug: 'university-partnership', is_published: true, published_at: '2026-07-28', created_at: '', updated_at: '', category_name_zh: '企业新闻' },
+  { id: 5, title_zh: '新一代智能化产品家族隆重发布', title_en: '', summary_zh: '锦囊信息2026新品发布会在上海举行，推出涵盖具身智能开发、光储充管理与企业级物联网的多款新产品。', summary_en: '', content_zh: '<p>锦囊信息2026新品发布会在上海隆重举行。本次发布会推出了涵盖具身智能开发平台、智慧能源管理与企业级物联网的多款新产品与平台升级。</p><p>其中，基于大模型的具身智能开发平台与光储充一体化解决方案成为发布会的亮点，展示了公司在智能技术与绿色能源融合方面的最新成果，获得与会客户与合作伙伴的高度关注。</p>', content_en: '', cover_image: '', category_id: 1, slug: 'new-products-2026', is_published: true, published_at: '2026-07-20', created_at: '', updated_at: '', category_name_zh: '企业新闻' },
 ]
 
 export const demoStores: Store[] = [
-  { id: 1, name: '南京东路旗舰店', address: '上海市黄浦区南京东路100号', phone: '021-6321-8888', latitude: 31.2397, longitude: 121.4856, business_hours: '07:00-23:00', province: '上海', city: '上海', district: '黄浦区', cover_image: '', is_active: true },
-  { id: 2, name: '国贸店', address: '北京市朝阳区建国门外大街1号国贸商城B1层', phone: '010-6505-8888', latitude: 39.9087, longitude: 116.4601, business_hours: '08:00-22:00', province: '北京', city: '北京', district: '朝阳区', cover_image: '', is_active: true },
-  { id: 3, name: '太古里店', address: '成都市锦江区中纱帽街8号成都远洋太古里', phone: '028-8666-8888', latitude: 30.6546, longitude: 104.0836, business_hours: '08:00-23:00', province: '四川', city: '成都', district: '锦江区', cover_image: '', is_active: true },
-  { id: 4, name: '西湖店', address: '杭州市上城区南山路147号', phone: '0571-8706-8888', latitude: 30.2421, longitude: 120.1595, business_hours: '07:30-22:30', province: '浙江', city: '杭州', district: '上城区', cover_image: '', is_active: true },
-  { id: 5, name: '天河城店', address: '广州市天河区天河路208号天河城1层', phone: '020-8559-8888', latitude: 23.1369, longitude: 113.3291, business_hours: '08:00-22:00', province: '广东', city: '广州', district: '天河区', cover_image: '', is_active: true },
-  { id: 6, name: '华强北店', address: '深圳市福田区华强北路1019号', phone: '0755-8376-8888', latitude: 22.5472, longitude: 114.0889, business_hours: '07:30-22:30', province: '广东', city: '深圳', district: '福田区', cover_image: '', is_active: true },
+  { id: 1, name: '宁波总部', address: '浙江省宁波市江北区长兴路689弄21号10幢112室', phone: '15858438256', latitude: 29.9458, longitude: 121.4740, business_hours: '09:00-18:00', province: '浙江', city: '宁波', district: '江北区', cover_image: '', is_active: true },
+  { id: 2, name: '北京分公司', address: '北京市海淀区中关村软件园二期9号楼', phone: '010-5888-6666', latitude: 39.9087, longitude: 116.4601, business_hours: '09:00-18:00', province: '北京', city: '北京', district: '海淀区', cover_image: '', is_active: false },
+  { id: 3, name: '成都研发中心', address: '成都市高新区天府软件园C区12栋', phone: '028-8888-6666', latitude: 30.6546, longitude: 104.0836, business_hours: '09:00-18:00', province: '四川', city: '成都', district: '高新区', cover_image: '', is_active: false },
+  { id: 4, name: '杭州分公司', address: '杭州市余杭区未来科技城海创园5号楼', phone: '0571-8888-6666', latitude: 30.2421, longitude: 120.1595, business_hours: '09:00-18:00', province: '浙江', city: '杭州', district: '余杭区', cover_image: '', is_active: false },
+  { id: 5, name: '广州分公司', address: '广州市天河区珠江新城华夏路10号', phone: '020-8888-6666', latitude: 23.1369, longitude: 113.3291, business_hours: '09:00-18:00', province: '广东', city: '广州', district: '天河区', cover_image: '', is_active: false },
+  { id: 6, name: '深圳研发中心', address: '深圳市南山区科技园南区科苑南路15号', phone: '0755-8888-6666', latitude: 22.5472, longitude: 114.0889, business_hours: '09:00-18:00', province: '广东', city: '深圳', district: '南山区', cover_image: '', is_active: false },
 ]
 
 export const demoCases: CaseItem[] = [
-  { id: 1, title_zh: '城市花园主题店', title_en: 'City Garden Theme Store', description_zh: '将自然融入都市空间，打造城市中的绿色咖啡绿洲，为顾客提供独特的沉浸式咖啡体验。', description_en: '', cover_image: '', slug: 'city-garden', sort_order: 1, is_active: true, created_at: '2026-06-01', updated_at: '' },
-  { id: 2, title_zh: '企业定制下午茶服务', title_en: 'Corporate Afternoon Tea', description_zh: '为知名企业定制专属下午茶方案，将醇香咖啡的品质服务延伸到企业办公空间。', description_en: '', cover_image: '', slug: 'corporate-tea', sort_order: 2, is_active: true, created_at: '2026-05-15', updated_at: '' },
-  { id: 3, title_zh: '咖啡文化公益课堂', title_en: 'Coffee Culture Workshop', description_zh: '面向社区开设免费咖啡文化课堂，传播咖啡知识，丰富社区文化生活。', description_en: '', cover_image: '', slug: 'coffee-workshop', sort_order: 3, is_active: true, created_at: '2026-05-01', updated_at: '' },
-  { id: 4, title_zh: '产地溯源之旅', title_en: 'Origin Trace Journey', description_zh: '组织咖啡爱好者前往云南产区，亲身体验从种植到采摘的咖啡旅程。', description_en: '', cover_image: '', slug: 'origin-journey', sort_order: 4, is_active: true, created_at: '2026-04-15', updated_at: '' },
-  { id: 5, title_zh: '跨界艺术联名', title_en: 'Art Crossover', description_zh: '携手知名艺术家推出联名系列，将咖啡文化与艺术美学完美融合。', description_en: '', cover_image: '', slug: 'art-crossover', sort_order: 5, is_active: true, created_at: '2026-04-01', updated_at: '' },
-  { id: 6, title_zh: '绿色环保计划', title_en: 'Green Initiative', description_zh: '全面推行可降解包装和咖啡渣回收计划，践行可持续发展理念。', description_en: '', cover_image: '', slug: 'green-initiative', sort_order: 6, is_active: true, created_at: '2026-03-15', updated_at: '' },
+  { id: 1, title_zh: '某大型制造企业数字化转型项目', title_en: 'Digital Transformation for Manufacturing', description_zh: '为客户构建覆盖生产、供应链与质量管理的数字化平台，实现业务流程全面打通，生产效率提升35%，交付周期缩短40%。', description_en: '', cover_image: '', slug: 'manufacturing-digital', sort_order: 1, is_active: true, created_at: '2026-06-01', updated_at: '' },
+  { id: 2, title_zh: '某汽车制造企业光储充一体化项目', title_en: 'Solar-Storage-Charging for Automotive', description_zh: '为客户园区建设光伏发电、储能与智能充电一体化系统，年发电量超500万度，综合用能成本降低40%，助力企业实现绿色低碳转型。', description_en: '', cover_image: '', slug: 'solar-storage-charging', sort_order: 2, is_active: true, created_at: '2026-05-15', updated_at: '' },
+  { id: 3, title_zh: '某连锁零售企业物联网平台建设', title_en: 'IoT Platform for Retail Chain', description_zh: '为全国门店部署物联网感知设备与数据采集平台，实现设备远程监控、能耗管理与智能运维，门店运营效率提升30%。', description_en: '', cover_image: '', slug: 'retail-iot', sort_order: 3, is_active: true, created_at: '2026-05-01', updated_at: '' },
+  { id: 4, title_zh: '某政府机构智慧政务平台', title_en: 'Smart Government Platform', description_zh: '打造一体化政务服务与协同办公平台，实现业务流程电子化与数据共享，群众办事材料精简60%，审批效率显著提升。', description_en: '', cover_image: '', slug: 'smart-government', sort_order: 4, is_active: true, created_at: '2026-04-15', updated_at: '' },
+  { id: 5, title_zh: '某物流企业具身智能巡检方案', title_en: 'Embodied Intelligence for Logistics', description_zh: '在物流园区部署具身智能巡检机器人，实现自动化巡检、异常识别与智能预警，人工巡检成本降低50%，安全检查覆盖率提升至100%。', description_en: '', cover_image: '', slug: 'embodied-inspection', sort_order: 5, is_active: true, created_at: '2026-04-01', updated_at: '' },
+  { id: 6, title_zh: '某教育集团智慧校园建设', title_en: 'Smart Campus for Education Group', description_zh: '构建覆盖教学、管理与服务的智慧校园生态，融合物联网感知、光储充技术与绿色能源应用，助力教育数字化升级。', description_en: '', cover_image: '', slug: 'smart-campus', sort_order: 6, is_active: true, created_at: '2026-03-15', updated_at: '' },
 ]
 
 export const demoRecruitments: Recruitment[] = [
-  { id: 1, title_zh: '高级咖啡烘焙师', title_en: '', channel: 'social', job_type: 'full_time', department: '生产部', location: '上海', education: '大专及以上', experience_years: 5, salary_min: 15000, salary_max: 25000, responsibilities_zh: '1. 负责咖啡豆的烘焙生产\n2. 研发新的烘焙配方\n3. 把控产品品质', responsibilities_en: '', requirements_zh: '1. 5年以上咖啡烘焙经验\n2. 熟悉各产区咖啡豆特性\n3. 持有SCA烘焙认证优先', requirements_en: '', benefits_zh: '五险一金、年度体检、员工咖啡福利、专业培训', benefits_en: '', is_active: true },
-  { id: 2, title_zh: '门店运营经理', title_en: '', channel: 'social', job_type: 'full_time', department: '运营部', location: '北京', education: '本科及以上', experience_years: 3, salary_min: 12000, salary_max: 20000, responsibilities_zh: '1. 负责门店日常运营管理\n2. 团队建设和人员培训\n3. 达成门店经营目标', responsibilities_en: '', requirements_zh: '1. 3年以上餐饮管理经验\n2. 优秀的团队领导能力\n3. 良好的服务意识', requirements_en: '', benefits_zh: '五险一金、绩效奖金、员工咖啡福利、晋升通道', benefits_en: '', is_active: true },
-  { id: 3, title_zh: '品牌营销总监', title_en: '', channel: 'social', job_type: 'full_time', department: '市场部', location: '上海', education: '本科及以上', experience_years: 8, salary_min: 25000, salary_max: 40000, responsibilities_zh: '1. 制定品牌营销策略\n2. 管理营销团队和预算\n3. 策划品牌活动', responsibilities_en: '', requirements_zh: '1. 8年以上品牌营销经验\n2. 丰富的媒体资源\n3. 出色的创意和执行力', requirements_en: '', benefits_zh: '五险一金、股票期权、年度旅游、高端培训', benefits_en: '', is_active: true },
-  { id: 4, title_zh: '前端开发工程师', title_en: '', channel: 'social', job_type: 'full_time', department: '技术部', location: '上海', education: '本科及以上', experience_years: 3, salary_min: 18000, salary_max: 30000, responsibilities_zh: '1. 负责公司官网和管理后台的前端开发\n2. 优化用户体验和页面性能\n3. 参与技术方案设计', responsibilities_en: '', requirements_zh: '1. 精通React/TypeScript\n2. 熟悉前端工程化\n3. 良好的审美能力', requirements_en: '', benefits_zh: '五险一金、弹性工作、技术分享、员工咖啡福利', benefits_en: '', is_active: true },
-  { id: 5, title_zh: '管理培训生', title_en: '', channel: 'campus', job_type: 'full_time', department: '综合管理', location: '全国', education: '本科及以上', experience_years: 0, salary_min: 8000, salary_max: 12000, responsibilities_zh: '1. 轮岗学习各业务模块\n2. 参与门店运营管理\n3. 完成培训考核计划', responsibilities_en: '', requirements_zh: '1. 2027届应届毕业生\n2. 热爱咖啡行业\n3. 优秀的学习能力和沟通能力', requirements_en: '', benefits_zh: '五险一金、系统培训、快速晋升通道、员工咖啡福利', benefits_en: '', is_active: true },
-  { id: 6, title_zh: '咖啡研发助理', title_en: '', channel: 'campus', job_type: 'full_time', department: '研发部', location: '上海', education: '本科及以上', experience_years: 0, salary_min: 7000, salary_max: 10000, responsibilities_zh: '1. 协助新品研发和测试\n2. 参与感官评测\n3. 整理研发数据', responsibilities_en: '', requirements_zh: '1. 食品科学相关专业\n2. 对咖啡有浓厚兴趣\n3. 细致认真的工作态度', requirements_en: '', benefits_zh: '五险一金、专业培训、员工咖啡福利', benefits_en: '', is_active: true },
+  { id: 1, title_zh: '物联网解决方案架构师', title_en: '', channel: 'social', job_type: 'full_time', department: '技术部', location: '宁波', education: '本科及以上', experience_years: 5, salary_min: 25000, salary_max: 40000, responsibilities_zh: '1. 负责企业级物联网解决方案的架构设计\n2. 主导设备接入、数据采集与边缘计算方案落地\n3. 参与技术评审与方案优化', responsibilities_en: '', requirements_zh: '1. 5年以上物联网相关经验，熟悉主流物联网协议\n2. 熟悉边缘计算、云平台与数据架构设计\n3. 有工业物联网或智慧园区项目经验者优先', requirements_en: '', benefits_zh: '五险一金、补充医疗保险、年度体检、技术培训、弹性工作', benefits_en: '', is_active: true },
+  { id: 2, title_zh: '项目经理', title_en: '', channel: 'social', job_type: 'full_time', department: '交付部', location: '宁波', education: '本科及以上', experience_years: 3, salary_min: 15000, salary_max: 25000, responsibilities_zh: '1. 负责信息化项目的全生命周期管理\n2. 制定项目计划，把控进度、成本与质量\n3. 协调客户与内部团队，保障项目顺利交付', responsibilities_en: '', requirements_zh: '1. 3年以上IT项目管理经验\n2. 熟悉软件工程流程与项目管理方法\n3. 具备良好的沟通协调与风险把控能力', requirements_en: '', benefits_zh: '五险一金、绩效奖金、项目奖金、带薪年假、晋升通道', benefits_en: '', is_active: true },
+  { id: 3, title_zh: '数字化转型咨询顾问', title_en: '', channel: 'social', job_type: 'full_time', department: '咨询部', location: '宁波', education: '本科及以上', experience_years: 5, salary_min: 25000, salary_max: 45000, responsibilities_zh: '1. 为企业提供数字化转型诊断与咨询服务\n2. 设计转型蓝图、路线图与实施方案\n3. 参与客户沟通与方案汇报', responsibilities_en: '', requirements_zh: '1. 5年以上咨询或企业信息化经验\n2. 熟悉企业数字化方法论与行业最佳实践\n3. 具备优秀的分析与方案撰写能力', requirements_en: '', benefits_zh: '五险一金、绩效奖金、专业培训、带薪年假、晋升通道', benefits_en: '', is_active: true },
+  { id: 4, title_zh: '前端开发工程师', title_en: '', channel: 'social', job_type: 'full_time', department: '技术部', location: '宁波', education: '本科及以上', experience_years: 3, salary_min: 18000, salary_max: 30000, responsibilities_zh: '1. 负责公司产品与项目的前端开发\n2. 优化用户体验与页面性能\n3. 参与前端技术架构设计与组件库建设', responsibilities_en: '', requirements_zh: '1. 精通React/Vue/TypeScript\n2. 熟悉前端工程化与性能优化\n3. 具备良好的代码规范与团队协作意识', requirements_en: '', benefits_zh: '五险一金、弹性工作、技术分享、带薪年假', benefits_en: '', is_active: true },
+  { id: 5, title_zh: '管理培训生', title_en: '', channel: 'campus', job_type: 'full_time', department: '综合管理', location: '宁波', education: '本科及以上', experience_years: 0, salary_min: 8000, salary_max: 12000, responsibilities_zh: '1. 在咨询、研发、交付等核心部门轮岗学习\n2. 参与实际项目，积累业务与技术经验\n3. 完成系统的培养计划与阶段考核', responsibilities_en: '', requirements_zh: '1. 2027届应届毕业生，计算机或相关专业优先\n2. 对信息咨询行业有浓厚兴趣\n3. 具备优秀的学习能力与沟通表达能力', requirements_en: '', benefits_zh: '五险一金、系统培训、导师带教、快速晋升通道', benefits_en: '', is_active: true },
+  { id: 6, title_zh: '具身智能算法工程师', title_en: '', channel: 'campus', job_type: 'full_time', department: '研发部', location: '宁波', education: '硕士及以上', experience_years: 0, salary_min: 15000, salary_max: 25000, responsibilities_zh: '1. 参与具身智能算法的研发与优化\n2. 负责机器人感知、规划与控制算法实现\n3. 参与算法训练、仿真测试与场景适配', responsibilities_en: '', requirements_zh: '1. 计算机、人工智能、自动化等相关专业，应届硕士毕业生\n2. 熟悉深度学习、强化学习与机器人学基础\n3. 具备良好的编程能力与动手能力', requirements_en: '', benefits_zh: '五险一金、专业培训、导师带教、带薪年假', benefits_en: '', is_active: true },
 ]
 
 export const demoMilestones: Milestone[] = [
-  { id: 1, year: '2005', title_zh: '品牌创立', title_en: 'Brand Founded', description_zh: '醇香咖啡在上海南京路开设第一家门店，开启百年品牌的新篇章。', description_en: '', sort_order: 1 },
-  { id: 2, year: '2010', title_zh: '区域扩张', title_en: 'Regional Expansion', description_zh: '门店数量突破20家，覆盖长三角核心城市，建立区域品牌影响力。', description_en: '', sort_order: 2 },
-  { id: 3, year: '2015', title_zh: '品牌升级', title_en: 'Brand Upgrade', description_zh: '启动加盟体系，门店数量达到80家，完成品牌形象全面升级。', description_en: '', sort_order: 3 },
-  { id: 4, year: '2020', title_zh: '全国布局', title_en: 'National Layout', description_zh: '门店突破150家，覆盖全国30+城市，成为国内知名咖啡连锁品牌。', description_en: '', sort_order: 4 },
-  { id: 5, year: '2026', title_zh: '新的里程碑', title_en: 'New Milestone', description_zh: '全国门店超过200家，覆盖50+城市，持续引领中国咖啡行业发展。', description_en: '', sort_order: 5 },
+  { id: 1, year: '2021', title_zh: '公司创立', title_en: 'Company Founded', description_zh: '锦囊信息在宁波成立，聚焦企业数字化转型咨询，开启信息咨询与咨询服务之路。', description_en: '', sort_order: 1 },
+  { id: 2, year: '2022', title_zh: '业务起步', title_en: 'Business Launch', description_zh: '组建核心咨询与技术团队，服务首批客户，建立数字化转型咨询与项目实施能力。', description_en: '', sort_order: 2 },
+  { id: 3, year: '2023', title_zh: '业务拓展', title_en: 'Business Expansion', description_zh: '拓展企业级物联网业务，服务客户突破100家，形成华东区业务布局与市场口碑。', description_en: '', sort_order: 3 },
+  { id: 4, year: '2024', title_zh: '技术升级', title_en: 'Technology Upgrade', description_zh: '布局光储充技术与具身智能领域，推出自主解决方案，完成从咨询向综合解决方案的升级。', description_en: '', sort_order: 4 },
+  { id: 5, year: '2026', title_zh: '新的里程碑', title_en: 'New Milestone', description_zh: '形成数字化转型、企业级物联网、光储充技术、具身智能四大核心业务体系，持续助力企业智能化升级。', description_en: '', sort_order: 5 },
 ]
+
+// ============================================================
+// 网站基本信息配置
+// 公司名称、简介、联系方式等在这里修改，全站自动更新
+// ============================================================
+
+// 自动查找总部网点：优先名称含"总部"的启用网点，否则取第一个启用网点
+const headquarters =
+  demoStores.find(store => store.name.includes('总部') && store.is_active) ||
+  demoStores.find(store => store.is_active)
+
+export const siteConfig = {
+  // 公司名称
+  name: '宁波锦囊信息咨询有限公司',
+  nameEn: 'Kingknow Tech',
+
+  // 品牌口号
+  slogan: '技术驱动，智慧未来',
+  sloganEn: 'Tech-Driven, Smart Future',
+
+  // 网站描述（用于页面简介和 SEO）
+  description: '锦囊信息（Kingknow Tech），专业信息咨询公司，提供数字化转型、企业级物联网、光储充技术与具身智能解决方案。',
+
+  // 公司简介（关于我们页面的品牌故事）
+  intro: [
+    '宁波锦囊信息咨询有限公司（Kingknow Tech）创立于2021年，是一家专业的信息咨询公司，致力于为企业提供专业的数字化转型、企业级物联网、光储充技术与具身智能解决方案。',
+    '锦囊信息始终坚持"专业咨询、技术赋能"的理念。我们汇聚物联网、人工智能与绿色能源领域的前沿技术，构建核心能力；我们坚持高标准交付体系，由资深顾问与工程师团队精准把控每一个环节。',
+    '五年来，锦囊信息不仅是一家咨询服务商，更是企业数字化转型的同行者。我们相信，一项好技术，能够驱动增长，连接未来。',
+  ],
+
+  // 首页简介（首页"关于锦囊信息"板块）
+  homeIntro: [
+    '锦囊信息（Kingknow Tech）创立于2021年，是一家专业的信息咨询公司。我们致力于提供数字化转型、企业级物联网、光储充技术与具身智能解决方案。',
+    '锦囊信息始终不忘初心，致力于为每一家企业提供专业可靠的智能化服务。',
+  ],
+
+  // 联系方式
+  // 地址自动取自总部网点（在 demoStores 中修改），其余单独设置
+  contact: {
+    address: headquarters?.address || '请设置总部网点地址',
+    phone: '15858438256',
+    email: 'admin@jinnang.tech',
+    workTime: '周一至周五 09:00-18:00',
+    wechat: '',
+    weibo: '',
+    douyin: '',
+  },
+
+  // 备案信息
+  beian: {
+    // 公安备案
+    police: '浙公网安备33020502001433号',
+    policeUrl: 'https://beian.mps.gov.cn/#/query/webSearch?code=33020502001433',
+    // ICP 备案
+    icp: '浙ICP备2026013099号',
+    icpUrl: 'https://beian.miit.gov.cn/#/Integrated/index',
+  },
+}

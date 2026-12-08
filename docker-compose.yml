@@ -1,10 +1,10 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: chunxiang-postgres
+    container_name: kingknow-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: chunxiang_coffee
+      POSTGRES_DB: kingknow_tech
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -21,7 +21,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: chunxiang-redis
+    container_name: kingknow-redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -37,7 +37,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: chunxiang-backend
+    container_name: kingknow-backend
     restart: unless-stopped
     ports:
       - "8000:8000"
@@ -55,7 +55,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: chunxiang-frontend
+    container_name: kingknow-frontend
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -69,7 +69,7 @@ services:
     build:
       context: ./admin
       dockerfile: Dockerfile
-    container_name: chunxiang-admin
+    container_name: kingknow-admin
     restart: unless-stopped
     ports:
       - "3001:3001"
@@ -81,7 +81,7 @@ services:
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: chunxiang-nginx
+    container_name: kingknow-nginx
     restart: unless-stopped
     ports:
       - "80:80"

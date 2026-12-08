@@ -13,7 +13,7 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: chunxiang_coffee
+          POSTGRES_DB: kingknow_tech
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports:
@@ -48,7 +48,7 @@ jobs:
           pip install pytest pytest-asyncio
           pytest tests/ -v
         env:
-          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/chunxiang_coffee
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/kingknow_tech
 
   frontend-build:
     runs-on: ubuntu-latest

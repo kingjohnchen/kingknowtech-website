@@ -16,7 +16,7 @@
   </defs>
 
   <rect width="680" height="530" fill="#fafafa" rx="8"/>
-  <text x="340" y="24" class="ttl">醇香咖啡 — 数据库 ER 图（业务实体）</text>
+  <text x="340" y="24" class="ttl">锦囊信息 — 数据库 ER 图（业务实体）</text>
   <text x="340" y="40" class="sub">PK = 主键 · FK = 外键 · 仅展示核心字段与关系</text>
 
   <!-- ====== Row 1: products, product_categories, product_images, news ====== -->

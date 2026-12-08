@@ -6,7 +6,7 @@ export function NotFoundPage() {
   return (
     <>
       <Helmet>
-        <title>页面未找到 - 醇香咖啡</title>
+        <title>页面未找到 - 锦囊信息</title>
       </Helmet>
 
       <div className="not-found-page">

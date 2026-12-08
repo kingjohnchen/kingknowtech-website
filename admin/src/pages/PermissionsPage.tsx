@@ -20,16 +20,16 @@ const mockPermissions: PermissionRecord[] = [
   { id: 5, name: '查看新闻', code: 'news:view', module: '新闻管理', description: '查看新闻列表和详情', is_active: true },
   { id: 6, name: '创建新闻', code: 'news:create', module: '新闻管理', description: '发布新闻', is_active: true },
   { id: 7, name: '编辑新闻', code: 'news:update', module: '新闻管理', description: '修改新闻内容', is_active: true },
-  { id: 8, name: '查看门店', code: 'store:view', module: '门店管理', description: '查看门店信息', is_active: true },
-  { id: 9, name: '创建门店', code: 'store:create', module: '门店管理', description: '添加新门店', is_active: true },
-  { id: 10, name: '审核加盟', code: 'franchise:update', module: '加盟管理', description: '审核加盟申请', is_active: true },
+  { id: 8, name: '查看网点', code: 'store:view', module: '网点管理', description: '查看网点信息', is_active: true },
+  { id: 9, name: '创建网点', code: 'store:create', module: '网点管理', description: '添加新网点', is_active: true },
+  { id: 10, name: '审核合作', code: 'franchise:update', module: '合作管理', description: '审核合作申请', is_active: true },
 ];
 
 const permissionTree = [
   { title: '产品管理', key: 'module-product', children: [{ title: '查看产品', key: '1' }, { title: '创建产品', key: '2' }, { title: '编辑产品', key: '3' }, { title: '删除产品', key: '4' }] },
   { title: '新闻管理', key: 'module-news', children: [{ title: '查看新闻', key: '5' }, { title: '创建新闻', key: '6' }, { title: '编辑新闻', key: '7' }] },
-  { title: '门店管理', key: 'module-store', children: [{ title: '查看门店', key: '8' }, { title: '创建门店', key: '9' }] },
-  { title: '加盟管理', key: 'module-franchise', children: [{ title: '审核加盟', key: '10' }] },
+  { title: '网点管理', key: 'module-store', children: [{ title: '查看网点', key: '8' }, { title: '创建网点', key: '9' }] },
+  { title: '合作管理', key: 'module-franchise', children: [{ title: '审核合作', key: '10' }] },
 ];
 
 export function PermissionsPage() {

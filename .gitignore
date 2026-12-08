@@ -36,3 +36,7 @@ Thumbs.db
 # Docker volumes
 pgdata/
 redisdata/
+
+# Build cache / Office temp files
+*.tsbuildinfo
+~$*

@@ -91,7 +91,7 @@ async def get_franchise_application(
     )
     application = result.scalar_one_or_none()
     if not application:
-        raise HTTPException(status_code=404, detail="加盟申请不存在")
+        raise HTTPException(status_code=404, detail="合作申请不存在")
     return FranchiseApplicationResponse.model_validate(application)
 
 
@@ -110,7 +110,7 @@ async def review_franchise_application(
     )
     application = result.scalar_one_or_none()
     if not application:
-        raise HTTPException(status_code=404, detail="加盟申请不存在")
+        raise HTTPException(status_code=404, detail="合作申请不存在")
 
     application.status = data.status
     application.remark = data.remark
@@ -136,7 +136,7 @@ async def delete_franchise_application(
     )
     application = result.scalar_one_or_none()
     if not application:
-        raise HTTPException(status_code=404, detail="加盟申请不存在")
+        raise HTTPException(status_code=404, detail="合作申请不存在")
 
     application.is_deleted = True
     application.deleted_by = current_user.id

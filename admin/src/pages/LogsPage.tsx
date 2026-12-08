@@ -13,11 +13,11 @@ interface LogRecord {
 }
 
 const mockLogs: LogRecord[] = [
-  { id: 1, operator: 'admin', action: '创建', module: '产品管理', target: '冰萃冷泡', ip: '192.168.1.100', created_at: '2026-08-27 14:30:00' },
-  { id: 2, operator: 'admin', action: '发布', module: '新闻管理', target: '醇香咖啡荣获2026年度最佳品牌', ip: '192.168.1.100', created_at: '2026-08-27 11:20:00' },
-  { id: 3, operator: 'editor', action: '编辑', module: '产品管理', target: '经典拿铁', ip: '192.168.1.101', created_at: '2026-08-27 10:15:00' },
-  { id: 4, operator: 'admin', action: '审核通过', module: '加盟管理', target: '张先生-南京', ip: '192.168.1.100', created_at: '2026-08-26 16:45:00' },
-  { id: 5, operator: 'operator', action: '新增', module: '门店管理', target: '杭州西湖店', ip: '192.168.1.102', created_at: '2026-08-26 14:00:00' },
+  { id: 1, operator: 'admin', action: '创建', module: '产品管理', target: '企业资源管理平台', ip: '192.168.1.100', created_at: '2026-08-27 14:30:00' },
+  { id: 2, operator: 'admin', action: '发布', module: '新闻管理', target: '锦囊信息荣获2026年度优秀服务商', ip: '192.168.1.100', created_at: '2026-08-27 11:20:00' },
+  { id: 3, operator: 'editor', action: '编辑', module: '产品管理', target: '客户关系管理系统', ip: '192.168.1.101', created_at: '2026-08-27 10:15:00' },
+  { id: 4, operator: 'admin', action: '审核通过', module: '合作管理', target: '张先生-南京', ip: '192.168.1.100', created_at: '2026-08-26 16:45:00' },
+  { id: 5, operator: 'operator', action: '新增', module: '网点管理', target: '杭州分公司', ip: '192.168.1.102', created_at: '2026-08-26 14:00:00' },
   { id: 6, operator: 'admin', action: '登录', module: '系统', target: '-', ip: '192.168.1.100', created_at: '2026-08-26 09:00:00' },
   { id: 7, operator: 'editor', action: '删除', module: '案例管理', target: '旧案例', ip: '192.168.1.101', created_at: '2026-08-25 17:30:00' },
   { id: 8, operator: 'admin', action: '修改', module: '用户管理', target: 'editor', ip: '192.168.1.100', created_at: '2026-08-25 15:00:00' },
@@ -59,8 +59,8 @@ export function LogsPage() {
         <Select placeholder="模块" allowClear style={{ width: 150 }}>
           <Select.Option value="product">产品管理</Select.Option>
           <Select.Option value="news">新闻管理</Select.Option>
-          <Select.Option value="store">门店管理</Select.Option>
-          <Select.Option value="franchise">加盟管理</Select.Option>
+          <Select.Option value="store">网点管理</Select.Option>
+          <Select.Option value="franchise">合作管理</Select.Option>
           <Select.Option value="system">系统</Select.Option>
         </Select>
       </Space>

@@ -1,10 +1,10 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: chunxiang-postgres
+    container_name: kingknow-postgres
     restart: always
     environment:
-      POSTGRES_DB: chunxiang_coffee
+      POSTGRES_DB: kingknow_tech
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
@@ -19,7 +19,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: chunxiang-redis
+    container_name: kingknow-redis
     restart: always
     volumes:
       - redisdata:/data
@@ -33,7 +33,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile.prod
-    container_name: chunxiang-backend
+    container_name: kingknow-backend
     restart: always
     env_file:
       - ./backend/.env.prod
@@ -45,7 +45,7 @@ services:
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: chunxiang-nginx
+    container_name: kingknow-nginx
     restart: always
     ports:
       - "80:80"

@@ -78,6 +78,35 @@
   margin: 0;
 }
 
+.footer-beian {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.beian-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.beian-link:hover {
+  color: var(--color-text-inverse);
+}
+
+.beian-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 768px) {
   .footer {
     padding: var(--spacing-2xl) 0 var(--spacing-lg);

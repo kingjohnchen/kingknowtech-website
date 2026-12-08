@@ -16,10 +16,10 @@ interface FranchiseRecord {
 }
 
 const budgetMap: Record<string, string> = {
-  below_200k: '20万以下',
-  '200k_500k': '20-50万',
-  '500k_1m': '50-100万',
-  above_1m: '100万以上',
+  channel_partner: '渠道合作',
+  'tech_partner': '技术合作',
+  'project_partner': '项目合作',
+  strategic_partner: '战略合作',
 };
 
 const statusColors: Record<string, string> = {
@@ -35,11 +35,11 @@ const statusLabels: Record<string, string> = {
 };
 
 const mockApplications: FranchiseRecord[] = [
-  { id: 1, applicant_name: '张先生', phone: '138****1234', email: 'zhang@example.com', city: '成都', investment_budget: '500k_1m', status: 'pending', message: '希望在成都高新区开设一家醇香咖啡门店', created_at: '2026-08-25' },
-  { id: 2, applicant_name: '李女士', phone: '139****5678', email: 'li@example.com', city: '武汉', investment_budget: '200k_500k', status: 'pending', message: '对咖啡行业非常感兴趣，希望了解更多加盟政策', created_at: '2026-08-23' },
-  { id: 3, applicant_name: '王先生', phone: '136****9012', email: 'wang@example.com', city: '南京', investment_budget: 'above_1m', status: 'approved', message: '计划在南京开设3家门店', created_at: '2026-08-20' },
-  { id: 4, applicant_name: '赵女士', phone: '135****3456', email: 'zhao@example.com', city: '重庆', investment_budget: 'below_200k', status: 'rejected', message: '', created_at: '2026-08-18' },
-  { id: 5, applicant_name: '刘先生', phone: '137****7890', email: 'liu@example.com', city: '西安', investment_budget: '200k_500k', status: 'pending', message: '有餐饮行业经验，希望加盟醇香咖啡', created_at: '2026-08-15' },
+  { id: 1, applicant_name: '张先生', phone: '138****1234', email: 'zhang@example.com', city: '成都', investment_budget: 'project_partner', status: 'pending', message: '希望在成都高新区开展渠道合作', created_at: '2026-08-25' },
+  { id: 2, applicant_name: '李女士', phone: '139****5678', email: 'li@example.com', city: '武汉', investment_budget: 'tech_partner', status: 'pending', message: '对信息技术行业非常感兴趣，希望了解更多合作政策', created_at: '2026-08-23' },
+  { id: 3, applicant_name: '王先生', phone: '136****9012', email: 'wang@example.com', city: '南京', investment_budget: 'strategic_partner', status: 'approved', message: '计划在华东区域开展项目合作', created_at: '2026-08-20' },
+  { id: 4, applicant_name: '赵女士', phone: '135****3456', email: 'zhao@example.com', city: '重庆', investment_budget: 'channel_partner', status: 'rejected', message: '', created_at: '2026-08-18' },
+  { id: 5, applicant_name: '刘先生', phone: '137****7890', email: 'liu@example.com', city: '西安', investment_budget: 'tech_partner', status: 'pending', message: '有丰富的政企客户资源，希望开展战略合作', created_at: '2026-08-15' },
 ];
 
 export function FranchisePage() {
@@ -58,7 +58,7 @@ export function FranchisePage() {
     { title: '联系电话', dataIndex: 'phone' },
     { title: '意向城市', dataIndex: 'city' },
     {
-      title: '投资预算',
+      title: '合作类型',
       dataIndex: 'investment_budget',
       render: (v: string) => budgetMap[v] || v,
     },
@@ -86,7 +86,7 @@ export function FranchisePage() {
   ];
 
   return (
-    <Card title="加盟申请管理">
+    <Card title="合作申请管理">
       <Table columns={columns} dataSource={applications} rowKey="id" pagination={{ pageSize: 10 }} />
 
       <Modal title="申请详情" open={detailOpen} onCancel={() => setDetailOpen(false)} footer={null} width={600}>
@@ -96,7 +96,7 @@ export function FranchisePage() {
             <Descriptions.Item label="联系电话">{currentRecord.phone}</Descriptions.Item>
             <Descriptions.Item label="邮箱">{currentRecord.email}</Descriptions.Item>
             <Descriptions.Item label="意向城市">{currentRecord.city}</Descriptions.Item>
-            <Descriptions.Item label="投资预算">{budgetMap[currentRecord.investment_budget]}</Descriptions.Item>
+            <Descriptions.Item label="合作类型">{budgetMap[currentRecord.investment_budget]}</Descriptions.Item>
             <Descriptions.Item label="状态">
               <Tag color={statusColors[currentRecord.status]}>{statusLabels[currentRecord.status]}</Tag>
             </Descriptions.Item>

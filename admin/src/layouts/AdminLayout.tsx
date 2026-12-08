@@ -6,7 +6,7 @@ import {
   UserOutlined,
   TeamOutlined,
   SafetyOutlined,
-  CoffeeOutlined,
+  AppstoreOutlined,
   FileTextOutlined,
   ShopOutlined,
   CameraOutlined,
@@ -40,7 +40,7 @@ const menuItems: MenuItem[] = [
     icon: <FileTextOutlined />,
     label: '内容管理',
     children: [
-      { key: '/products', icon: <CoffeeOutlined />, label: '产品管理' },
+      { key: '/products', icon: <AppstoreOutlined />, label: '产品管理' },
       { key: '/news', icon: <FileTextOutlined />, label: '新闻管理' },
       { key: '/banners', icon: <CameraOutlined />, label: 'Banner管理' },
       { key: '/cases', icon: <TeamOutlined />, label: '案例管理' },
@@ -51,8 +51,8 @@ const menuItems: MenuItem[] = [
     icon: <ShopOutlined />,
     label: '业务管理',
     children: [
-      { key: '/stores', icon: <ShopOutlined />, label: '门店管理' },
-      { key: '/franchise', icon: <TeamOutlined />, label: '加盟申请' },
+      { key: '/stores', icon: <ShopOutlined />, label: '网点管理' },
+      { key: '/franchise', icon: <TeamOutlined />, label: '合作申请' },
       { key: '/recruitment', icon: <TeamOutlined />, label: '招聘管理' },
     ],
   },
@@ -131,7 +131,7 @@ export function AdminLayout() {
               overflow: 'hidden',
             }}
           >
-            {collapsed ? '醇香' : '醇香咖啡管理'}
+            {collapsed ? '锦囊' : '锦囊信息管理'}
           </h1>
         </div>
         <Menu

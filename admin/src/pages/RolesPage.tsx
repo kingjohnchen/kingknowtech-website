@@ -14,7 +14,7 @@ interface RoleRecord {
 const mockRoles: RoleRecord[] = [
   { id: 1, name: '超级管理员', description: '拥有系统所有权限', permissions: ['全部权限'], user_count: 1 },
   { id: 2, name: '内容编辑', description: '管理产品、新闻、案例等内容', permissions: ['product:view', 'product:create', 'product:update', 'news:view', 'news:create', 'news:update'], user_count: 2 },
-  { id: 3, name: '运营管理员', description: '管理门店、加盟、招聘等业务', permissions: ['store:view', 'store:create', 'store:update', 'franchise:view', 'franchise:update'], user_count: 1 },
+  { id: 3, name: '运营管理员', description: '管理网点、合作、招聘等业务', permissions: ['store:view', 'store:create', 'store:update', 'franchise:view', 'franchise:update'], user_count: 1 },
 ];
 
 export function RolesPage() {
@@ -75,7 +75,7 @@ export function RolesPage() {
                 <Select.Option value="news:update">编辑</Select.Option>
                 <Select.Option value="news:delete">删除</Select.Option>
               </Select.OptGroup>
-              <Select.OptGroup label="门店管理">
+              <Select.OptGroup label="网点管理">
                 <Select.Option value="store:view">查看</Select.Option>
                 <Select.Option value="store:create">创建</Select.Option>
                 <Select.Option value="store:update">编辑</Select.Option>

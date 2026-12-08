@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Form, Input, Button, Card, message, Typography } from 'antd';
-import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { UserOutlined, LockOutlined, ExperimentOutlined } from '@ant-design/icons';
 import { authApi } from '@/api/auth';
 import { useAuthStore } from '@/stores/auth';
 
@@ -30,6 +30,17 @@ export function LoginPage() {
     }
   };
 
+  // 演示模式：无需后端，直接进入后台预览
+  const handleDemoLogin = () => {
+    setAuth({
+      accessToken: 'demo-token',
+      refreshToken: 'demo-refresh-token',
+      user: { id: 1, username: 'admin', realName: '演示管理员', avatar: null },
+    });
+    message.success('已进入演示模式（不连接数据库，写入操作不可用）');
+    navigate('/');
+  };
+
   return (
     <div
       style={{
@@ -37,7 +48,7 @@ export function LoginPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #4A2E18 0%, #8B5A2B 100%)',
+        background: 'linear-gradient(135deg, #0958D9 0%, #4096FF 100%)',
       }}
     >
       <Card
@@ -49,8 +60,8 @@ export function LoginPage() {
         styles={{ body: { padding: '40px 32px' } }}
       >
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <Title level={3} style={{ marginBottom: 8, color: '#6B4226' }}>
-            醇香咖啡
+          <Title level={3} style={{ marginBottom: 8, color: '#1677FF' }}>
+            锦囊信息
           </Title>
           <Text type="secondary">后台管理系统</Text>
         </div>
@@ -78,9 +89,19 @@ export function LoginPage() {
         </Form>
 
         <div style={{ textAlign: 'center' }}>
-          <Text type="secondary" style={{ fontSize: 12 }}>
-            默认账号: admin / admin123
-          </Text>
+          <Button
+            type="text"
+            icon={<ExperimentOutlined />}
+            onClick={handleDemoLogin}
+            style={{ color: '#1677FF', marginBottom: 8 }}
+          >
+            演示模式（无需后端，直接预览）
+          </Button>
+          <div>
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              正式账号: admin / Admin123456（需启动后端与 PostgreSQL）
+            </Text>
+          </div>
         </div>
       </Card>
     </div>

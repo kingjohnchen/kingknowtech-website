@@ -15,10 +15,10 @@ interface UserRecord {
 }
 
 const mockUsers: UserRecord[] = [
-  { id: 1, username: 'admin', email: 'admin@chunxiang.com', real_name: '超级管理员', is_active: true, is_superuser: true, roles: ['超级管理员'], created_at: '2026-01-01' },
-  { id: 2, username: 'editor', email: 'editor@chunxiang.com', real_name: '内容编辑', is_active: true, is_superuser: false, roles: ['内容编辑'], created_at: '2026-03-15' },
-  { id: 3, username: 'operator', email: 'operator@chunxiang.com', real_name: '运营管理员', is_active: true, is_superuser: false, roles: ['运营管理员'], created_at: '2026-05-20' },
-  { id: 4, username: 'zhangsan', email: 'zhang@chunxiang.com', real_name: '张三', is_active: false, is_superuser: false, roles: ['内容编辑'], created_at: '2026-06-10' },
+  { id: 1, username: 'admin', email: 'admin@kingknow.com', real_name: '超级管理员', is_active: true, is_superuser: true, roles: ['超级管理员'], created_at: '2026-01-01' },
+  { id: 2, username: 'editor', email: 'editor@kingknow.com', real_name: '内容编辑', is_active: true, is_superuser: false, roles: ['内容编辑'], created_at: '2026-03-15' },
+  { id: 3, username: 'operator', email: 'operator@kingknow.com', real_name: '运营管理员', is_active: true, is_superuser: false, roles: ['运营管理员'], created_at: '2026-05-20' },
+  { id: 4, username: 'zhangsan', email: 'zhang@kingknow.com', real_name: '张三', is_active: false, is_superuser: false, roles: ['内容编辑'], created_at: '2026-06-10' },
 ];
 
 export function UsersPage() {

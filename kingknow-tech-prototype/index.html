@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>醇香咖啡 - 官方网站</title>
+<title>锦囊信息 - 官方网站</title>
 <style>
 /* ===== CSS Variables ===== */
 :root {
@@ -484,15 +484,15 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   font-family: 'Microsoft YaHei', sans-serif;
 }
 
-/* ===== Franchise Entry ===== */
-.franchise-entry {
+/* ===== Partnership Entry ===== */
+.partnership-entry {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   margin-bottom: 2.5rem;
 }
 
-.franchise-card {
+.partnership-card {
   text-align: center;
   padding: 2.5rem 1.5rem;
   background: var(--white);
@@ -501,9 +501,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   transition: var(--transition);
 }
 
-.franchise-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.partnership-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
-.franchise-icon {
+.partnership-icon {
   width: 64px;
   height: 64px;
   margin: 0 auto 1.25rem;
@@ -514,13 +514,13 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   justify-content: center;
 }
 
-.franchise-icon svg { width: 28px; height: 28px; color: var(--accent); }
+.partnership-icon svg { width: 28px; height: 28px; color: var(--accent); }
 
-.franchise-card h4 { margin-bottom: 0.5rem; }
+.partnership-card h4 { margin-bottom: 0.5rem; }
 
-.franchise-card p { color: var(--text-muted); font-size: 0.9rem; }
+.partnership-card p { color: var(--text-muted); font-size: 0.9rem; }
 
-.franchise-cta { text-align: center; }
+.partnership-cta { text-align: center; }
 
 /* ===== News Cards ===== */
 .news-grid {
@@ -973,7 +973,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   font-size: 0.9rem;
 }
 
-/* ===== Store Locator ===== */
+/* ===== Office Locator ===== */
 .store-search {
   display: flex;
   gap: 1rem;
@@ -1041,15 +1041,15 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 .store-card .store-info span { display: flex; align-items: center; gap: 0.4rem; }
 .store-card .store-info svg { width: 14px; height: 14px; min-width: 14px; }
 
-/* ===== Franchise Page ===== */
-.franchise-features {
+/* ===== Partnership Page ===== */
+.partnership-features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   margin-bottom: 3rem;
 }
 
-.franchise-feature {
+.partnership-feature {
   text-align: center;
   padding: 2rem;
   background: var(--white);
@@ -1057,7 +1057,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   box-shadow: var(--shadow);
 }
 
-.franchise-feature .icon {
+.partnership-feature .icon {
   width: 56px;
   height: 56px;
   margin: 0 auto 1rem;
@@ -1068,12 +1068,12 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   justify-content: center;
 }
 
-.franchise-feature .icon svg { width: 24px; height: 24px; color: var(--accent); }
-.franchise-feature h4 { margin-bottom: 0.5rem; }
-.franchise-feature p { color: var(--text-muted); font-size: 0.9rem; }
+.partnership-feature .icon svg { width: 24px; height: 24px; color: var(--accent); }
+.partnership-feature h4 { margin-bottom: 0.5rem; }
+.partnership-feature p { color: var(--text-muted); font-size: 0.9rem; }
 
-/* Franchise Process */
-.franchise-process {
+/* Partnership Process */
+.partnership-process {
   display: flex;
   justify-content: center;
   gap: 1rem;
@@ -1288,8 +1288,8 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
-  .news-grid, .case-grid, .store-grid, .franchise-features { grid-template-columns: 1fr; }
-  .franchise-entry { grid-template-columns: 1fr; }
+  .news-grid, .case-grid, .store-grid, .partnership-features { grid-template-columns: 1fr; }
+  .partnership-entry { grid-template-columns: 1fr; }
 
   .news-list-item { grid-template-columns: 1fr; }
   .news-list-body { padding: 1.25rem; }
@@ -1322,7 +1322,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         <path d="M12 28c0-6 4-12 8-16 4 4 8 10 8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         <path d="M16 28c0-3 2-7 4-9 2 2 4 6 4 9" fill="currentColor" opacity="0.3"/>
       </svg>
-      <span>醇香咖啡</span>
+      <span>锦囊信息</span>
     </a>
 
     <div class="nav-menu" id="navMenu">
@@ -1336,7 +1336,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </a>
         <div class="nav-dropdown">
           <a onclick="navigateTo('products')">产品中心</a>
-          <a onclick="navigateTo('cases')">新案例展示</a>
+          <a onclick="navigateTo('cases')">合作案例展示</a>
         </div>
       </div>
       <div class="nav-item">
@@ -1365,12 +1365,12 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </a>
         <div class="nav-dropdown">
-          <a onclick="navigateTo('about')">关于醇香</a>
+          <a onclick="navigateTo('about')">关于锦囊</a>
           <a onclick="navigateTo('history')">发展历程</a>
           <a onclick="navigateTo('brand')">品牌介绍</a>
           <a onclick="navigateTo('contact')">联系我们</a>
-          <a onclick="navigateTo('stores')">门店查询</a>
-          <a onclick="navigateTo('franchise')">加盟合作</a>
+          <a onclick="navigateTo('stores')">服务网点</a>
+          <a onclick="navigateTo('partnership')">商务合作</a>
         </div>
       </div>
     </div>
@@ -1395,8 +1395,8 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
       <div class="placeholder-img" style="width:100%;height:100%;background:linear-gradient(135deg,#3E2723,#5D4037);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:1.2rem;">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <h1 class="hero-title">传承经典 醇香百年</h1>
-          <p class="hero-subtitle">每一杯咖啡，都是一段关于匠心与品质的故事</p>
+          <h1 class="hero-title">技术驱动 智慧未来</h1>
+          <p class="hero-subtitle">每一项技术，都是一段关于创新与价值的故事</p>
           <a class="hero-btn" onclick="navigateTo('products')">探索产品</a>
         </div>
       </div>
@@ -1405,8 +1405,8 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
       <div class="placeholder-img" style="width:100%;height:100%;background:linear-gradient(135deg,#4E342E,#6D4C41);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:1.2rem;">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <h1 class="hero-title">匠心烘焙 品味生活</h1>
-          <p class="hero-subtitle">精选全球优质咖啡豆，传统工艺烘焙，只为那一口醇香</p>
+          <h1 class="hero-title">技术驱动 智慧未来</h1>
+          <p class="hero-subtitle">融合前沿技术与实践经验，打造值得信赖的数字化服务</p>
           <a class="hero-btn" onclick="navigateTo('about')">了解品牌</a>
         </div>
       </div>
@@ -1415,9 +1415,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
       <div class="placeholder-img" style="width:100%;height:100%;background:linear-gradient(135deg,#5D4037,#8D6E63);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:1.2rem;">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <h1 class="hero-title">携手共创 加盟未来</h1>
-          <p class="hero-subtitle">成熟运营模式，全程扶持支持，开启您的咖啡事业</p>
-          <a class="hero-btn" onclick="navigateTo('franchise')">了解加盟</a>
+          <h1 class="hero-title">携手共创 数字未来</h1>
+          <p class="hero-subtitle">成熟技术体系，全程支持服务，开启您的数字化事业</p>
+          <a class="hero-btn" onclick="navigateTo('partnership')">了解合作</a>
         </div>
       </div>
     </div>
@@ -1436,9 +1436,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="placeholder-img">品牌宣传图片区域</div>
         </div>
         <div class="brand-entry-text">
-          <h2>关于醇香咖啡</h2>
-          <p>醇香咖啡创立于2005年，秉承"传承经典、品味生活"的品牌理念，甄选全球优质咖啡产区的新鲜咖啡豆，采用传统烘焙工艺，为每一位咖啡爱好者呈现最纯正的咖啡风味。</p>
-          <p>二十年来，我们始终坚持品质至上，从咖啡豆的甄选到烘焙的每一个环节，都倾注着对咖啡艺术的热爱与执着。</p>
+          <h2>关于锦囊信息</h2>
+          <p>锦囊信息创立于2021年，秉承"技术驱动、创新未来"的发展理念，深耕云计算、大数据与人工智能等前沿技术，为每一家企业提供稳定可靠的数字化服务。</p>
+          <p>五年来，我们始终坚持技术至上，从方案设计到项目交付的每一个环节，都倾注着对技术创新的热爱与执着。</p>
           <a class="btn-outline" onclick="navigateTo('about')">
             了解更多
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1452,52 +1452,52 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   <section class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <h2>招牌推荐</h2>
-        <p>精选招牌产品，每一款都是匠心之作</p>
+        <h2>核心服务</h2>
+        <p>精选核心服务，每一项都是技术之作</p>
         <div class="divider"></div>
       </div>
       <div class="product-grid">
         <div class="product-card" onclick="navigateTo('products')">
           <div class="product-card-img">
             <div class="placeholder-img">产品图片</div>
-            <span class="product-badge">招牌</span>
+            <span class="product-badge">热门</span>
           </div>
           <div class="product-card-body">
-            <h4>经典拿铁</h4>
-            <p class="desc">精选阿拉比卡咖啡豆，搭配绵密奶泡，口感丝滑醇厚</p>
+            <h4>企业资源管理平台</h4>
+            <p class="desc">一体化企业管理平台，覆盖财务、供应链、生产制造等核心业务</p>
             <span class="price">¥32</span>
           </div>
         </div>
         <div class="product-card" onclick="navigateTo('products')">
           <div class="product-card-img">
             <div class="placeholder-img">产品图片</div>
-            <span class="product-badge">招牌</span>
+            <span class="product-badge">热门</span>
           </div>
           <div class="product-card-body">
-            <h4>醇香摩卡</h4>
-            <p class="desc">浓郁巧克力与咖啡的完美融合，甜蜜而不失咖啡本味</p>
+            <h4>客户关系管理系统</h4>
+            <p class="desc">浓郁巧克力与数字化的完美融合，甜蜜而不失数字化本味</p>
             <span class="price">¥36</span>
           </div>
         </div>
         <div class="product-card" onclick="navigateTo('products')">
           <div class="product-card-img">
             <div class="placeholder-img">产品图片</div>
-            <span class="product-badge">招牌</span>
+            <span class="product-badge">热门</span>
           </div>
           <div class="product-card-body">
-            <h4>手冲单品</h4>
-            <p class="desc">埃塞俄比亚耶加雪菲产区，花果香气馥郁，回甘悠长</p>
+            <h4>数据分析平台</h4>
+            <p class="desc">自主可控的技术架构，性能稳定可靠，扩展性强</p>
             <span class="price">¥42</span>
           </div>
         </div>
         <div class="product-card" onclick="navigateTo('products')">
           <div class="product-card-img">
             <div class="placeholder-img">产品图片</div>
-            <span class="product-badge">招牌</span>
+            <span class="product-badge">热门</span>
           </div>
           <div class="product-card-body">
-            <h4>冰萃冷泡</h4>
-            <p class="desc">12小时低温冷萃，口感清爽顺滑，夏日必备之选</p>
+            <h4>云原生应用平台</h4>
+            <p class="desc">12小时低温冷萃，体验清爽顺滑，夏日必备之选</p>
             <span class="price">¥28</span>
           </div>
         </div>
@@ -1505,13 +1505,13 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
     </div>
   </section>
 
-  <!-- Store Overview Stats -->
+  <!-- Office Overview Stats -->
   <section class="section">
     <div class="container">
       <div class="stats-bar">
         <div class="stat-item">
           <div class="stat-number">200+</div>
-          <div class="stat-label">全国门店</div>
+          <div class="stat-label">服务客户</div>
         </div>
         <div class="stat-item">
           <div class="stat-number">50+</div>
@@ -1523,52 +1523,52 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
         <div class="stat-item">
           <div class="stat-number">1000万+</div>
-          <div class="stat-label">忠实顾客</div>
+          <div class="stat-label">忠实客户</div>
         </div>
       </div>
       <div style="text-align:center;margin-top:2rem;">
         <a class="btn-outline" onclick="navigateTo('stores')">
-          查看全部门店
+          查看全部网点
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Franchise Entry -->
+  <!-- Partnership Entry -->
   <section class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <h2>加盟醇香</h2>
-        <p>携手共创咖啡事业，开启财富新篇章</p>
+        <h2>合作锦囊</h2>
+        <p>携手共创数字化事业，开启财富新篇章</p>
         <div class="divider"></div>
       </div>
-      <div class="franchise-entry">
-        <div class="franchise-card">
-          <div class="franchise-icon">
+      <div class="partnership-entry">
+        <div class="partnership-card">
+          <div class="partnership-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           </div>
           <h4>成熟模式</h4>
-          <p>二十年运营经验，成熟的连锁管理体系，降低创业风险</p>
+          <p>五年运营经验，成熟的科技管理体系，降低创业风险</p>
         </div>
-        <div class="franchise-card">
-          <div class="franchise-icon">
+        <div class="partnership-card">
+          <div class="partnership-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h4>全程扶持</h4>
-          <p>从选址到开业，从培训到运营，总部全方位支持</p>
+          <p>从规划到上线，从培训到运营，总部全方位支持</p>
         </div>
-        <div class="franchise-card">
-          <div class="franchise-icon">
+        <div class="partnership-card">
+          <div class="partnership-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
           <h4>品牌赋能</h4>
           <p>共享品牌影响力，统一视觉形象，持续营销支持</p>
         </div>
       </div>
-      <div class="franchise-cta">
-        <a class="btn-outline" onclick="navigateTo('franchise')">
-          了解加盟详情
+      <div class="partnership-cta">
+        <a class="btn-outline" onclick="navigateTo('partnership')">
+          了解合作详情
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -1580,7 +1580,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
     <div class="container">
       <div class="section-header">
         <h2>最新动态</h2>
-        <p>了解醇香咖啡的最新资讯与行业动态</p>
+        <p>了解锦囊信息的最新资讯与行业动态</p>
         <div class="divider"></div>
       </div>
       <div class="news-grid">
@@ -1591,8 +1591,8 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
               <span class="news-tag">企业新闻</span>
               <span>2026-08-20</span>
             </div>
-            <h4>醇香咖啡荣获"2026年度最佳咖啡连锁品牌"</h4>
-            <p>在第十二届中国咖啡行业大会上，醇香咖啡凭借卓越的品牌影响力和产品品质...</p>
+            <h4>锦囊信息荣获"2026年度最佳数字化技术品牌"</h4>
+            <p>在第十二届中国信息技术行业大会上，锦囊信息凭借卓越的品牌影响力和产品品质...</p>
           </div>
         </div>
         <div class="news-card" onclick="navigateTo('news-industry')">
@@ -1602,8 +1602,8 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
               <span class="news-tag">行业资讯</span>
               <span>2026-08-18</span>
             </div>
-            <h4>2026年中国咖啡市场趋势报告发布</h4>
-            <p>据最新行业报告显示，中国咖啡市场持续保持高速增长，精品咖啡赛道表现亮眼...</p>
+            <h4>2026年中国数字化市场趋势报告发布</h4>
+            <p>据最新行业报告显示，中国数字化市场持续保持高速增长，精品数字化赛道表现亮眼...</p>
           </div>
         </div>
         <div class="news-card" onclick="navigateTo('news-corp')">
@@ -1613,8 +1613,8 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
               <span class="news-tag">企业新闻</span>
               <span>2026-08-15</span>
             </div>
-            <h4>醇香咖啡第200家门店在成都盛大开业</h4>
-            <p>醇香咖啡全国第200家门店于成都太古里正式开业，标志着品牌发展迈入新阶段...</p>
+            <h4>锦囊信息成都研发中心正式启用</h4>
+            <p>锦囊信息成都研发中心在成都高新区正式启用，标志着公司研发布局迈入新阶段...</p>
           </div>
         </div>
       </div>
@@ -1627,28 +1627,28 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-products">
   <div class="page-hero">
     <h1>产品中心</h1>
-    <p>精选全球优质咖啡豆，传统工艺烘焙，呈现纯正风味</p>
+    <p>精选全球优质技术，传统工艺研发，呈现纯正特色</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 产品中心</div>
   </div>
   <section class="section">
     <div class="container">
       <div class="filter-bar">
         <button class="filter-btn active">全部</button>
-        <button class="filter-btn">经典咖啡</button>
-        <button class="filter-btn">特调饮品</button>
-        <button class="filter-btn">非咖啡饮品</button>
-        <button class="filter-btn">甜点</button>
-        <button class="filter-btn">轻食</button>
+        <button class="filter-btn">数字化转型</button>
+        <button class="filter-btn">企业级物联网</button>
+        <button class="filter-btn">咨询服务</button>
+        <button class="filter-btn">解决方案</button>
+        <button class="filter-btn">运维服务</button>
       </div>
       <div class="product-grid">
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div><span class="product-badge">招牌</span></div><div class="product-card-body"><h4>经典拿铁</h4><p class="desc">精选阿拉比卡咖啡豆，搭配绵密奶泡</p><span class="price">¥32</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div><span class="product-badge">招牌</span></div><div class="product-card-body"><h4>醇香摩卡</h4><p class="desc">浓郁巧克力与咖啡的完美融合</p><span class="price">¥36</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>美式咖啡</h4><p class="desc">经典意式浓缩与热水的完美比例</p><span class="price">¥22</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>卡布奇诺</h4><p class="desc">浓郁咖啡与细腻奶泡的经典搭配</p><span class="price">¥30</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div><span class="product-badge">招牌</span></div><div class="product-card-body"><h4>手冲单品</h4><p class="desc">耶加雪菲产区，花果香气馥郁</p><span class="price">¥42</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>冰萃冷泡</h4><p class="desc">12小时低温冷萃，清爽顺滑</p><span class="price">¥28</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>焦糖玛奇朵</h4><p class="desc">香草糖浆搭配焦糖淋酱，甜蜜诱人</p><span class="price">¥35</span></div></div>
-        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>抹茶拿铁</h4><p class="desc">日本宇治抹茶与鲜牛奶的细腻融合</p><span class="price">¥30</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div><span class="product-badge">热门</span></div><div class="product-card-body"><h4>企业资源管理平台</h4><p class="desc">精选阿拉比卡技术，搭配绵密奶泡</p><span class="price">¥32</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div><span class="product-badge">热门</span></div><div class="product-card-body"><h4>客户关系管理系统</h4><p class="desc">浓郁巧克力与数字化的完美融合</p><span class="price">¥36</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>美式数字化</h4><p class="desc">经典意式浓缩与热水的完美比例</p><span class="price">¥22</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>卡布奇诺</h4><p class="desc">浓郁数字化与细腻奶泡的经典搭配</p><span class="price">¥30</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div><span class="product-badge">热门</span></div><div class="product-card-body"><h4>数据分析平台</h4><p class="desc">基于大数据与AI算法，洞察精准高效</p><span class="price">¥42</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>云原生应用平台</h4><p class="desc">12小时低温冷萃，清爽顺滑</p><span class="price">¥28</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>智能协同办公系统</h4><p class="desc">香草糖浆搭配焦糖淋酱，甜蜜诱人</p><span class="price">¥35</span></div></div>
+        <div class="product-card"><div class="product-card-img"><div class="placeholder-img">产品图片</div></div><div class="product-card-body"><h4>信息安全服务平台</h4><p class="desc">日本宇治抹茶与鲜牛奶的细腻融合</p><span class="price">¥30</span></div></div>
       </div>
       <div class="pagination">
         <button class="active">1</button>
@@ -1663,19 +1663,19 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <!-- ===== PAGE: Cases ===== -->
 <div class="page" id="page-cases">
   <div class="page-hero">
-    <h1>新案例展示</h1>
-    <p>醇香咖啡特色项目与合作案例精选</p>
-    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 新案例展示</div>
+    <h1>合作案例展示</h1>
+    <p>锦囊信息特色项目与合作案例精选</p>
+    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 合作案例展示</div>
   </div>
   <section class="section">
     <div class="container">
       <div class="case-grid">
-        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>城市花园主题店</h4><p>打造沉浸式自然咖啡体验空间，将热带植物与咖啡文化完美融合</p><div class="date">2026-08-10</div></div></div>
-        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>企业定制下午茶服务</h4><p>为知名互联网企业提供专属咖啡下午茶解决方案，日服务500+人次</p><div class="date">2026-07-25</div></div></div>
-        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>咖啡文化公益课堂</h4><p>联合社区开展咖啡文化普及活动，累计服务超2000名咖啡爱好者</p><div class="date">2026-07-15</div></div></div>
-        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>产地溯源之旅</h4><p>组织VIP客户前往云南咖啡产地，亲身体验从种植到杯中的全过程</p><div class="date">2026-06-20</div></div></div>
-        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>跨界艺术联名</h4><p>携手青年艺术家推出限定杯身系列，将咖啡与艺术完美结合</p><div class="date">2026-06-01</div></div></div>
-        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>绿色环保计划</h4><p>全面推行可降解杯具和咖啡渣回收项目，践行可持续发展理念</p><div class="date">2026-05-15</div></div></div>
+        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>城市花园主题店</h4><p>打造沉浸式数字化体验空间，将前沿技术与创新理念完美融合</p><div class="date">2026-08-10</div></div></div>
+        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>企业定制技术方案</h4><p>为知名互联网企业提供专属数据分析解决方案，日处理数据500万+条</p><div class="date">2026-07-25</div></div></div>
+        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>信息技术公益课堂</h4><p>联合社区开展信息技术普及活动，累计服务超2000名技术爱好者</p><div class="date">2026-07-15</div></div></div>
+        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>技术溯源之旅</h4><p>组织VIP客户前往成都研发中心，亲身体验从需求到交付的全过程</p><div class="date">2026-06-20</div></div></div>
+        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>跨界技术合作</h4><p>携手青年设计师推出联名UI设计，将技术与艺术完美结合</p><div class="date">2026-06-01</div></div></div>
+        <div class="case-card"><div class="case-card-img"><div class="placeholder-img">案例封面</div></div><div class="case-card-body"><h4>绿色数据中心计划</h4><p>全面推行节能设备和数字化渣回收项目，践行可持续发展理念</p><div class="date">2026-05-15</div></div></div>
       </div>
       <div class="pagination">
         <button class="active">1</button>
@@ -1690,7 +1690,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-news-corp">
   <div class="page-hero">
     <h1>企业新闻</h1>
-    <p>了解醇香咖啡的最新动态与发展历程</p>
+    <p>了解锦囊信息的最新动态与发展历程</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 新闻 / 企业新闻</div>
   </div>
   <section class="section">
@@ -1700,32 +1700,32 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">企业新闻</span><span>2026-08-20</span></div>
-            <h3>醇香咖啡荣获"2026年度最佳咖啡连锁品牌"</h3>
-            <p>在第十二届中国咖啡行业大会上，醇香咖啡凭借卓越的品牌影响力、稳定的产品品质和创新的运营模式，从众多候选品牌中脱颖而出，荣获"2026年度最佳咖啡连锁品牌"殊荣。</p>
+            <h3>锦囊信息荣获"2026年度最佳数字化技术品牌"</h3>
+            <p>在第十二届中国信息技术行业大会上，锦囊信息凭借卓越的品牌影响力、稳定的产品品质和创新的运营模式，从众多候选品牌中脱颖而出，荣获"2026年度最佳数字化技术品牌"殊荣。</p>
           </div>
         </div>
         <div class="news-list-item">
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">企业新闻</span><span>2026-08-15</span></div>
-            <h3>醇香咖啡第200家门店在成都盛大开业</h3>
-            <p>醇香咖啡全国第200家门店于成都太古里正式开业，标志着品牌发展迈入新的里程碑。成都作为西南地区的消费中心城市，是醇香咖啡战略布局的重要一环。</p>
+            <h3>锦囊信息成都研发中心正式启用</h3>
+            <p>锦囊信息成都研发中心在成都高新区正式启用，标志着公司研发布局迈入新的里程碑。成都作为西南地区的科技中心，是锦囊信息战略布局的重要一环。</p>
           </div>
         </div>
         <div class="news-list-item">
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">企业新闻</span><span>2026-08-01</span></div>
-            <h3>醇香咖啡与云南咖啡产区达成战略合作</h3>
-            <p>醇香咖啡与云南省普洱市、保山市等核心咖啡产区签署长期战略合作协议，确保优质原料供应的同时，助力当地咖啡产业升级发展。</p>
+            <h3>锦囊信息与华东理工大学达成产学研战略合作</h3>
+            <p>锦囊信息与华东理工大学签署长期产学研战略合作协议，在人才培养、技术研发与成果转化等领域展开深度合作。</p>
           </div>
         </div>
         <div class="news-list-item">
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">企业新闻</span><span>2026-07-20</span></div>
-            <h3>醇香咖啡夏季新品发布会圆满举行</h3>
-            <p>以"清凉一夏·醇香相伴"为主题的夏季新品发布会在上海总部圆满举行，共推出6款夏季限定饮品和3款全新甜点产品。</p>
+            <h3>锦囊信息夏季新品发布会圆满举行</h3>
+            <p>以"清凉一夏·锦囊相伴"为主题的夏季新品发布会在上海总部圆满举行，共推出6款夏季限定服务和3款全新解决方案产品。</p>
           </div>
         </div>
       </div>
@@ -1743,7 +1743,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-news-industry">
   <div class="page-hero">
     <h1>行业资讯</h1>
-    <p>关注咖啡行业前沿动态与市场趋势</p>
+    <p>关注信息技术行业前沿动态与市场趋势</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 新闻 / 行业资讯</div>
   </div>
   <section class="section">
@@ -1753,24 +1753,24 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">行业资讯</span><span>2026-08-18</span></div>
-            <h3>2026年中国咖啡市场趋势报告发布</h3>
-            <p>据最新行业报告显示，中国咖啡市场规模已突破万亿元大关，精品咖啡赛道表现尤为亮眼，年增长率超过25%。消费者对咖啡品质的要求持续提升。</p>
+            <h3>2026年中国数字化市场趋势报告发布</h3>
+            <p>据最新行业报告显示，中国数字化市场规模已突破万亿元大关，精品数字化赛道表现尤为亮眼，年增长率超过25%。客户对数字化品质的要求持续提升。</p>
           </div>
         </div>
         <div class="news-list-item">
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">行业资讯</span><span>2026-08-10</span></div>
-            <h3>全球咖啡生豆价格走势分析</h3>
-            <p>受气候变化和供应链调整影响，2026年上半年全球咖啡生豆价格出现波动。阿拉比卡豆价格较去年同期上涨12%，罗布斯塔豆涨幅更为显著。</p>
+            <h3>全球数字化生豆价格走势分析</h3>
+            <p>受气候变化和供应链调整影响，2026年上半年全球数字化生豆价格出现波动。阿拉比卡豆价格较去年同期上涨12%，罗布斯塔豆涨幅更为显著。</p>
           </div>
         </div>
         <div class="news-list-item">
           <div class="news-list-img"><div class="placeholder-img">新闻图片</div></div>
           <div class="news-list-body">
             <div class="meta"><span class="news-tag">行业资讯</span><span>2026-07-28</span></div>
-            <h3>可持续咖啡：行业发展的新方向</h3>
-            <p>随着消费者环保意识增强，可持续咖啡正成为行业发展新趋势。从公平贸易到碳中和咖啡，行业正在探索更加绿色的发展路径。</p>
+            <h3>可持续数字化：行业发展的新方向</h3>
+            <p>随着客户环保意识增强，可持续数字化正成为行业发展新趋势。从公平贸易到碳中和数字化，行业正在探索更加绿色的发展路径。</p>
           </div>
         </div>
       </div>
@@ -1787,20 +1787,20 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-recruit-social">
   <div class="page-hero">
     <h1>社会招聘</h1>
-    <p>加入醇香，与我们一起创造咖啡的美好未来</p>
+    <p>加入锦囊，与我们一起创造数字化的美好未来</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 招聘入口 / 社会招聘</div>
   </div>
   <section class="section">
     <div class="container">
       <div class="section-header">
         <h2>在招职位</h2>
-        <p>寻找志同道合的伙伴，共同书写醇香故事</p>
+        <p>寻找志同道合的伙伴，共同书写锦囊故事</p>
         <div class="divider"></div>
       </div>
       <div class="job-list">
         <div class="job-card">
           <div class="job-info">
-            <h4>高级咖啡烘焙师</h4>
+            <h4>高级后端开发工程师</h4>
             <div class="job-meta">
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>上海</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>生产部</span>
@@ -1810,7 +1810,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
         <div class="job-card">
           <div class="job-info">
-            <h4>门店运营经理</h4>
+            <h4>网点运营经理</h4>
             <div class="job-meta">
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>北京</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>运营部</span>
@@ -1840,10 +1840,10 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
         <div class="job-card">
           <div class="job-info">
-            <h4>加盟拓展专员</h4>
+            <h4>合作拓展专员</h4>
             <div class="job-meta">
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>全国</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>加盟部</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>合作部</span>
               <span class="job-tag">全职</span>
             </div>
           </div>
@@ -1857,7 +1857,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-recruit-campus">
   <div class="page-hero">
     <h1>校园招聘</h1>
-    <p>与醇香同行，开启你的职业旅程</p>
+    <p>与锦囊同行，开启你的职业旅程</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 招聘入口 / 校园招聘</div>
   </div>
   <section class="section">
@@ -1868,7 +1868,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
         <div class="campus-intro-text">
           <h3>2027届校园招聘计划</h3>
-          <p>醇香咖啡2027届校园招聘正式启动！我们寻找充满激情、勇于创新的应届毕业生加入团队。</p>
+          <p>锦囊信息2027届校园招聘正式启动！我们寻找充满激情、勇于创新的应届毕业生加入团队。</p>
           <p><strong>招聘时间线：</strong></p>
           <p>网申阶段：2026年9月 - 10月<br>笔试/面试：2026年10月 - 11月<br>Offer发放：2026年12月<br>入职时间：2027年7月</p>
         </div>
@@ -1890,7 +1890,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
         <div class="job-card">
           <div class="job-info">
-            <h4>咖啡研发助理</h4>
+            <h4>测试开发工程师</h4>
             <div class="job-meta">
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>上海</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>研发部</span>
@@ -1910,7 +1910,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
       </div>
       <div style="text-align:center;margin-top:2.5rem;">
-        <p style="color:var(--text-muted);margin-bottom:1rem;">简历投递邮箱：<strong style="color:var(--accent);">campus@chunxiangcoffee.com</strong></p>
+        <p style="color:var(--text-muted);margin-bottom:1rem;">简历投递邮箱：<strong style="color:var(--accent);">campus@kingknowtech.com</strong></p>
       </div>
     </div>
   </section>
@@ -1919,9 +1919,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <!-- ===== PAGE: About ===== -->
 <div class="page" id="page-about">
   <div class="page-hero">
-    <h1>关于醇香</h1>
-    <p>传承经典，品味生活</p>
-    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 关于醇香</div>
+    <h1>关于锦囊</h1>
+    <p>技术驱动，智慧未来</p>
+    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 关于锦囊</div>
   </div>
   <section class="section">
     <div class="container">
@@ -1931,9 +1931,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         </div>
         <div class="about-text">
           <h2>我们的故事</h2>
-          <p>2005年，醇香咖啡在上海诞生。创始人怀揣着对咖啡的无限热爱，立志将世界上最优质的咖啡带给中国的消费者。</p>
-          <p>从第一家小店到如今遍布全国50多个城市的200余家门店，醇香咖啡始终坚持"品质至上、匠心传承"的经营理念。我们深入全球各大咖啡产区，甄选最优质的咖啡豆；我们坚守传统烘焙工艺，让每一颗咖啡豆都能绽放出最完美的风味。</p>
-          <p>二十年的坚守，醇香咖啡已成为中国咖啡行业的标杆品牌。但我们从未停止前行的脚步——在传承经典的同时，我们不断创新，只为给每一位顾客带来更好的咖啡体验。</p>
+          <p>2021年，锦囊信息在上海诞生。创始人怀揣着对数字化的无限热爱，立志将世界上最优质的数字化带给中国的客户。</p>
+          <p>从最初的创业团队到如今遍布全国的服务网络，锦囊信息始终坚持"技术至上、客户为先"的经营理念。我们深耕云计算、大数据与人工智能等前沿技术，持续投入核心技术研发；我们坚持高标准交付体系，让每一项技术都能创造真正的客户价值。</p>
+          <p>五年的坚守，锦囊信息已成为中国信息技术行业的标杆品牌。但我们从未停止前行的脚步——在坚持技术深耕的同时，我们不断创新，只为给每一位客户带来更好的数字化体验。</p>
         </div>
       </div>
     </div>
@@ -1944,7 +1944,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-history">
   <div class="page-hero">
     <h1>发展历程</h1>
-    <p>二十年风雨兼程，一路醇香相伴</p>
+    <p>五年风雨兼程，一路锦囊相伴</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 发展历程</div>
   </div>
   <section class="section">
@@ -1952,10 +1952,10 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-year">2005</div>
+          <div class="timeline-year">2021</div>
           <div class="timeline-content">
             <h4>品牌创立</h4>
-            <p>醇香咖啡在上海南京路开设第一家门店，正式开启品牌征程</p>
+            <p>锦囊信息在上海南京路开设第一个办公地点，正式开启品牌征程</p>
           </div>
         </div>
         <div class="timeline-item">
@@ -1963,7 +1963,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="timeline-year">2010</div>
           <div class="timeline-content">
             <h4>区域扩张</h4>
-            <p>门店数量突破20家，覆盖上海、北京、广州等一线城市</p>
+            <p>网点数量突破20家，覆盖上海、北京、广州等一线城市</p>
           </div>
         </div>
         <div class="timeline-item">
@@ -1971,7 +1971,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="timeline-year">2015</div>
           <div class="timeline-content">
             <h4>品牌升级</h4>
-            <p>完成品牌形象全面升级，启动加盟业务，门店突破80家</p>
+            <p>完成品牌形象全面升级，启动合作业务，网点覆盖80家</p>
           </div>
         </div>
         <div class="timeline-item">
@@ -1979,7 +1979,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="timeline-year">2020</div>
           <div class="timeline-content">
             <h4>全国布局</h4>
-            <p>门店覆盖全国30余个城市，总数突破150家，荣获"中国咖啡十大品牌"</p>
+            <p>网点覆盖全国30余个城市，总数突破150家，荣获"中国数字化十大品牌"</p>
           </div>
         </div>
         <div class="timeline-item">
@@ -1987,7 +1987,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="timeline-year">2026</div>
           <div class="timeline-content">
             <h4>新的里程碑</h4>
-            <p>全国门店突破200家，覆盖50余个城市，荣获"年度最佳咖啡连锁品牌"</p>
+            <p>服务客户突破200家，覆盖50余个城市，荣获"年度最佳数字化技术品牌"</p>
           </div>
         </div>
       </div>
@@ -1999,7 +1999,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
 <div class="page" id="page-brand">
   <div class="page-hero">
     <h1>品牌介绍</h1>
-    <p>品质、匠心、传承</p>
+    <p>品质、技术、传承</p>
     <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 品牌介绍</div>
   </div>
   <section class="section">
@@ -2007,9 +2007,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
       <div class="about-content">
         <div class="about-text">
           <h2>品牌理念</h2>
-          <p><strong>品牌使命：</strong>让每一个人都能享受到一杯好咖啡。</p>
-          <p><strong>品牌愿景：</strong>成为中国最受信赖的咖啡连锁品牌，让醇香飘遍每一个角落。</p>
-          <p><strong>核心价值：</strong>品质至上、匠心传承、创新进取、温暖共享。</p>
+          <p><strong>品牌使命：</strong>让每一家企业都能享有高质量的数字化能力。</p>
+          <p><strong>品牌愿景：</strong>成为中国最受信赖的企业数字化服务伙伴，让锦囊飘遍每一个角落。</p>
+          <p><strong>核心价值：</strong>技术至上、客户为先、创新进取、温暖共享。</p>
         </div>
         <div class="about-img">
           <div class="placeholder-img">品牌理念配图</div>
@@ -2020,21 +2020,21 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <h2>产品特色</h2>
           <div class="divider"></div>
         </div>
-        <div class="franchise-entry">
-          <div class="franchise-card">
-            <div class="franchise-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="partnership-entry">
+          <div class="partnership-card">
+            <div class="partnership-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
             <h4>全球甄选</h4>
-            <p>深入埃塞俄比亚、哥伦比亚、巴西、云南等世界优质咖啡产区，严选当季新鲜生豆</p>
+            <p>深耕云计算、大数据、人工智能等前沿技术领域，持续投入核心技术研发</p>
           </div>
-          <div class="franchise-card">
-            <div class="franchise-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <h4>传统烘焙</h4>
-            <p>坚持传统烘焙工艺，由资深烘焙师精准把控每一道工序，确保风味纯正</p>
+          <div class="partnership-card">
+            <div class="partnership-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <h4>传统研发</h4>
+            <p>坚持传统研发工艺，由资深工程师精准把控每一道工序，确保特色纯正</p>
           </div>
-          <div class="franchise-card">
-            <div class="franchise-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-            <h4>匠心制作</h4>
-            <p>每一杯咖啡都由经过专业培训的咖啡师精心制作，确保品质始终如一</p>
+          <div class="partnership-card">
+            <div class="partnership-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h4>技术制作</h4>
+            <p>每一个项目都由经过专业培训的工程师团队精心交付，确保品质始终如一</p>
           </div>
         </div>
       </div>
@@ -2057,7 +2057,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           <div class="contact-info-list">
             <div class="contact-item">
               <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-              <div><h4>总部地址</h4><p>上海市黄浦区南京东路100号 醇香大厦18层</p></div>
+              <div><h4>总部地址</h4><p>上海市黄浦区南京东路100号 锦囊大厦18层</p></div>
             </div>
             <div class="contact-item">
               <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
@@ -2065,7 +2065,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
             </div>
             <div class="contact-item">
               <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-              <div><h4>电子邮箱</h4><p>info@chunxiangcoffee.com</p></div>
+              <div><h4>电子邮箱</h4><p>info@kingknowtech.com</p></div>
             </div>
             <div class="contact-item">
               <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
@@ -2074,9 +2074,9 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
           <div style="margin-top:2rem;">
             <h4 style="margin-bottom:0.75rem;">关注我们</h4>
-            <p style="color:var(--text-muted);font-size:0.9rem;">微信公众号：醇香咖啡Official</p>
-            <p style="color:var(--text-muted);font-size:0.9rem;">微博：@醇香咖啡</p>
-            <p style="color:var(--text-muted);font-size:0.9rem;">抖音：醇香咖啡</p>
+            <p style="color:var(--text-muted);font-size:0.9rem;">微信公众号：锦囊信息Official</p>
+            <p style="color:var(--text-muted);font-size:0.9rem;">微博：@锦囊信息</p>
+            <p style="color:var(--text-muted);font-size:0.9rem;">抖音：锦囊信息</p>
           </div>
         </div>
         <div class="contact-map">
@@ -2087,23 +2087,23 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   </section>
 </div>
 
-<!-- ===== PAGE: Stores ===== -->
+<!-- ===== PAGE: Offices ===== -->
 <div class="page" id="page-stores">
   <div class="page-hero">
-    <h1>门店查询</h1>
-    <p>寻找您身边的醇香咖啡</p>
-    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 门店查询</div>
+    <h1>服务网点</h1>
+    <p>寻找您身边的锦囊信息</p>
+    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 服务网点</div>
   </div>
   <section class="section">
     <div class="container">
       <div class="store-search">
         <select><option value="">选择城市</option><option>上海</option><option>北京</option><option>广州</option><option>深圳</option><option>成都</option><option>杭州</option></select>
-        <input type="text" placeholder="搜索门店名称或地址...">
+        <input type="text" placeholder="搜索网点名称或地址...">
         <button class="btn-search">搜索</button>
       </div>
       <div class="store-grid">
         <div class="store-card">
-          <h4>醇香咖啡·南京东路旗舰店</h4>
+          <h4>锦囊信息·南京东路总部</h4>
           <div class="store-info">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>上海市黄浦区南京东路100号1层</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>021-6321-8888</span>
@@ -2111,7 +2111,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
         </div>
         <div class="store-card">
-          <h4>醇香咖啡·国贸店</h4>
+          <h4>锦囊信息·国贸店</h4>
           <div class="store-info">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>北京市朝阳区国贸商城B1层</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>010-6505-8888</span>
@@ -2119,7 +2119,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
         </div>
         <div class="store-card">
-          <h4>醇香咖啡·太古里店</h4>
+          <h4>锦囊信息·太古里店</h4>
           <div class="store-info">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>成都市锦江区中纱帽街8号太古里F1</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>028-8666-8888</span>
@@ -2127,7 +2127,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
         </div>
         <div class="store-card">
-          <h4>醇香咖啡·西湖店</h4>
+          <h4>锦囊信息·西湖店</h4>
           <div class="store-info">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>杭州市上城区南山路100号</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0571-8700-8888</span>
@@ -2135,7 +2135,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
         </div>
         <div class="store-card">
-          <h4>醇香咖啡·天河城店</h4>
+          <h4>锦囊信息·天河城店</h4>
           <div class="store-info">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>广州市天河区天河路208号天河城1层</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>020-8555-8888</span>
@@ -2143,7 +2143,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
         </div>
         <div class="store-card">
-          <h4>醇香咖啡·华强北店</h4>
+          <h4>锦囊信息·华强北店</h4>
           <div class="store-info">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>深圳市福田区华强北路100号</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0755-8300-8888</span>
@@ -2161,100 +2161,100 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   </section>
 </div>
 
-<!-- ===== PAGE: Franchise ===== -->
-<div class="page" id="page-franchise">
+<!-- ===== PAGE: Partnership ===== -->
+<div class="page" id="page-partnership">
   <div class="page-hero">
-    <h1>加盟合作</h1>
-    <p>携手共创咖啡事业，开启财富新篇章</p>
-    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 加盟合作</div>
+    <h1>商务合作</h1>
+    <p>携手共创数字化事业，开启财富新篇章</p>
+    <div class="breadcrumb"><a onclick="navigateTo('home')">首页</a> / 关于我们 / 商务合作</div>
   </div>
 
-  <!-- Franchise Advantages -->
+  <!-- Partnership Advantages -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>加盟优势</h2>
-        <p>选择醇香，选择成功</p>
+        <h2>合作优势</h2>
+        <p>选择锦囊，选择成功</p>
         <div class="divider"></div>
       </div>
-      <div class="franchise-features">
-        <div class="franchise-feature">
+      <div class="partnership-features">
+        <div class="partnership-feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
           <h4>成熟运营模式</h4>
-          <p>20年连锁运营经验，标准化管理体系，降低创业风险</p>
+          <p>5年技术运营经验，标准化管理体系，降低创业风险</p>
         </div>
-        <div class="franchise-feature">
+        <div class="partnership-feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <h4>全方位培训</h4>
-          <p>从咖啡制作到门店管理，提供系统化专业培训</p>
+          <p>从技术研发到项目管理，提供系统化专业培训</p>
         </div>
-        <div class="franchise-feature">
+        <div class="partnership-feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
           <h4>数字化管理</h4>
           <p>智能POS系统、会员管理、数据分析，科技赋能经营</p>
         </div>
-        <div class="franchise-feature">
+        <div class="partnership-feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
           <h4>品牌影响力</h4>
-          <p>共享200+门店品牌势能，统一营销推广支持</p>
+          <p>共享200+网点品牌势能，统一营销推广支持</p>
         </div>
-        <div class="franchise-feature">
+        <div class="partnership-feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
           <h4>供应链保障</h4>
-          <p>全球直采咖啡豆，统一物流配送，品质稳定可控</p>
+          <p>全球直采技术，统一物流配送，品质稳定可控</p>
         </div>
-        <div class="franchise-feature">
+        <div class="partnership-feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <h4>投资回报</h4>
-          <p>合理的投资结构，成熟的盈利模型，预计12-18个月回本</p>
+          <h4>合作价值</h4>
+          <p>合理的投资结构，成熟的合作模式，共享数字化市场增长红利</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Franchise Process -->
+  <!-- Partnership Process -->
   <section class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <h2>加盟流程</h2>
-        <p>简单五步，开启您的咖啡事业</p>
+        <h2>合作流程</h2>
+        <p>简单五步，开启您的数字化事业</p>
         <div class="divider"></div>
       </div>
-      <div class="franchise-process">
+      <div class="partnership-process">
         <div class="process-step">
           <div class="step-num">1</div>
           <h4>咨询了解</h4>
-          <p>提交申请或拨打热线了解加盟详情</p>
+          <p>提交申请或拨打热线了解合作详情</p>
         </div>
         <div class="process-step">
           <div class="step-num">2</div>
           <h4>实地考察</h4>
-          <p>参观总部及标杆门店，深入了解运营</p>
+          <p>参观总部及标杆网点，深入了解运营</p>
         </div>
         <div class="process-step">
           <div class="step-num">3</div>
           <h4>签约合作</h4>
-          <p>双方达成合作意向，签署加盟合同</p>
+          <p>双方达成合作意向，签署合作合同</p>
         </div>
         <div class="process-step">
           <div class="step-num">4</div>
           <h4>培训筹备</h4>
-          <p>接受系统培训，完成门店选址和装修</p>
+          <p>接受系统培训，完成网点筹备和环境搭建</p>
         </div>
         <div class="process-step">
           <div class="step-num">5</div>
-          <h4>开业运营</h4>
-          <p>总部驻店指导，正式开业运营</p>
+          <h4>正式运营</h4>
+          <p>总部驻店指导，正式正式运营</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Franchise Application Form -->
+  <!-- Partnership Application Form -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>加盟申请</h2>
+        <h2>合作申请</h2>
         <p>填写以下信息，我们将在3个工作日内与您联系</p>
         <div class="divider"></div>
       </div>
@@ -2280,7 +2280,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
           </div>
         </div>
         <div class="form-group">
-          <label>投资预算范围</label>
+          <label>合作类型范围</label>
           <select>
             <option value="">请选择</option>
             <option>20万以下</option>
@@ -2296,7 +2296,7 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
         <div class="form-group">
           <label class="form-checkbox">
             <input type="checkbox">
-            <span>我已阅读并同意《隐私协议》和《加盟合作条款》</span>
+            <span>我已阅读并同意《隐私协议》和《商务合作条款》</span>
           </label>
         </div>
         <button class="btn-submit">提交申请</button>
@@ -2310,31 +2310,31 @@ h4 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--primary
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <h3>醇香咖啡</h3>
-        <p>传承经典，品味生活。自2005年创立以来，醇香咖啡始终坚持品质至上的理念，为每一位咖啡爱好者呈现最纯正的咖啡风味。</p>
+        <h3>锦囊信息</h3>
+        <p>技术驱动，智慧未来。自2021年创立以来，锦囊信息始终坚持技术至上的理念，为每一家企业提供最可靠的数字化服务。</p>
       </div>
       <div class="footer-col">
         <h4>产品服务</h4>
         <a onclick="navigateTo('products')">产品中心</a>
-        <a onclick="navigateTo('cases')">新案例展示</a>
-        <a onclick="navigateTo('stores')">门店查询</a>
+        <a onclick="navigateTo('cases')">合作案例展示</a>
+        <a onclick="navigateTo('stores')">服务网点</a>
       </div>
       <div class="footer-col">
         <h4>关于我们</h4>
-        <a onclick="navigateTo('about')">关于醇香</a>
+        <a onclick="navigateTo('about')">关于锦囊</a>
         <a onclick="navigateTo('history')">发展历程</a>
         <a onclick="navigateTo('brand')">品牌介绍</a>
-        <a onclick="navigateTo('franchise')">加盟合作</a>
+        <a onclick="navigateTo('partnership')">商务合作</a>
       </div>
       <div class="footer-col">
         <h4>联系方式</h4>
         <a>电话：400-888-6666</a>
-        <a>邮箱：info@chunxiangcoffee.com</a>
+        <a>邮箱：info@kingknowtech.com</a>
         <a>地址：上海市黄浦区南京东路100号</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 醇香咖啡 版权所有 | 沪ICP备XXXXXXXX号</p>
+      <p>&copy; 2026 锦囊信息 版权所有 | 沪ICP备XXXXXXXX号</p>
     </div>
   </div>
 </footer>
@@ -2354,7 +2354,7 @@ function navigateTo(page) {
     'home': 0, 'products': 1, 'cases': 1,
     'news-corp': 2, 'news-industry': 2,
     'recruit-social': 3, 'recruit-campus': 3,
-    'about': 4, 'history': 4, 'brand': 4, 'contact': 4, 'stores': 4, 'franchise': 4
+    'about': 4, 'history': 4, 'brand': 4, 'contact': 4, 'stores': 4, 'partnership': 4
   };
   var idx = navMap[page];
   if (idx !== undefined) {

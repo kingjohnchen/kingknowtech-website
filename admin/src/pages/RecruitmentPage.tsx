@@ -14,12 +14,12 @@ interface RecruitmentRecord {
 }
 
 const mockRecruitments: RecruitmentRecord[] = [
-  { id: 1, title_zh: '高级咖啡烘焙师', channel: 'social', department: '生产部', location: '上海', job_type: 'full_time', is_active: true },
-  { id: 2, title_zh: '门店运营经理', channel: 'social', department: '运营部', location: '北京', job_type: 'full_time', is_active: true },
+  { id: 1, title_zh: '高级后端开发工程师', channel: 'social', department: '生产部', location: '上海', job_type: 'full_time', is_active: true },
+  { id: 2, title_zh: '网点运营经理', channel: 'social', department: '运营部', location: '北京', job_type: 'full_time', is_active: true },
   { id: 3, title_zh: '品牌营销总监', channel: 'social', department: '市场部', location: '上海', job_type: 'full_time', is_active: true },
   { id: 4, title_zh: '前端开发工程师', channel: 'social', department: '技术部', location: '上海', job_type: 'full_time', is_active: true },
   { id: 5, title_zh: '管理培训生', channel: 'campus', department: '综合管理', location: '全国', job_type: 'full_time', is_active: true },
-  { id: 6, title_zh: '咖啡研发助理', channel: 'campus', department: '研发部', location: '上海', job_type: 'full_time', is_active: true },
+  { id: 6, title_zh: '测试开发工程师', channel: 'campus', department: '研发部', location: '上海', job_type: 'full_time', is_active: true },
 ];
 
 export function RecruitmentPage() {

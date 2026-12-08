@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { PageHeader } from '../components/shared/PageHeader'
 import { Pagination } from '../components/shared/Pagination'
-import { demoProducts, demoCategories } from '../services/demoData'
+import { getProductCategories, getProducts } from '../services/contentApi'
+import type { Product, ProductCategory } from '../services/types'
 import './ProductsPage.css'
 
 const PAGE_SIZE = 8
@@ -11,10 +12,27 @@ const PAGE_SIZE = 8
 export function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState<number | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
+  const [products, setProducts] = useState<Product[]>([])
+  const [categories, setCategories] = useState<ProductCategory[]>([])
+
+  useEffect(() => {
+    let mounted = true
+    Promise.all([
+      getProducts({ is_active: true }),
+      getProductCategories(),
+    ])
+      .then(([productList, categoryList]) => {
+        if (!mounted) return
+        setProducts(productList)
+        setCategories(categoryList)
+      })
+      .catch(error => console.error('产品数据加载失败', error))
+    return () => { mounted = false }
+  }, [])
 
   const filteredProducts = activeCategory
-    ? demoProducts.filter(p => p.category_id === activeCategory)
-    : demoProducts
+    ? products.filter(p => p.category_id === activeCategory)
+    : products
 
   const paginatedProducts = filteredProducts.slice(
     (currentPage - 1) * PAGE_SIZE,
@@ -29,17 +47,17 @@ export function ProductsPage() {
   return (
     <>
       <Helmet>
-        <title>产品中心 - 醇香咖啡</title>
-        <meta name="description" content="醇香咖啡产品中心，精选全球优质咖啡豆，匠心烘焙每一杯。" />
+        <title>产品服务 - 锦囊信息</title>
+        <meta name="description" content="锦囊信息产品服务，精选全球优质技术，智慧未来每一杯。" />
       </Helmet>
 
       <div className="products-page">
         <PageHeader
-          title="产品中心"
-          subtitle="精选全球优质咖啡豆，传统工艺烘焙，呈现纯正风味"
+          title="产品服务"
+          subtitle="汇聚前沿技术与行业实践，为企业提供可靠的数字化产品与服务"
           breadcrumbs={[
             { label: '首页', path: '/' },
-            { label: '产品中心' },
+            { label: '产品服务' },
           ]}
         />
 
@@ -51,7 +69,7 @@ export function ProductsPage() {
             >
               全部
             </button>
-            {demoCategories.map(cat => (
+            {categories.map(cat => (
               <button
                 key={cat.id}
                 className={`category-btn ${activeCategory === cat.id ? 'active' : ''}`}
@@ -73,12 +91,12 @@ export function ProductsPage() {
                   <div className="image-placeholder square">
                     <span>{product.name_zh}</span>
                   </div>
-                  {product.is_featured && <span className="product-badge">招牌</span>}
+                  {product.is_featured && <span className="product-badge">热门</span>}
                 </div>
                 <div className="product-info">
                   <h3 className="product-name">{product.name_zh}</h3>
                   <p className="product-brief">{product.brief_zh}</p>
-                  <p className="product-price">&yen;{product.price}</p>
+                  <p className="product-price">&yen;{product.price} 起</p>
                 </div>
               </Link>
             ))}

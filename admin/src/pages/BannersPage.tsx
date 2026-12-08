@@ -13,9 +13,9 @@ interface BannerRecord {
 }
 
 const mockBanners: BannerRecord[] = [
-  { id: 1, title_zh: '百年传承，匠心烘焙', subtitle_zh: '醇香咖啡，为您带来每一刻的美好时光', link_url: '/products', sort_order: 1, is_active: true },
-  { id: 2, title_zh: '源自1905年的咖啡传奇', subtitle_zh: '了解我们的品牌故事', link_url: '/about', sort_order: 2, is_active: true },
-  { id: 3, title_zh: '携手共创咖啡事业', subtitle_zh: '200+门店，50+城市，期待您的加入', link_url: '/franchise', sort_order: 3, is_active: true },
+  { id: 1, title_zh: '技术驱动，智慧未来', subtitle_zh: '锦囊信息，为您带来每一份数字化价值', link_url: '/products', sort_order: 1, is_active: true },
+  { id: 2, title_zh: '深耕信息咨询五年', subtitle_zh: '了解我们的品牌故事', link_url: '/about', sort_order: 2, is_active: true },
+  { id: 3, title_zh: '携手共创数字未来', subtitle_zh: '5年专业积累，50+行业案例，期待与您合作', link_url: '/franchise', sort_order: 3, is_active: true },
 ];
 
 export function BannersPage() {

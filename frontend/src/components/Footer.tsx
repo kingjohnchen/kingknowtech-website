@@ -1,3 +1,4 @@
+import { siteConfig } from '../services/demoData'
 import './Footer.css'
 
 export function Footer() {
@@ -8,38 +9,60 @@ export function Footer() {
       <div className="footer-container">
         <div className="footer-content">
           <div className="footer-section">
-            <h3 className="footer-title">醇香咖啡</h3>
-            <p className="footer-text">百年传承，匠心烘焙</p>
+            <h3 className="footer-title">{siteConfig.name}</h3>
+            <p className="footer-text">{siteConfig.slogan}</p>
           </div>
 
           <div className="footer-section">
             <h4 className="footer-subtitle">联系我们</h4>
-            <p className="footer-text">电话：400-888-8888</p>
-            <p className="footer-text">邮箱：contact@chunxiang.com</p>
-            <p className="footer-text">地址：上海市XX区XX路XX号</p>
+            <p className="footer-text">电话：{siteConfig.contact.phone}</p>
+            <p className="footer-text">邮箱：{siteConfig.contact.email}</p>
+            <p className="footer-text">地址：{siteConfig.contact.address}</p>
           </div>
 
           <div className="footer-section">
             <h4 className="footer-subtitle">快速链接</h4>
             <ul className="footer-links">
-              <li><a href="/products">产品中心</a></li>
+              <li><a href="/products">产品服务</a></li>
               <li><a href="/news">新闻资讯</a></li>
-              <li><a href="/stores">门店查询</a></li>
-              <li><a href="/franchise">加盟合作</a></li>
+              <li><a href="/stores">服务网点</a></li>
+              <li><a href="/franchise">商务合作</a></li>
             </ul>
           </div>
 
           <div className="footer-section">
             <h4 className="footer-subtitle">关注我们</h4>
-            <p className="footer-text">微信公众号：醇香咖啡</p>
-            <p className="footer-text">微博：@醇香咖啡官方</p>
+            <p className="footer-text">微信公众号：{siteConfig.contact.wechat}</p>
+            <p className="footer-text">微博：{siteConfig.contact.weibo}</p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p className="footer-copyright">
-            &copy; {currentYear} 醇香咖啡 版权所有 | 沪ICP备XXXXXXXX号
+            &copy; {currentYear} {siteConfig.name} 版权所有
           </p>
+          <div className="footer-beian">
+            <a
+              className="beian-link"
+              href={siteConfig.beian.policeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg className="beian-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="currentColor" d="M10 1.2 3 4v5.3c0 4.3 2.9 8.2 7 9.5 4.1-1.3 7-5.2 7-9.5V4l-7-2.8Zm0 2.1 5 2v4c0 3.2-2 6.1-5 7.2-3-1.1-5-4-5-7.2v-4l5-2Z"/>
+                <path fill="currentColor" d="m10 5.6.9 2.7h2.8l-2.3 1.7.9 2.7L10 11l-2.3 1.7.9-2.7-2.3-1.7h2.8L10 5.6Z"/>
+              </svg>
+              <span>{siteConfig.beian.police}</span>
+            </a>
+            <a
+              className="beian-link"
+              href={siteConfig.beian.icpUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{siteConfig.beian.icp}</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

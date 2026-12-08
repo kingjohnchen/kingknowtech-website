@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { PageHeader } from '../components/shared/PageHeader'
 import { Pagination } from '../components/shared/Pagination'
-import { demoNews, demoNewsCategories } from '../services/demoData'
+import { getNews, getNewsCategories } from '../services/contentApi'
+import type { News, NewsCategory } from '../services/types'
 import './NewsPage.css'
 
 const PAGE_SIZE = 6
@@ -11,10 +12,27 @@ const PAGE_SIZE = 6
 export function NewsPage() {
   const [activeCategory, setActiveCategory] = useState<number | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
+  const [news, setNews] = useState<News[]>([])
+  const [categories, setCategories] = useState<NewsCategory[]>([])
+
+  useEffect(() => {
+    let mounted = true
+    Promise.all([
+      getNews({ is_published: true }),
+      getNewsCategories(),
+    ])
+      .then(([newsList, categoryList]) => {
+        if (!mounted) return
+        setNews(newsList)
+        setCategories(categoryList)
+      })
+      .catch(error => console.error('新闻数据加载失败', error))
+    return () => { mounted = false }
+  }, [])
 
   const filteredNews = activeCategory
-    ? demoNews.filter(n => n.category_id === activeCategory)
-    : demoNews
+    ? news.filter(n => n.category_id === activeCategory)
+    : news
 
   const paginatedNews = filteredNews.slice(
     (currentPage - 1) * PAGE_SIZE,
@@ -29,14 +47,14 @@ export function NewsPage() {
   return (
     <>
       <Helmet>
-        <title>新闻资讯 - 醇香咖啡</title>
-        <meta name="description" content="醇香咖啡新闻资讯，了解最新动态。" />
+        <title>新闻资讯 - 锦囊信息</title>
+        <meta name="description" content="锦囊信息新闻资讯，了解最新动态。" />
       </Helmet>
 
       <div className="news-page">
         <PageHeader
           title="新闻资讯"
-          subtitle="了解醇香咖啡的最新动态与发展历程"
+          subtitle="了解锦囊信息的最新动态与技术洞察"
           breadcrumbs={[
             { label: '首页', path: '/' },
             { label: '新闻资讯' },
@@ -51,7 +69,7 @@ export function NewsPage() {
             >
               全部
             </button>
-            {demoNewsCategories.map(cat => (
+            {categories.map(cat => (
               <button
                 key={cat.id}
                 className={`filter-btn ${activeCategory === cat.id ? 'active' : ''}`}
@@ -63,20 +81,20 @@ export function NewsPage() {
           </div>
 
           <div className="news-list">
-            {paginatedNews.map(news => (
-              <Link key={news.id} to={`/news/${news.id}`} className="news-list-item">
+            {paginatedNews.map(newsItem => (
+              <Link key={newsItem.id} to={`/news/${newsItem.id}`} className="news-list-item">
                 <div className="news-list-image">
                   <div className="image-placeholder landscape">
-                    <span>{news.category_name_zh}</span>
+                    <span>{newsItem.category_name_zh || '新闻动态'}</span>
                   </div>
                 </div>
                 <div className="news-list-content">
                   <div className="news-meta">
-                    <span className="news-category">{news.category_name_zh}</span>
-                    <span className="news-date">{news.published_at}</span>
+                    <span className="news-category">{newsItem.category_name_zh || '新闻动态'}</span>
+                    <span className="news-date">{newsItem.published_at}</span>
                   </div>
-                  <h3 className="news-title">{news.title_zh}</h3>
-                  <p className="news-summary">{news.summary_zh}</p>
+                  <h3 className="news-title">{newsItem.title_zh}</h3>
+                  <p className="news-summary">{newsItem.summary_zh}</p>
                 </div>
               </Link>
             ))}

@@ -8,11 +8,11 @@ export function Header() {
 
   const navItems = [
     { path: '/', label: '首页' },
-    { path: '/products', label: '产品中心' },
+    { path: '/products', label: '产品服务' },
     { path: '/news', label: '新闻资讯' },
-    { path: '/stores', label: '门店查询' },
+    { path: '/stores', label: '服务网点' },
     { path: '/cases', label: '合作案例' },
-    { path: '/franchise', label: '加盟合作' },
+    { path: '/franchise', label: '商务合作' },
     { path: '/recruitment', label: '人才招聘' },
     { path: '/about', label: '关于我们' },
   ]
@@ -26,7 +26,7 @@ export function Header() {
     <header className="header">
       <div className="header-container">
         <Link to="/" className="logo">
-          <span className="logo-text">醇香咖啡</span>
+          <span className="logo-text">宁波锦囊信息咨询有限公司</span>
         </Link>
 
         <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>

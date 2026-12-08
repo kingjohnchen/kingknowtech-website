@@ -1,19 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { PageHeader } from '../components/shared/PageHeader'
 import { Pagination } from '../components/shared/Pagination'
-import { demoStores } from '../services/demoData'
+import { getStores } from '../services/contentApi'
+import type { Store } from '../services/types'
 import './StoresPage.css'
 
 const PAGE_SIZE = 6
-const CITIES = ['上海', '北京', '广州', '深圳', '成都', '杭州']
 
 export function StoresPage() {
   const [city, setCity] = useState('')
   const [keyword, setKeyword] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
+  const [stores, setStores] = useState<Store[]>([])
 
-  const filteredStores = demoStores.filter(store => {
+  useEffect(() => {
+    let mounted = true
+    getStores({ is_active: true })
+      .then(items => { if (mounted) setStores(items) })
+      .catch(error => console.error('网点数据加载失败', error))
+    return () => { mounted = false }
+  }, [])
+
+  const CITIES = useMemo(
+    () => [...new Set(stores.filter(s => s.is_active).map(s => s.city))],
+    [stores]
+  )
+
+  const filteredStores = stores.filter(store => {
+    if (!store.is_active) return false
     const matchCity = !city || store.city === city
     const matchKeyword = !keyword ||
       store.name.includes(keyword) ||
@@ -33,17 +48,17 @@ export function StoresPage() {
   return (
     <>
       <Helmet>
-        <title>门店查询 - 醇香咖啡</title>
-        <meta name="description" content="查找您附近的醇香咖啡门店。" />
+        <title>服务网点 - 锦囊信息</title>
+        <meta name="description" content="查找您附近的锦囊信息网点。" />
       </Helmet>
 
       <div className="stores-page">
         <PageHeader
-          title="门店查询"
-          subtitle="寻找您身边的醇香咖啡"
+          title="服务网点"
+          subtitle="查找您身边的锦囊信息分支机构"
           breadcrumbs={[
             { label: '首页', path: '/' },
-            { label: '门店查询' },
+            { label: '服务网点' },
           ]}
         />
 
@@ -62,7 +77,7 @@ export function StoresPage() {
             <input
               type="text"
               className="search-input"
-              placeholder="输入门店名称或地址"
+              placeholder="输入网点名称或地址"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -98,7 +113,7 @@ export function StoresPage() {
 
           {filteredStores.length === 0 && (
             <div className="empty-state">
-              <p>暂无匹配的门店</p>
+              <p>暂无匹配的网点</p>
             </div>
           )}
 

@@ -14,14 +14,14 @@ export function RecruitmentPage() {
   return (
     <>
       <Helmet>
-        <title>人才招聘 - 醇香咖啡</title>
-        <meta name="description" content="加入醇香咖啡，共创美好未来。" />
+        <title>人才招聘 - 锦囊信息</title>
+        <meta name="description" content="加入锦囊信息，共创美好未来。" />
       </Helmet>
 
       <div className="recruitment-page">
         <PageHeader
           title="人才招聘"
-          subtitle="加入醇香，与我们一起创造咖啡的美好未来"
+          subtitle="加入锦囊，与我们一起创造数字化未来"
           breadcrumbs={[
             { label: '首页', path: '/' },
             { label: '人才招聘' },
@@ -54,7 +54,7 @@ export function RecruitmentPage() {
                 </div>
                 <div className="campus-intro-content">
                   <h2>2027届校园招聘计划</h2>
-                  <p>醇香咖啡面向2027届应届毕业生，提供多个岗位机会，期待与优秀的你一起成长。</p>
+                  <p>锦囊信息面向2027届应届毕业生，提供多个岗位机会，期待与优秀的你一起成长。</p>
                   <div className="campus-timeline">
                     <div className="timeline-item">
                       <span className="timeline-dot"></span>
@@ -94,8 +94,8 @@ export function RecruitmentPage() {
             <h2 className="jobs-section-title">在招职位</h2>
             <p className="jobs-section-desc">
               {activeTab === 'social'
-                ? '寻找志同道合的伙伴，共同书写醇香故事'
-                : '与醇香同行，开启你的职业旅程'}
+                ? '寻找志同道合的伙伴，共同书写锦囊故事'
+                : '与锦囊同行，开启你的职业旅程'}
             </p>
 
             <div className="jobs-list">
@@ -128,8 +128,8 @@ export function RecruitmentPage() {
           {activeTab === 'campus' && (
             <div className="campus-contact">
               <p>简历投递邮箱：</p>
-              <a href="mailto:campus@chunxiangcoffee.com" className="email-link">
-                campus@chunxiangcoffee.com
+              <a href="mailto:kingknow@jinnang.tech" className="email-link">
+                kingknow@jinnang.tech
               </a>
             </div>
           )}

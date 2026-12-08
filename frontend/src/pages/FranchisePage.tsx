@@ -4,20 +4,20 @@ import { PageHeader } from '../components/shared/PageHeader'
 import './FranchisePage.css'
 
 const franchiseAdvantages = [
-  { icon: '\u{1F3E2}', title: '成熟运营模式', desc: '20年连锁运营经验，成熟的门店管理体系' },
-  { icon: '\u{1F4DA}', title: '全方位培训', desc: '从咖啡制作到门店管理，系统化培训课程' },
-  { icon: '\u{1F4BB}', title: '数字化管理', desc: '智能POS系统+数据分析，科学管理门店运营' },
-  { icon: '\u{1F31F}', title: '品牌影响力', desc: '200+门店品牌势能，共享品牌红利' },
-  { icon: '\u{1F4E6}', title: '供应链保障', desc: '全球直采咖啡豆，统一物流配送体系' },
-  { icon: '\u{1F4B0}', title: '投资回报', desc: '成熟盈利模型，预计12-18个月回本' },
+  { icon: '\u{1F3E2}', title: '成熟运营模式', desc: '5年专业积累，成熟的项目交付体系' },
+  { icon: '\u{1F4DA}', title: '全方位培训', desc: '从技术能力到项目管理，系统化培训课程' },
+  { icon: '\u{1F4BB}', title: '数字化管理', desc: '智能交付平台+数据分析，科学管理项目全流程' },
+  { icon: '\u{1F31F}', title: '品牌影响力', desc: '1000+客户成功实践，共享数字化红利' },
+  { icon: '\u{1F4E6}', title: '技术保障', desc: '自主核心技术与标准化交付体系，保障项目高质量落地' },
+  { icon: '\u{1F4B0}', title: '合作价值', desc: '成熟合作模式，共享数字化市场增长红利' },
 ]
 
 const franchiseSteps = [
-  { step: 1, title: '咨询了解', desc: '通过官网或电话了解加盟政策' },
-  { step: 2, title: '实地考察', desc: '前往总部或样板门店实地考察' },
-  { step: 3, title: '签约合作', desc: '双方达成意向，签署加盟合同' },
-  { step: 4, title: '培训筹备', desc: '接受系统培训，完成门店筹备' },
-  { step: 5, title: '开业运营', desc: '总部全程指导，顺利开业运营' },
+  { step: 1, title: '咨询了解', desc: '通过官网或电话了解合作政策' },
+  { step: 2, title: '案例考察', desc: '前往总部或标杆客户案例考察' },
+  { step: 3, title: '签约合作', desc: '双方达成意向，签署合作协议' },
+  { step: 4, title: '培训筹备', desc: '接受系统培训，完成网点筹备' },
+  { step: 5, title: '正式运营', desc: '总部全程支持，顺利开展业务' },
 ]
 
 export function FranchisePage() {
@@ -40,23 +40,23 @@ export function FranchisePage() {
   return (
     <>
       <Helmet>
-        <title>加盟合作 - 醇香咖啡</title>
-        <meta name="description" content="加入醇香咖啡，共创美好未来。" />
+        <title>商务合作 - 锦囊信息</title>
+        <meta name="description" content="与锦囊信息携手合作，共创数字化与智能化未来。" />
       </Helmet>
 
       <div className="franchise-page">
         <PageHeader
-          title="加盟合作"
-          subtitle="携手共创咖啡事业，开启财富新篇章"
+          title="商务合作"
+          subtitle="携手共创数字未来，共享技术红利"
           breadcrumbs={[
             { label: '首页', path: '/' },
-            { label: '加盟合作' },
+            { label: '商务合作' },
           ]}
         />
 
         <section className="advantages-section">
           <div className="container">
-            <h2 className="section-title">加盟优势</h2>
+            <h2 className="section-title">合作优势</h2>
             <div className="advantages-grid">
               {franchiseAdvantages.map((item, index) => (
                 <div key={index} className="advantage-card">
@@ -71,7 +71,7 @@ export function FranchisePage() {
 
         <section className="process-section">
           <div className="container">
-            <h2 className="section-title">加盟流程</h2>
+            <h2 className="section-title">合作流程</h2>
             <div className="process-steps">
               {franchiseSteps.map((item, index) => (
                 <div key={item.step} className="process-step">
@@ -89,13 +89,13 @@ export function FranchisePage() {
 
         <section className="form-section">
           <div className="container">
-            <h2 className="section-title">加盟申请</h2>
+            <h2 className="section-title">合作申请</h2>
             <div className="form-card">
               {submitted ? (
                 <div className="success-message">
                   <div className="success-icon">&#x2705;</div>
                   <h3>申请已提交</h3>
-                  <p>感谢您的加盟意向！我们的招商团队将在3个工作日内与您联系。</p>
+                  <p>感谢您的合作意向！我们的商务团队将在3个工作日内与您联系。</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit}>
@@ -145,17 +145,17 @@ export function FranchisePage() {
                     </div>
                   </div>
                   <div className="form-group">
-                    <label>投资预算范围 <span className="required">*</span></label>
+                    <label>合作类型 <span className="required">*</span></label>
                     <select
                       required
                       value={formData.investment_budget}
                       onChange={(e) => setFormData({ ...formData, investment_budget: e.target.value })}
                     >
                       <option value="">请选择</option>
-                      <option value="below_200k">20万以下</option>
-                      <option value="200k_500k">20-50万</option>
-                      <option value="500k_1m">50-100万</option>
-                      <option value="above_1m">100万以上</option>
+                      <option value="channel_partner">渠道合作</option>
+                      <option value="tech_partner">技术合作</option>
+                      <option value="project_partner">项目合作</option>
+                      <option value="strategic_partner">战略合作</option>
                     </select>
                   </div>
                   <div className="form-group">
@@ -175,7 +175,7 @@ export function FranchisePage() {
                         checked={formData.agree_privacy}
                         onChange={(e) => setFormData({ ...formData, agree_privacy: e.target.checked })}
                       />
-                      <span>我已阅读并同意《隐私协议》和《加盟条款》</span>
+                      <span>我已阅读并同意《隐私协议》和《合作条款》</span>
                     </label>
                   </div>
                   <button type="submit" className="btn btn-submit">提交申请</button>

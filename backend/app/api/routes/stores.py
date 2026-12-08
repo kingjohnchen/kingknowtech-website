@@ -89,7 +89,7 @@ async def get_store(
     )
     store = result.scalar_one_or_none()
     if not store:
-        raise HTTPException(status_code=404, detail="门店不存在")
+        raise HTTPException(status_code=404, detail="网点不存在")
     return StoreResponse.model_validate(store)
 
 
@@ -105,7 +105,7 @@ async def update_store(
     )
     store = result.scalar_one_or_none()
     if not store:
-        raise HTTPException(status_code=404, detail="门店不存在")
+        raise HTTPException(status_code=404, detail="网点不存在")
 
     update_data = data.model_dump(exclude_unset=True)
     for field, value in update_data.items():
@@ -128,7 +128,7 @@ async def delete_store(
     )
     store = result.scalar_one_or_none()
     if not store:
-        raise HTTPException(status_code=404, detail="门店不存在")
+        raise HTTPException(status_code=404, detail="网点不存在")
 
     store.is_deleted = True
     store.deleted_by = current_user.id

@@ -27,6 +27,6 @@ export const useAuthStore = create<AuthState>()(
         }),
       logout: () => set({ accessToken: null, refreshToken: null, user: null }),
     }),
-    { name: 'chunxiang-admin-auth' },
+    { name: 'kingknow-admin-auth' },
   ),
 );

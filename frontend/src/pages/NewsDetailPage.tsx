@@ -1,17 +1,42 @@
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { PageHeader } from '../components/shared/PageHeader'
-import { demoNews } from '../services/demoData'
+import { getNewsItem } from '../services/contentApi'
+import type { News } from '../services/types'
 import './NewsPage.css'
 
 export function NewsDetailPage() {
   const { id } = useParams()
-  const newsItem = demoNews.find(n => n.id === Number(id))
+  const [newsItem, setNewsItem] = useState<News | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    setLoading(true)
+    getNewsItem(Number(id))
+      .then(item => { if (mounted) setNewsItem(item) })
+      .catch(error => {
+        console.error('新闻详情加载失败', error)
+        if (mounted) setNewsItem(null)
+      })
+      .finally(() => { if (mounted) setLoading(false) })
+    return () => { mounted = false }
+  }, [id])
+
+  if (loading) {
+    return (
+      <>
+        <Helmet><title>加载中 - 锦囊信息</title></Helmet>
+        <div className="news-page"><div className="container" style={{ padding: '64px 0' }}>加载中...</div></div>
+      </>
+    )
+  }
 
   if (!newsItem) {
     return (
       <>
-        <Helmet><title>新闻不存在 - 醇香咖啡</title></Helmet>
+        <Helmet><title>新闻不存在 - 锦囊信息</title></Helmet>
         <div className="news-page">
           <PageHeader
             title="新闻不存在"
@@ -32,7 +57,7 @@ export function NewsDetailPage() {
   return (
     <>
       <Helmet>
-        <title>{newsItem.title_zh} - 醇香咖啡</title>
+        <title>{newsItem.title_zh} - 锦囊信息</title>
         <meta name="description" content={newsItem.summary_zh} />
       </Helmet>
 
@@ -52,13 +77,13 @@ export function NewsDetailPage() {
             <div className="news-detail-header">
               <h1 className="news-detail-title">{newsItem.title_zh}</h1>
               <div className="news-detail-meta">
-                <span className="news-category">{newsItem.category_name_zh}</span>
+                <span className="news-category">{newsItem.category_name_zh || '新闻动态'}</span>
                 <span>{newsItem.published_at}</span>
               </div>
             </div>
             <div
               className="news-detail-content"
-              dangerouslySetInnerHTML={{ __html: newsItem.content_zh }}
+              dangerouslySetInnerHTML={{ __html: newsItem.content_zh || '' }}
             />
             <Link to="/news" className="news-back">
               &larr; 返回新闻列表

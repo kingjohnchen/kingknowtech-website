@@ -1,5 +1,5 @@
 -- ============================================================
--- 醇香咖啡连锁企业网站 — 数据库建表脚本
+-- 锦囊信息咨询企业网站 — 数据库建表脚本
 -- 数据库：PostgreSQL 16
 -- 版本：v1.1
 -- 日期：2026-08-27
@@ -108,7 +108,7 @@ COMMENT ON COLUMN role_permissions.permission_id IS '权限 ID';
 -- 2. 内容管理模块
 -- ============================================================
 
--- 2.1 产品分类表
+-- 2.1 服务分类表
 CREATE TABLE product_categories (
     id         SERIAL PRIMARY KEY,
     name_zh    VARCHAR(100) NOT NULL,
@@ -123,7 +123,7 @@ CREATE TABLE product_categories (
     updated_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMENT ON TABLE  product_categories           IS '产品分类表';
+COMMENT ON TABLE  product_categories           IS '服务分类表';
 COMMENT ON COLUMN product_categories.id        IS '主键';
 COMMENT ON COLUMN product_categories.name_zh   IS '分类名称（中文）';
 COMMENT ON COLUMN product_categories.name_en   IS '分类名称（英文）';
@@ -157,12 +157,12 @@ CREATE TABLE products (
 
 COMMENT ON TABLE  products               IS '产品表';
 COMMENT ON COLUMN products.id            IS '主键';
-COMMENT ON COLUMN products.name_zh       IS '产品名称（中文）';
+COMMENT ON COLUMN products.name_zh       IS '服务名称（中文）';
 COMMENT ON COLUMN products.brief_zh      IS '简短描述（中文）';
 COMMENT ON COLUMN products.brief_en      IS '简短描述（英文）';
 COMMENT ON COLUMN products.category_id   IS '所属分类 ID';
-COMMENT ON COLUMN products.price         IS '价格（元）';
-COMMENT ON COLUMN products.is_featured   IS '是否招牌产品';
+COMMENT ON COLUMN products.price         IS '报价（元）';
+COMMENT ON COLUMN products.is_featured   IS '是否核心服务';
 COMMENT ON COLUMN products.is_active     IS '是否上架';
 COMMENT ON COLUMN products.is_deleted    IS '软删除标记';
 
@@ -319,7 +319,7 @@ COMMENT ON COLUMN case_images.image_url  IS '图片 URL';
 -- 3. 业务管理模块
 -- ============================================================
 
--- 3.1 门店表
+-- 3.1 网点表
 CREATE TABLE stores (
     id             SERIAL PRIMARY KEY,
     name           VARCHAR(100)  NOT NULL,
@@ -342,19 +342,19 @@ CREATE TABLE stores (
     updated_at     TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMENT ON TABLE  stores               IS '门店表';
+COMMENT ON TABLE  stores               IS '网点表';
 COMMENT ON COLUMN stores.id            IS '主键';
-COMMENT ON COLUMN stores.name          IS '门店名称';
+COMMENT ON COLUMN stores.name          IS '网点名称';
 COMMENT ON COLUMN stores.province      IS '省份';
 COMMENT ON COLUMN stores.city          IS '城市';
 COMMENT ON COLUMN stores.district      IS '区县';
-COMMENT ON COLUMN stores.cover_image   IS '门店封面图';
+COMMENT ON COLUMN stores.cover_image   IS '网点封面图';
 COMMENT ON COLUMN stores.latitude      IS '纬度';
 COMMENT ON COLUMN stores.longitude     IS '经度';
-COMMENT ON COLUMN stores.is_active     IS '是否营业中';
+COMMENT ON COLUMN stores.is_active     IS '是否服务中';
 COMMENT ON COLUMN stores.is_deleted    IS '软删除标记';
 
--- 3.2 加盟申请表
+-- 3.2 合作申请表
 CREATE TABLE franchise_applications (
     id                SERIAL PRIMARY KEY,
     applicant_name    VARCHAR(50)   NOT NULL,
@@ -375,12 +375,12 @@ CREATE TABLE franchise_applications (
     updated_at        TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMENT ON TABLE  franchise_applications                  IS '加盟申请表';
+COMMENT ON TABLE  franchise_applications                  IS '合作申请表';
 COMMENT ON COLUMN franchise_applications.id               IS '主键';
 COMMENT ON COLUMN franchise_applications.applicant_name   IS '申请人姓名';
 COMMENT ON COLUMN franchise_applications.phone            IS '联系电话';
 COMMENT ON COLUMN franchise_applications.email            IS '邮箱（必填）';
-COMMENT ON COLUMN franchise_applications.investment_budget IS '投资预算范围';
+COMMENT ON COLUMN franchise_applications.investment_budget IS '合作类型';
 COMMENT ON COLUMN franchise_applications.status           IS '状态：pending=待审核/contacted=已联系/converted=已成交/rejected=已拒绝';
 
 -- 3.3 招聘表
@@ -549,7 +549,7 @@ CREATE INDEX idx_products_is_active    ON products (is_active) WHERE is_deleted 
 CREATE INDEX idx_products_featured     ON products (id) WHERE is_featured = TRUE AND is_active = TRUE AND is_deleted = FALSE;
 CREATE INDEX idx_products_sort         ON products (sort_order, id DESC);
 
--- 产品分类索引
+-- 服务分类索引
 CREATE INDEX idx_product_categories_parent ON product_categories (parent_id);
 
 -- 产品图片索引
@@ -563,11 +563,11 @@ CREATE INDEX idx_news_category_published ON news (category_id, is_published, pub
 CREATE INDEX idx_news_is_deleted         ON news (is_deleted) WHERE is_deleted = FALSE;
 CREATE INDEX idx_news_slug               ON news (slug) WHERE slug IS NOT NULL;
 
--- 门店相关索引
+-- 网点相关索引
 CREATE INDEX idx_stores_province_city ON stores (province, city, is_active) WHERE is_deleted = FALSE;
 CREATE INDEX idx_stores_is_active     ON stores (is_active) WHERE is_deleted = FALSE;
 
--- 加盟申请索引
+-- 合作申请索引
 CREATE INDEX idx_franchise_status          ON franchise_applications (status);
 CREATE INDEX idx_franchise_created_at      ON franchise_applications (created_at DESC);
 CREATE INDEX idx_franchise_phone_created   ON franchise_applications (phone, created_at);

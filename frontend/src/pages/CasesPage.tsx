@@ -18,14 +18,14 @@ export function CasesPage() {
   return (
     <>
       <Helmet>
-        <title>合作案例 - 醇香咖啡</title>
-        <meta name="description" content="醇香咖啡特色项目与合作案例精选。" />
+        <title>合作案例 - 锦囊信息</title>
+        <meta name="description" content="锦囊信息行业案例与合作项目精选。" />
       </Helmet>
 
       <div className="cases-page">
         <PageHeader
           title="合作案例"
-          subtitle="醇香咖啡特色项目与合作案例精选"
+          subtitle="锦囊信息行业案例与合作项目精选"
           breadcrumbs={[
             { label: '首页', path: '/' },
             { label: '合作案例' },

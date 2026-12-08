@@ -2,11 +2,11 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "醇香咖啡"
+    PROJECT_NAME: str = "锦囊信息"
     API_V1_PREFIX: str = "/api/v1"
     VERSION: str = "1.0.0"
 
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/chunxiang_coffee"
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/kingknow_tech"
     DATABASE_POOL_SIZE: int = 20
     DATABASE_MAX_OVERFLOW: int = 10
 
