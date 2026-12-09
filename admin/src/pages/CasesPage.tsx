@@ -1,18 +1,23 @@
-import { useState } from 'react';
-import { Card, Table, Button, Space, Tag, Modal, Form, Input, Switch, message, Popconfirm } from 'antd';
+import { useCallback, useEffect, useState } from 'react';
+import { Card, Table, Button, Space, Tag, Modal, Form, Input, InputNumber, Switch, message, Popconfirm } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
+import {
+  contentApi,
+  getErrorMessage,
+  isDemoMode,
+  type AdminCase,
+} from '@/api/content';
 
-interface CaseRecord {
-  id: number;
+interface CaseFormValues {
   title_zh: string;
-  description_zh: string;
-  is_active: boolean;
-  sort_order: number;
-  created_at: string;
+  title_en?: string;
+  description_zh?: string;
+  is_active?: boolean;
+  sort_order?: number;
 }
 
-const mockCases: CaseRecord[] = [
+const mockCases: AdminCase[] = [
   { id: 1, title_zh: '制造企业数字化转型', description_zh: '为客户构建覆盖生产、供应链与质量管理的数字化平台，实现业务流程全面打通。', is_active: true, sort_order: 1, created_at: '2026-06-01' },
   { id: 2, title_zh: '金融机构云平台建设', description_zh: '助力客户完成核心业务系统云化改造，构建高可用、高安全的混合云架构。', is_active: true, sort_order: 2, created_at: '2026-05-15' },
   { id: 3, title_zh: '连锁零售数据中台', description_zh: '整合线上线下全渠道数据，构建统一的数据资产平台与智能分析体系。', is_active: true, sort_order: 3, created_at: '2026-05-01' },
@@ -22,11 +27,31 @@ const mockCases: CaseRecord[] = [
 ];
 
 export function CasesPage() {
-  const [cases] = useState(mockCases);
+  const [cases, setCases] = useState<AdminCase[]>([]);
+  const [total, setTotal] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
-  const [form] = Form.useForm();
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [form] = Form.useForm<CaseFormValues>();
 
-  const columns: ColumnsType<CaseRecord> = [
+  const loadCases = useCallback(async () => {
+    try {
+      if (isDemoMode()) {
+        setCases(mockCases);
+        setTotal(mockCases.length);
+        return;
+      }
+      const list = await contentApi.listCases();
+      setCases(list.items);
+      setTotal(list.total);
+    } catch (error) {
+      message.error(getErrorMessage(error));
+    }
+  }, []);
+
+  useEffect(() => { void loadCases(); }, [loadCases]);
+
+  const columns: ColumnsType<AdminCase> = [
     { title: 'ID', dataIndex: 'id', width: 60 },
     { title: '案例标题', dataIndex: 'title_zh' },
     { title: '描述', dataIndex: 'description_zh', ellipsis: true },
@@ -36,10 +61,10 @@ export function CasesPage() {
     {
       title: '操作',
       width: 150,
-      render: () => (
+      render: (_, record) => (
         <Space>
-          <Button type="link" size="small" icon={<EditOutlined />}>编辑</Button>
-          <Popconfirm title="确认删除？" onConfirm={() => message.success('已删除')}>
+          <Button type="link" size="small" icon={<EditOutlined />} onClick={() => handleOpen(record)}>编辑</Button>
+          <Popconfirm title="确认删除？" onConfirm={() => handleDelete(record.id)}>
             <Button type="link" size="small" danger icon={<DeleteOutlined />}>删除</Button>
           </Popconfirm>
         </Space>
@@ -47,16 +72,87 @@ export function CasesPage() {
     },
   ];
 
+  const handleOpen = (record?: AdminCase) => {
+    setEditingId(record?.id ?? null);
+    form.resetFields();
+    if (record) {
+      form.setFieldsValue({
+        title_zh: record.title_zh,
+        title_en: record.title_en || '',
+        description_zh: record.description_zh || '',
+        is_active: record.is_active,
+        sort_order: record.sort_order,
+      });
+    } else {
+      form.setFieldsValue({ is_active: true, sort_order: 0 });
+    }
+    setModalOpen(true);
+  };
+
+  const handleSubmit = async () => {
+    try {
+      const values = await form.validateFields();
+      setSubmitting(true);
+      const payload = {
+        title_zh: values.title_zh,
+        title_en: values.title_en || '',
+        description_zh: values.description_zh || '',
+        description_en: '',
+        cover_image: '',
+        slug: '',
+        sort_order: values.sort_order ?? 0,
+        is_active: values.is_active !== false,
+      };
+      if (editingId) {
+        await contentApi.updateCase(editingId, payload);
+      } else {
+        await contentApi.createCase(payload);
+      }
+      message.success(editingId ? '案例已更新' : '案例已新增');
+      setModalOpen(false);
+      await loadCases();
+    } catch (error) {
+      message.error(getErrorMessage(error));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDelete = async (id: number) => {
+    try {
+      await contentApi.deleteCase(id);
+      message.success('案例已删除');
+      await loadCases();
+    } catch (error) {
+      message.error(getErrorMessage(error));
+    }
+  };
+
   return (
     <Card
       title="案例管理"
-      extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => { form.resetFields(); setModalOpen(true); }}>新增案例</Button>}
+      extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>新增案例</Button>}
     >
-      <Table columns={columns} dataSource={cases} rowKey="id" pagination={{ pageSize: 10 }} />
-
-      <Modal title="新增案例" open={modalOpen} width={600} onOk={() => { message.success('操作成功'); setModalOpen(false); }} onCancel={() => setModalOpen(false)}>
+      <Table
+        columns={columns}
+        dataSource={cases}
+        rowKey="id"
+        pagination={{
+          total,
+          showTotal: (t) => `共 ${t} 条`,
+          pageSize: 10,
+        }}
+      />
+      <Modal
+        title={editingId ? '编辑案例' : '新增案例'}
+        open={modalOpen}
+        width={600}
+        confirmLoading={submitting}
+        onOk={handleSubmit}
+        onCancel={() => setModalOpen(false)}
+      >
         <Form form={form} layout="vertical">
-          <Form.Item name="title_zh" label="中文标题" rules={[{ required: true }]}>
+          <Form.Item name="title_zh" label="中文标题" rules={[{ required: true, message: '请输入中文标题' }]}>
             <Input placeholder="请输入案例标题" />
           </Form.Item>
           <Form.Item name="title_en" label="英文标题">
@@ -69,7 +165,7 @@ export function CasesPage() {
             <Switch checkedChildren="显示" unCheckedChildren="隐藏" />
           </Form.Item>
           <Form.Item name="sort_order" label="排序值" initialValue={0}>
-            <Input type="number" min={0} />
+            <InputNumber min={0} style={{ width: '100%' }} />
           </Form.Item>
         </Form>
       </Modal>

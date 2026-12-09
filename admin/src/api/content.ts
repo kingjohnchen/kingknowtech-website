@@ -53,9 +53,23 @@ export interface AdminStore {
   is_active: boolean;
 }
 
+export interface AdminCase {
+  id: number;
+  title_zh: string;
+  title_en?: string;
+  description_zh?: string;
+  description_en?: string;
+  cover_image?: string;
+  slug?: string;
+  sort_order: number;
+  is_active: boolean;
+  created_at?: string;
+}
+
 export type ProductPayload = Omit<AdminProduct, 'id' | 'created_at'>;
 export type NewsPayload = Omit<AdminNews, 'id' | 'published_at' | 'created_at'>;
 export type StorePayload = Omit<AdminStore, 'id'>;
+export type CasePayload = Omit<AdminCase, 'id' | 'created_at'>;
 
 export function isDemoMode(): boolean {
   return useAuthStore.getState().accessToken === 'demo-token';
@@ -98,4 +112,9 @@ export const contentApi = {
   createStore: (data: StorePayload) => { ensureApiMode(); return unwrap<AdminStore>(request.post<AdminStore>('/stores', data)); },
   updateStore: (id: number, data: StorePayload) => { ensureApiMode(); return unwrap<AdminStore>(request.put<AdminStore>(`/stores/${id}`, data)); },
   deleteStore: (id: number) => { ensureApiMode(); return unwrap<void>(request.delete<void>(`/stores/${id}`)); },
+
+  listCases: () => { ensureApiMode(); return unwrap<ListResponse<AdminCase>>(request.get<ListResponse<AdminCase>>('/cases', { params: { page: 1, page_size: 100 } })); },
+  createCase: (data: CasePayload) => { ensureApiMode(); return unwrap<AdminCase>(request.post<AdminCase>('/cases', data)); },
+  updateCase: (id: number, data: CasePayload) => { ensureApiMode(); return unwrap<AdminCase>(request.put<AdminCase>(`/cases/${id}`, data)); },
+  deleteCase: (id: number) => { ensureApiMode(); return unwrap<void>(request.delete<void>(`/cases/${id}`)); },
 };
