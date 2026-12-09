@@ -12,6 +12,7 @@ import { CasesPage } from '@/pages/CasesPage';
 import { StoresPage } from '@/pages/StoresPage';
 import { FranchisePage } from '@/pages/FranchisePage';
 import { RecruitmentPage } from '@/pages/RecruitmentPage';
+import { MilestonesPage } from '@/pages/MilestonesPage';
 import { LogsPage } from '@/pages/LogsPage';
 
 export function App() {
@@ -31,6 +32,7 @@ export function App() {
           <Route path="stores" element={<StoresPage />} />
           <Route path="franchise" element={<FranchisePage />} />
           <Route path="recruitment" element={<RecruitmentPage />} />
+          <Route path="milestones" element={<MilestonesPage />} />
           <Route path="logs" element={<LogsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
