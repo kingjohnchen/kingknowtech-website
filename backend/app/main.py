@@ -1,8 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from fastapi.middleware.gzip import GZipMiddleware
 
 from app.core.config import settings
+from app.core.database import async_session_factory
 from app.core.exceptions import AppException, app_exception_handler, generic_exception_handler
 from app.api.routes import router
 
@@ -30,4 +32,9 @@ app.include_router(router, prefix=settings.API_V1_PREFIX)
 
 @app.get("/health")
 async def health_check():
-    return {"status": "ok"}
+    try:
+        async with async_session_factory() as session:
+            await session.execute(text("SELECT 1"))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="database unavailable") from exc
+    return {"status": "ok", "database": "ok"}

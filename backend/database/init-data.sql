@@ -7,7 +7,7 @@ INSERT INTO admin_users (username, email, hashed_password, real_name, is_active,
 VALUES (
     'admin',
     'admin@kingknow.com',
-    '$2b$12$LJ3m4ys3uz0DjMhiJjOdNOwGnBO1bYzMdLp0SvKjQxG',  -- Admin123456
+    '$2b$12$meXopC84NgN13aQb3F8Ie.0LpigShwlSnLxm.LQuUcccw5ILozM.K',  -- Admin123456
     '超级管理员',
     TRUE,
     TRUE

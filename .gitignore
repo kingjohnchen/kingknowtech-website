@@ -40,3 +40,14 @@ redisdata/
 # Build cache / Office temp files
 *.tsbuildinfo
 ~$*
+
+# Local QA artifacts
+.pgdata-qa*/
+.qa_*.py
+
+# Runtime uploads and backups
+backend/uploads/
+backups/
+
+# TLS certificates (do not commit private keys)
+nginx/ssl/

@@ -11,8 +11,8 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
-      - ./database/init-data.sql:/docker-entrypoint-initdb.d/02-init-data.sql
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./backend/database/init-data.sql:/docker-entrypoint-initdb.d/02-init-data.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -43,6 +43,9 @@ services:
       - "8000:8000"
     env_file:
       - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/kingknow_tech
+      REDIS_URL: redis://redis:6379/0
     depends_on:
       postgres:
         condition: service_healthy
@@ -50,6 +53,7 @@ services:
         condition: service_healthy
     volumes:
       - ./backend:/app
+      - ./backend/uploads:/app/uploads
 
   frontend:
     build:
@@ -87,6 +91,7 @@ services:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./backend/uploads:/usr/share/nginx/html/uploads:ro
     depends_on:
       - backend
       - frontend

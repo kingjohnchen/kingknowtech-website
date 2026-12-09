@@ -45,8 +45,7 @@ jobs:
       - name: Run tests
         run: |
           cd backend
-          pip install pytest pytest-asyncio
-          pytest tests/ -v
+          python -m unittest discover -s tests -v
         env:
           DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/kingknow_tech
 

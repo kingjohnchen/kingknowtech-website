@@ -7,6 +7,8 @@ import { useAuthStore } from '@/stores/auth';
 
 const { Title, Text } = Typography;
 
+const showDemoControls = import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO === 'true';
+
 export function LoginPage() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -88,21 +90,23 @@ export function LoginPage() {
           </Form.Item>
         </Form>
 
-        <div style={{ textAlign: 'center' }}>
-          <Button
-            type="text"
-            icon={<ExperimentOutlined />}
-            onClick={handleDemoLogin}
-            style={{ color: '#1677FF', marginBottom: 8 }}
-          >
-            演示模式（无需后端，直接预览）
-          </Button>
-          <div>
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              正式账号: admin / Admin123456（需启动后端与 PostgreSQL）
-            </Text>
+        {showDemoControls && (
+          <div style={{ textAlign: 'center' }}>
+            <Button
+              type="text"
+              icon={<ExperimentOutlined />}
+              onClick={handleDemoLogin}
+              style={{ color: '#1677FF', marginBottom: 8 }}
+            >
+              演示模式（无需后端，直接预览）
+            </Button>
+            <div>
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                正式账号: admin / Admin123456（需启动后端与 PostgreSQL）
+              </Text>
+            </div>
           </div>
-        </div>
+        )}
       </Card>
     </div>
   );

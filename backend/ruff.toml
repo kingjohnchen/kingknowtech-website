@@ -1,0 +1,6 @@
+line-length = 120
+
+[lint]
+# Enforce fatal syntax/name errors only. Broader style rules can be enabled
+# after the existing codebase has been cleaned up incrementally.
+select = ["E9", "F63", "F7", "F82"]

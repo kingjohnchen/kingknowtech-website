@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 from typing import Optional
 from decimal import Decimal
+from datetime import datetime
 
 
 class ProductCreate(BaseModel):
@@ -49,8 +50,8 @@ class ProductResponse(BaseModel):
     is_active: bool
     created_by: Optional[int] = None
     updated_by: Optional[int] = None
-    created_at: str
-    updated_at: str
+    created_at: datetime
+    updated_at: datetime
 
     model_config = {"from_attributes": True}
 

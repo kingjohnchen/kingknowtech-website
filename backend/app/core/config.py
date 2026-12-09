@@ -1,7 +1,9 @@
+from pydantic import model_validator
 from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
+    ENVIRONMENT: str = "development"
     PROJECT_NAME: str = "锦囊信息"
     API_V1_PREFIX: str = "/api/v1"
     VERSION: str = "1.0.0"
@@ -27,6 +29,13 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://localhost:3001",
     ]
+
+    @model_validator(mode="after")
+    def validate_production_settings(self) -> "Settings":
+        if self.ENVIRONMENT.lower() in {"prod", "production"}:
+            if not self.JWT_SECRET_KEY or self.JWT_SECRET_KEY.startswith("change-me"):
+                raise ValueError("JWT_SECRET_KEY must be a strong secret in production")
+        return self
 
     class Config:
         env_file = ".env"

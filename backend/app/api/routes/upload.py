@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
-from typing import Optional
+from pathlib import Path
 import os
 import uuid
 from datetime import datetime
@@ -12,16 +12,23 @@ from app.schemas.upload import UploadResponse
 
 router = APIRouter()
 
-UPLOAD_DIR = "uploads"
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "uploads"))
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
-ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/gif", "image/webp"}
-ALLOWED_FILE_TYPES = {
-    "application/pdf",
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/vnd.ms-excel",
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+IMAGE_EXTENSIONS = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/gif": ".gif",
+    "image/webp": ".webp",
 }
+ALLOWED_IMAGE_TYPES = set(IMAGE_EXTENSIONS)
+FILE_EXTENSIONS = {
+    "application/pdf": ".pdf",
+    "application/msword": ".doc",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
+    "application/vnd.ms-excel": ".xls",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ".xlsx",
+}
+ALLOWED_FILE_TYPES = set(FILE_EXTENSIONS)
 
 
 @router.post("/image", response_model=UploadResponse)
@@ -43,16 +50,16 @@ async def upload_image(
             detail="文件大小超过限制（最大 10MB）",
         )
 
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-    ext = os.path.splitext(file.filename)[1] if file.filename else ".jpg"
+    ext = IMAGE_EXTENSIONS[file.content_type]
     filename = f"{uuid.uuid4()}{ext}"
-    filepath = os.path.join(UPLOAD_DIR, filename)
+    filepath = UPLOAD_DIR / filename
 
     with open(filepath, "wb") as f:
         f.write(content)
 
-    file_url = f"/{UPLOAD_DIR}/{filename}"
+    file_url = f"/uploads/{filename}"
 
     return UploadResponse(
         url=file_url,
@@ -81,16 +88,16 @@ async def upload_file(
             detail="文件大小超过限制（最大 10MB）",
         )
 
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-    ext = os.path.splitext(file.filename)[1] if file.filename else ".pdf"
+    ext = FILE_EXTENSIONS[file.content_type]
     filename = f"{uuid.uuid4()}{ext}"
-    filepath = os.path.join(UPLOAD_DIR, filename)
+    filepath = UPLOAD_DIR / filename
 
     with open(filepath, "wb") as f:
         f.write(content)
 
-    file_url = f"/{UPLOAD_DIR}/{filename}"
+    file_url = f"/uploads/{filename}"
 
     return UploadResponse(
         url=file_url,

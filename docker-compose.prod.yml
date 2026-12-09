@@ -1,4 +1,6 @@
 services:
+  # Local postgres/redis are only used when backend/.env.prod points to these service names.
+  # If an external database is used, configure DATABASE_URL/REDIS_URL in backend/.env.prod accordingly.
   postgres:
     image: postgres:16-alpine
     container_name: kingknow-postgres
@@ -9,8 +11,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
-      - ./database/init-data.sql:/docker-entrypoint-initdb.d/02-init-data.sql
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./backend/database/init-data.sql:/docker-entrypoint-initdb.d/02-init-data.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -37,6 +39,17 @@ services:
     restart: always
     env_file:
       - ./backend/.env.prod
+    environment:
+      ENVIRONMENT: production
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,15 +62,21 @@ services:
     restart: always
     ports:
       - "80:80"
-      - "443:443"
     volumes:
       - ./nginx/nginx-prod.conf:/etc/nginx/conf.d/default.conf:ro
       - ./frontend/dist:/usr/share/nginx/html/frontend:ro
       - ./admin/dist:/usr/share/nginx/html/admin:ro
-      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - uploads:/usr/share/nginx/html/uploads:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     depends_on:
       - backend
 
 volumes:
   pgdata:
   redisdata:
+  uploads:

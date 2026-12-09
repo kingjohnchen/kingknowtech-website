@@ -75,9 +75,9 @@ function ensureApiMode(): void {
   }
 }
 
-// request 拦截器已经返回 response.data，这里只修正静态类型声明
+// request 拦截器已经把 response.data 直接返回给调用方，这里只修正静态类型声明
 function unwrap<T>(promise: Promise<AxiosResponse<T>>): Promise<T> {
-  return promise.then(response => response.data as unknown as T);
+  return promise.then(response => response as unknown as T);
 }
 
 export const contentApi = {

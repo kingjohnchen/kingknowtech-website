@@ -22,7 +22,7 @@ request.interceptors.response.use(
   async (error: AxiosError) => {
     if (error.response?.status === 401) {
       useAuthStore.getState().logout();
-      window.location.href = '/login';
+      window.location.href = '/admin/login';
     }
     return Promise.reject(error);
   },
