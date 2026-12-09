@@ -1,6 +1,6 @@
+from datetime import datetime
 from pydantic import BaseModel, Field
 from typing import Optional
-
 
 class BannerCreate(BaseModel):
     title_zh: str = Field(..., max_length=100)
@@ -13,7 +13,6 @@ class BannerCreate(BaseModel):
     sort_order: Optional[int] = 0
     is_active: Optional[bool] = True
 
-
 class BannerUpdate(BaseModel):
     title_zh: Optional[str] = Field(None, max_length=100)
     title_en: Optional[str] = Field(None, max_length=100)
@@ -24,7 +23,6 @@ class BannerUpdate(BaseModel):
     position: Optional[str] = Field(None, pattern="^(home|product|news)$")
     sort_order: Optional[int] = None
     is_active: Optional[bool] = None
-
 
 class BannerResponse(BaseModel):
     id: int
@@ -38,11 +36,9 @@ class BannerResponse(BaseModel):
     sort_order: int
     is_active: bool
     created_by: Optional[int] = None
-    created_at: str
-    updated_at: str
-
+    created_at: datetime
+    updated_at: datetime
     model_config = {"from_attributes": True}
-
 
 class BannerListResponse(BaseModel):
     items: list[BannerResponse]

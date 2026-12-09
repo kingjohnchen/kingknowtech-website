@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { demoBanners, siteConfig } from '../services/demoData'
-import { getNews, getProducts } from '../services/contentApi'
+import { getNews, getProducts, getBanners, getSiteConfigs } from '../services/contentApi'
 import type { News, Product } from '../services/types'
 import './HomePage.css'
 
@@ -10,43 +9,70 @@ export function HomePage() {
   const [currentBanner, setCurrentBanner] = useState(0)
   const [products, setProducts] = useState<Product[]>([])
   const [news, setNews] = useState<News[]>([])
+  const [banners, setBanners] = useState<any[]>([])
+  const [siteConfig, setSiteConfig] = useState<Record<string, string>>({})
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let mounted = true
+    setLoading(true)
     Promise.all([
       getProducts({ is_active: true, is_featured: true }),
       getNews({ is_published: true }),
+      getBanners({ is_active: true, position: 'home' }),
+      getSiteConfigs(),
     ])
-      .then(([productList, newsList]) => {
+      .then(([productList, newsList, bannerList, configs]) => {
         if (!mounted) return
         setProducts(productList)
         setNews(newsList)
+        setBanners(bannerList)
+        setSiteConfig(configs)
+        setLoading(false)
       })
-      .catch(error => console.error('首页数据加载失败', error))
+      .catch(err => {
+        if (!mounted) return
+        console.error('首页数据加载失败', err)
+        setError('数据加载失败，请稍后重试')
+        setLoading(false)
+      })
     return () => { mounted = false }
   }, [])
 
   useEffect(() => {
+    if (banners.length === 0) return
     const timer = setInterval(() => {
-      setCurrentBanner(prev => (prev + 1) % demoBanners.length)
+      setCurrentBanner(prev => (prev + 1) % banners.length)
     }, 5000)
     return () => clearInterval(timer)
-  }, [])
+  }, [banners])
 
   const featuredProducts = products.filter(p => p.is_featured)
   const latestNews = news.slice(0, 3)
+  const siteName = siteConfig['site_name'] || '锦囊信息'
+  const siteSlogan = siteConfig['site_slogan'] || ''
+  const siteDescription = siteConfig['site_description'] || ''
+  const homeIntroRaw = siteConfig['home_intro'] || ''
+  const homeIntro = homeIntroRaw ? homeIntroRaw.split('\n').filter(Boolean) : []
+
+  if (loading) {
+    return <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>加载中...</div>
+  }
+  if (error) {
+    return <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>{error}</div>
+  }
 
   return (
     <>
       <Helmet>
-        <title>{siteConfig.name} - {siteConfig.slogan}</title>
-        <meta name="description" content={siteConfig.description} />
+        <title>{siteName} - {siteSlogan}</title>
+        <meta name="description" content={siteDescription} />
       </Helmet>
-
       <div className="home-page">
         <section className="hero-section">
           <div className="hero-slides">
-            {demoBanners.map((banner, index) => (
+            {banners.map((banner, index) => (
               <div
                 key={banner.id}
                 className={`hero-slide ${index === currentBanner ? 'active' : ''}`}
@@ -55,26 +81,29 @@ export function HomePage() {
                   <h1 className="hero-title">{banner.title_zh}</h1>
                   <p className="hero-subtitle">{banner.subtitle_zh}</p>
                   <div className="hero-buttons">
-                    <Link to={banner.link_url} className="btn btn-primary">
-                      {banner.link_text_zh}
-                    </Link>
+                    {banner.link_url && (
+                      <Link to={banner.link_url} className="btn btn-primary">
+                        {banner.link_text_zh || '了解更多'}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>
             ))}
           </div>
-          <div className="hero-dots">
-            {demoBanners.map((_, index) => (
-              <button
-                key={index}
-                className={`hero-dot ${index === currentBanner ? 'active' : ''}`}
-                onClick={() => setCurrentBanner(index)}
-                aria-label={`Slide ${index + 1}`}
-              />
-            ))}
-          </div>
+          {banners.length > 1 && (
+            <div className="hero-dots">
+              {banners.map((_, index) => (
+                <button
+                  key={index}
+                  className={`hero-dot ${index === currentBanner ? 'active' : ''}`}
+                  onClick={() => setCurrentBanner(index)}
+                  aria-label={`Slide ${index + 1}`}
+                />
+              ))}
+            </div>
+          )}
         </section>
-
         <section className="brand-story-section">
           <div className="container">
             <div className="brand-story-grid">
@@ -85,7 +114,7 @@ export function HomePage() {
               </div>
               <div className="brand-story-content">
                 <h2 className="section-title left">关于锦囊信息</h2>
-                {siteConfig.homeIntro.map((paragraph, index) => (
+                {homeIntro.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
                 <Link to="/about" className="link-arrow">
@@ -95,7 +124,6 @@ export function HomePage() {
             </div>
           </div>
         </section>
-
         <section className="featured-products-section">
           <div className="container">
             <h2 className="section-title">核心服务</h2>
@@ -127,7 +155,6 @@ export function HomePage() {
             </div>
           </div>
         </section>
-
         <section className="stats-section">
           <div className="container">
             <div className="stats-grid">
@@ -155,7 +182,6 @@ export function HomePage() {
             </div>
           </div>
         </section>
-
         <section className="franchise-section">
           <div className="container">
             <h2 className="section-title">合作共赢</h2>
@@ -183,29 +209,28 @@ export function HomePage() {
             </div>
           </div>
         </section>
-
         <section className="latest-news-section">
           <div className="container">
             <h2 className="section-title">最新动态</h2>
             <div className="news-grid">
-              {latestNews.map(news => (
+              {latestNews.map(newsItem => (
                 <Link
-                  key={news.id}
-                  to={`/news/${news.id}`}
+                  key={newsItem.id}
+                  to={`/news/${newsItem.id}`}
                   className="news-card"
                 >
                   <div className="news-image">
                     <div className="image-placeholder landscape">
-                      <span>{news.category_name_zh || '新闻动态'}</span>
+                      <span>{newsItem.category_name_zh || '新闻动态'}</span>
                     </div>
                   </div>
                   <div className="news-info">
                     <div className="news-meta">
-                      <span className="news-category">{news.category_name_zh || '新闻动态'}</span>
-                      <span className="news-date">{news.published_at}</span>
+                      <span className="news-category">{newsItem.category_name_zh || '新闻动态'}</span>
+                      <span className="news-date">{newsItem.published_at}</span>
                     </div>
-                    <h3 className="news-title">{news.title_zh}</h3>
-                    <p className="news-summary">{news.summary_zh}</p>
+                    <h3 className="news-title">{newsItem.title_zh}</h3>
+                    <p className="news-summary">{newsItem.summary_zh}</p>
                   </div>
                 </Link>
               ))}

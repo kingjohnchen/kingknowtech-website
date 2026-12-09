@@ -1,11 +1,4 @@
-import { ApiError, api } from './api'
-import {
-  demoCategories,
-  demoNews,
-  demoNewsCategories,
-  demoProducts,
-  demoStores,
-} from './demoData'
+import { api } from './api'
 import type {
   News,
   NewsCategory,
@@ -25,17 +18,6 @@ function toQuery(params?: Query): string {
   })
   const query = search.toString()
   return query ? `?${query}` : ''
-}
-
-async function getWithFallback<T>(path: string, params: Query | undefined, fallback: T): Promise<T> {
-  try {
-    return await api.get<T>(`${path}${toQuery(params)}`)
-  } catch (error) {
-    // 404 是接口的明确结果（例如后台已删除），不能被本地演示数据覆盖
-    if (error instanceof ApiError && error.status === 404) throw error
-    console.warn(`[contentApi] ${path} 不可用，使用本地演示数据`, error)
-    return fallback
-  }
 }
 
 function asString(value: unknown): string {
@@ -96,10 +78,8 @@ function withNewsCategory(news: News, categories: NewsCategory[]): News {
 }
 
 export async function getProductCategories(): Promise<ProductCategory[]> {
-  const items = await getWithFallback<ProductCategory[]>(
-    '/product-categories',
-    { is_active: true },
-    demoCategories,
+  const items = await api.get<ProductCategory[]>(
+    `/product-categories${toQuery({ is_active: true })}`,
   )
   return items.map(item => ({
     ...item,
@@ -110,10 +90,8 @@ export async function getProductCategories(): Promise<ProductCategory[]> {
 }
 
 export async function getNewsCategories(): Promise<NewsCategory[]> {
-  const items = await getWithFallback<NewsCategory[]>(
-    '/news-categories',
-    { is_active: true },
-    demoNewsCategories,
+  const items = await api.get<NewsCategory[]>(
+    `/news-categories${toQuery({ is_active: true })}`,
   )
   return items.map(item => ({
     ...item,
@@ -123,40 +101,21 @@ export async function getNewsCategories(): Promise<NewsCategory[]> {
 }
 
 export async function getProducts(params?: Query): Promise<Product[]> {
-  const fallback = demoProducts.filter(product => {
-    if (params?.is_active === true && !product.is_active) return false
-    if (params?.is_featured === true && !product.is_featured) return false
-    if (params?.category_id && product.category_id !== Number(params.category_id)) return false
-    return true
-  })
-  const result = await getWithFallback<{ items: any[] }>(
-    '/products',
-    { ...params, page: 1, page_size: 100 },
-    { items: fallback },
+  const result = await api.get<{ items: any[] }>(
+    `/products${toQuery({ ...params, page: 1, page_size: 100 })}`,
   )
   return (result.items || []).map(normalizeProduct)
 }
 
 export async function getProduct(id: number): Promise<Product> {
-  const fallback = demoProducts.find(product => product.id === id)
-  if (!fallback) {
-    return api.get<any>(`/products/${id}`).then(normalizeProduct)
-  }
-  const result = await getWithFallback<any>(`/products/${id}`, undefined, fallback)
+  const result = await api.get<any>(`/products/${id}`)
   return normalizeProduct(result)
 }
 
 export async function getNews(params?: Query): Promise<News[]> {
-  const fallback = demoNews.filter(news => {
-    if (params?.is_published === true && !news.is_published) return false
-    if (params?.category_id && news.category_id !== Number(params.category_id)) return false
-    return true
-  })
   const [result, categories] = await Promise.all([
-    getWithFallback<{ items: any[] }>(
-      '/news',
-      { ...params, page: 1, page_size: 100 },
-      { items: fallback },
+    api.get<{ items: any[] }>(
+      `/news${toQuery({ ...params, page: 1, page_size: 100 })}`,
     ),
     getNewsCategories(),
   ])
@@ -164,26 +123,50 @@ export async function getNews(params?: Query): Promise<News[]> {
 }
 
 export async function getNewsItem(id: number): Promise<News> {
-  const fallback = demoNews.find(news => news.id === id)
   const [item, categories] = await Promise.all([
-    fallback
-      ? getWithFallback<any>(`/news/${id}`, undefined, fallback)
-      : api.get<any>(`/news/${id}`),
+    api.get<any>(`/news/${id}`),
     getNewsCategories(),
   ])
   return withNewsCategory(normalizeNews(item), categories)
 }
 
 export async function getStores(params?: Query): Promise<Store[]> {
-  const fallback = demoStores.filter(store => {
-    if (params?.is_active === true && !store.is_active) return false
-    if (params?.city && store.city !== String(params.city)) return false
-    return true
-  })
-  const result = await getWithFallback<{ items: any[] }>(
-    '/stores',
-    { ...params, page: 1, page_size: 100 },
-    { items: fallback },
+  const result = await api.get<{ items: any[] }>(
+    `/stores${toQuery({ ...params, page: 1, page_size: 100 })}`,
   )
   return (result.items || []).map(normalizeStore)
+}
+
+export async function getBanners(params?: Query): Promise<any[]> {
+  const result = await api.get<{ items: any[] }>(
+    `/banners${toQuery({ ...params, page: 1, page_size: 100 })}`,
+  )
+  return result.items || []
+}
+
+export async function getCases(params?: Query): Promise<{ items: any[]; total: number }> {
+  const result = await api.get<{ items: any[]; total: number }>(
+    `/cases${toQuery({ ...params, page: 1, page_size: 100 })}`,
+  )
+  return { items: result.items || [], total: result.total || 0 }
+}
+
+export async function getRecruitments(params?: Query): Promise<any[]> {
+  const result = await api.get<{ items: any[] }>(
+    `/recruitments${toQuery({ ...params, page: 1, page_size: 100 })}`,
+  )
+  return result.items || []
+}
+
+export async function getMilestones(): Promise<any[]> {
+  throw new Error('API not implemented: milestones')
+}
+
+export async function getSiteConfigs(): Promise<Record<string, string>> {
+  const configs = await api.get<{ key: string; value: string }[]>('/site-configs')
+  const map: Record<string, string> = {}
+  for (const c of configs) {
+    map[c.key] = c.value
+  }
+  return map
 }

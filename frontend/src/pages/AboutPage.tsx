@@ -1,26 +1,74 @@
+import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { PageHeader } from '../components/shared/PageHeader'
-import { demoMilestones, siteConfig } from '../services/demoData'
+import { getSiteConfigs } from '../services/contentApi'
 import './AboutPage.css'
 
+const defaultMilestones = [
+  { id: 1, year: '2019', title_zh: '公司成立', description_zh: '锦囊信息在上海正式成立，专注企业数字化转型服务' },
+  { id: 2, year: '2020', title_zh: '首个标杆项目', description_zh: '成功交付首个大型企业数字化咨询项目' },
+  { id: 3, year: '2021', title_zh: '产品线拓展', description_zh: '推出物联网与光储充一体化解决方案' },
+  { id: 4, year: '2023', title_zh: '全国布局', description_zh: '服务网点覆盖全国主要城市，客户突破500家' },
+  { id: 5, year: '2024', title_zh: '具身智能发布', description_zh: '融合大模型与机器人技术，发布具身智能产品' },
+]
+
 export function AboutPage() {
+  const [siteConfig, setSiteConfig] = useState<Record<string, string>>({})
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let mounted = true
+    setLoading(true)
+    getSiteConfigs()
+      .then(configs => {
+        if (!mounted) return
+        setSiteConfig(configs)
+        setLoading(false)
+      })
+      .catch(err => {
+        if (!mounted) return
+        console.error('站点配置加载失败', err)
+        setError('数据加载失败，请稍后重试')
+        setLoading(false)
+      })
+    return () => { mounted = false }
+  }, [])
+
+  const siteName = siteConfig['site_name'] || '锦囊信息'
+  const siteSlogan = siteConfig['site_slogan'] || ''
+  const introRaw = siteConfig['about_intro'] || ''
+  const intro = introRaw ? introRaw.split('\n').filter(Boolean) : []
+  const contactAddress = siteConfig['contact_address'] || ''
+  const contactPhone = siteConfig['contact_phone'] || ''
+  const contactEmail = siteConfig['contact_email'] || ''
+  const contactWorkTime = siteConfig['contact_work_time'] || ''
+  const contactWechat = siteConfig['contact_wechat'] || ''
+  const contactWeibo = siteConfig['contact_weibo'] || ''
+  const contactDouyin = siteConfig['contact_douyin'] || ''
+
+  if (loading) {
+    return <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>加载中...</div>
+  }
+  if (error) {
+    return <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>{error}</div>
+  }
+
   return (
     <>
       <Helmet>
-        <title>关于我们 - {siteConfig.name}</title>
-        <meta name="description" content={`了解${siteConfig.name}的发展历程与技术理念。`} />
+        <title>关于我们 - {siteName}</title>
+        <meta name="description" content={`了解${siteName}的发展历程与技术理念。`} />
       </Helmet>
-
       <div className="about-page">
         <PageHeader
           title="关于锦囊"
-          subtitle={siteConfig.slogan}
+          subtitle={siteSlogan}
           breadcrumbs={[
             { label: '首页', path: '/' },
             { label: '关于我们' },
           ]}
         />
-
         <section className="brand-story">
           <div className="container">
             <div className="brand-story-grid">
@@ -31,20 +79,19 @@ export function AboutPage() {
               </div>
               <div className="brand-story-content">
                 <h2 className="section-heading">我们的故事</h2>
-                {siteConfig.intro.map((paragraph, index) => (
+                {intro.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
             </div>
           </div>
         </section>
-
         <section className="timeline-section">
           <div className="container">
             <h2 className="section-title">发展历程</h2>
             <div className="timeline">
               <div className="timeline-line"></div>
-              {demoMilestones.map((milestone, index) => (
+              {defaultMilestones.map((milestone, index) => (
                 <div
                   key={milestone.id}
                   className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}
@@ -60,7 +107,6 @@ export function AboutPage() {
             </div>
           </div>
         </section>
-
         <section className="brand-values-section">
           <div className="container">
             <div className="brand-values-grid">
@@ -92,7 +138,6 @@ export function AboutPage() {
             </div>
           </div>
         </section>
-
         <section className="product-features-section">
           <div className="container">
             <h2 className="section-title">产品特色</h2>
@@ -120,7 +165,6 @@ export function AboutPage() {
             </div>
           </div>
         </section>
-
         <section className="contact-section">
           <div className="container">
             <h2 className="section-title">联系我们</h2>
@@ -130,35 +174,35 @@ export function AboutPage() {
                   <div className="contact-icon">&#x1F3E2;</div>
                   <div>
                     <h4>总部地址</h4>
-                    <p>{siteConfig.contact.address}</p>
+                    <p>{contactAddress}</p>
                   </div>
                 </div>
                 <div className="contact-item">
                   <div className="contact-icon">&#x1F4DE;</div>
                   <div>
                     <h4>联系电话</h4>
-                    <p>{siteConfig.contact.phone}</p>
+                    <p>{contactPhone}</p>
                   </div>
                 </div>
                 <div className="contact-item">
                   <div className="contact-icon">&#x1F4E7;</div>
                   <div>
                     <h4>电子邮箱</h4>
-                    <p>{siteConfig.contact.email}</p>
+                    <p>{contactEmail}</p>
                   </div>
                 </div>
                 <div className="contact-item">
                   <div className="contact-icon">&#x1F552;</div>
                   <div>
                     <h4>工作时间</h4>
-                    <p>{siteConfig.contact.workTime}</p>
+                    <p>{contactWorkTime}</p>
                   </div>
                 </div>
                 <div className="social-media">
                   <h4>社交媒体</h4>
-                  <p>微信公众号：{siteConfig.contact.wechat}</p>
-                  <p>微博：{siteConfig.contact.weibo}</p>
-                  <p>抖音：{siteConfig.contact.douyin}</p>
+                  <p>微信公众号：{contactWechat}</p>
+                  <p>微博：{contactWeibo}</p>
+                  <p>抖音：{contactDouyin}</p>
                 </div>
               </div>
               <div className="contact-map">
