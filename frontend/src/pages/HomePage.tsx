@@ -135,9 +135,13 @@ export function HomePage() {
                   className="product-card"
                 >
                   <div className="product-image">
-                    <div className="image-placeholder square">
-                      <span>{product.name_zh}</span>
-                    </div>
+                    {product.cover_image ? (
+                      <img src={product.cover_image} alt={product.name_zh} className="product-cover" />
+                    ) : (
+                      <div className="image-placeholder square">
+                        <span>{product.name_zh}</span>
+                      </div>
+                    )}
                     {product.is_featured && <span className="product-badge">热门</span>}
                   </div>
                   <div className="product-info">
