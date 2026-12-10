@@ -47,10 +47,11 @@ export function FranchisePage() {
     setDetailOpen(true);
   };
 
-  const handleStatusChange = async (id: number, status: 'approved' | 'rejected') => {
+  // fix: use PUT /review with contacted/rejected status (2026-12-10)
+  const handleStatusChange = async (id: number, status: 'contacted' | 'rejected') => {
     try {
-      await request.patch(`/franchise-applications/${id}`, { status });
-      message.success(status === 'approved' ? '已通过' : '已拒绝');
+      await request.put(`/franchise-applications/${id}/review`, { status });
+      message.success(status === 'contacted' ? '审核通过' : '已拒绝');
       await loadApplications();
     } catch (error) {
       message.error('操作失败');
@@ -80,7 +81,7 @@ export function FranchisePage() {
           <Button type="link" size="small" icon={<EyeOutlined />} onClick={() => handleView(record)}>详情</Button>
           {record.status === 'pending' && (
             <>
-              <Button type="link" size="small" icon={<CheckOutlined />} onClick={() => handleStatusChange(record.id, 'approved')}>通过</Button>
+              <Button type="link" size="small" icon={<CheckOutlined />} onClick={() => handleStatusChange(record.id, 'contacted')}>通过</Button>
               <Button type="link" size="small" danger icon={<CloseOutlined />} onClick={() => handleStatusChange(record.id, 'rejected')}>拒绝</Button>
             </>
           )}
