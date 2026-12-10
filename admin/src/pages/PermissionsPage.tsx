@@ -35,6 +35,7 @@ const permissionTree = [
 export function PermissionsPage() {
   const [permissions] = useState(mockPermissions);
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingPermission, setEditingPermission] = useState<PermissionRecord | null>(null);
   const [form] = Form.useForm();
 
   const columns: ColumnsType<PermissionRecord> = [
@@ -47,9 +48,9 @@ export function PermissionsPage() {
     {
       title: '操作',
       width: 150,
-      render: () => (
+      render: (_, record) => (
         <Space>
-          <Button type="link" size="small" icon={<EditOutlined />}>编辑</Button>
+          <Button type="link" size="small" icon={<EditOutlined />} onClick={() => handleEdit(record)}>编辑</Button>
           <Popconfirm title="确认删除？" onConfirm={() => message.success('已删除')}>
             <Button type="link" size="small" danger icon={<DeleteOutlined />}>删除</Button>
           </Popconfirm>
@@ -58,15 +59,25 @@ export function PermissionsPage() {
     },
   ];
 
+  const handleEdit = (perm: PermissionRecord) => {
+    setEditingPermission(perm);
+    form.setFieldsValue({
+      name: perm.name,
+      code: perm.code,
+      module: perm.module,
+      description: perm.description,
+    });
+    setModalOpen(true);
+  };
   return (
     <div>
       <Card
         title="权限管理"
-        extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => { form.resetFields(); setModalOpen(true); }}>新增权限</Button>}
+        extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => { setEditingPermission(null); form.resetFields(); setModalOpen(true); }}>新增权限</Button>}
       >
         <Table columns={columns} dataSource={permissions} rowKey="id" pagination={{ pageSize: 10 }} />
 
-        <Modal title="新增权限" open={modalOpen} onOk={() => { message.success('操作成功'); setModalOpen(false); }} onCancel={() => setModalOpen(false)}>
+        <Modal title={editingPermission ? "编辑权限" : "新增权限"} open={modalOpen} onOk={() => { message.success('操作成功'); setModalOpen(false); }} onCancel={() => setModalOpen(false)}>
           <Form form={form} layout="vertical">
             <Form.Item name="name" label="权限名称" rules={[{ required: true }]}>
               <Input placeholder="请输入权限名称" />

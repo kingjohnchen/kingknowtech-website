@@ -20,6 +20,7 @@ const mockRoles: RoleRecord[] = [
 export function RolesPage() {
   const [roles] = useState(mockRoles);
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingRole, setEditingRole] = useState<RoleRecord | null>(null);
   const [form] = Form.useForm();
 
   const columns: ColumnsType<RoleRecord> = [
@@ -35,9 +36,9 @@ export function RolesPage() {
     {
       title: '操作',
       width: 150,
-      render: () => (
+      render: (_, record) => (
         <Space>
-          <Button type="link" size="small" icon={<EditOutlined />}>编辑</Button>
+          <Button type="link" size="small" icon={<EditOutlined />} onClick={() => handleEdit(record)}>编辑</Button>
           <Popconfirm title="确认删除？" onConfirm={() => message.success('已删除')}>
             <Button type="link" size="small" danger icon={<DeleteOutlined />}>删除</Button>
           </Popconfirm>
@@ -46,14 +47,23 @@ export function RolesPage() {
     },
   ];
 
+  const handleEdit = (role: RoleRecord) => {
+    setEditingRole(role);
+    form.setFieldsValue({
+      name: role.name,
+      description: role.description,
+      permissions: role.permissions,
+    });
+    setModalOpen(true);
+  };
   return (
     <Card
       title="角色管理"
-      extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => { form.resetFields(); setModalOpen(true); }}>新增角色</Button>}
+      extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => { setEditingRole(null); form.resetFields(); setModalOpen(true); }}>新增角色</Button>}
     >
       <Table columns={columns} dataSource={roles} rowKey="id" pagination={{ pageSize: 10 }} />
 
-      <Modal title="新增角色" open={modalOpen} onOk={() => { message.success('操作成功'); setModalOpen(false); }} onCancel={() => setModalOpen(false)}>
+      <Modal title={editingRole ? "编辑角色" : "新增角色"} open={modalOpen} onOk={() => { message.success('操作成功'); setModalOpen(false); }} onCancel={() => setModalOpen(false)}>
         <Form form={form} layout="vertical">
           <Form.Item name="name" label="角色名称" rules={[{ required: true }]}>
             <Input placeholder="请输入角色名称" />

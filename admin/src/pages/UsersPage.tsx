@@ -24,6 +24,7 @@ const mockUsers: UserRecord[] = [
 export function UsersPage() {
   const [users] = useState(mockUsers);
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState<UserRecord | null>(null);
   const [form] = Form.useForm();
 
   const columns: ColumnsType<UserRecord> = [
@@ -46,7 +47,7 @@ export function UsersPage() {
       width: 150,
       render: (_, record) => (
         <Space>
-          <Button type="link" size="small" icon={<EditOutlined />}>编辑</Button>
+          <Button type="link" size="small" icon={<EditOutlined />} onClick={() => handleEdit(record)}>编辑</Button>
           {!record.is_superuser && (
             <Popconfirm title="确认删除？" onConfirm={() => message.success('已删除')}>
               <Button type="link" size="small" danger icon={<DeleteOutlined />}>删除</Button>
@@ -58,10 +59,23 @@ export function UsersPage() {
   ];
 
   const handleAdd = () => {
+    setEditingUser(null);
     form.resetFields();
     setModalOpen(true);
   };
 
+
+  const handleEdit = (user: UserRecord) => {
+    setEditingUser(user);
+    form.setFieldsValue({
+      username: user.username,
+      real_name: user.real_name,
+      email: user.email,
+      roles: user.roles,
+      is_active: user.is_active,
+    });
+    setModalOpen(true);
+  };
   const handleOk = async () => {
     await form.validateFields();
     message.success('操作成功');
@@ -75,7 +89,7 @@ export function UsersPage() {
     >
       <Table columns={columns} dataSource={users} rowKey="id" pagination={{ pageSize: 10 }} />
 
-      <Modal title="新增用户" open={modalOpen} onOk={handleOk} onCancel={() => setModalOpen(false)}>
+      <Modal title={editingUser ? "编辑用户" : "新增用户"} open={modalOpen} onOk={handleOk} onCancel={() => setModalOpen(false)}>
         <Form form={form} layout="vertical">
           <Form.Item name="username" label="用户名" rules={[{ required: true }]}>
             <Input placeholder="请输入用户名" />
@@ -86,7 +100,7 @@ export function UsersPage() {
           <Form.Item name="email" label="邮箱" rules={[{ required: true, type: 'email' }]}>
             <Input placeholder="请输入邮箱" />
           </Form.Item>
-          <Form.Item name="password" label="密码" rules={[{ required: true, min: 6 }]}>
+          <Form.Item name="password" label="密码" rules={[{ required: false, min: 6 }]} extra={editingUser ? "留空则不修改密码" : ""}>
             <Input.Password placeholder="请输入密码" />
           </Form.Item>
           <Form.Item name="roles" label="角色">
