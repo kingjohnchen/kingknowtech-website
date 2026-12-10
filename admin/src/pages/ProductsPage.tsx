@@ -1,3 +1,4 @@
+import { ImageUpload } from '@/components/ImageUpload';
 import { useCallback, useEffect, useState } from 'react';
 import { Card, Table, Button, Space, Tag, Modal, Form, Input, InputNumber, Select, Switch, message, Popconfirm } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
@@ -184,6 +185,9 @@ export function ProductsPage() {
           </Form.Item>
           <Form.Item name="price" label="报价" rules={[{ required: true, message: '请输入报价' }]}>
             <InputNumber prefix="¥" min={0} style={{ width: '100%' }} placeholder="请输入报价" />
+          </Form.Item>
+          <Form.Item name="cover_image" label="封面图片">
+            <ImageUpload />
           </Form.Item>
           <Form.Item name="brief_zh" label="简要描述">
             <Input.TextArea rows={2} placeholder="请输入简要描述" />

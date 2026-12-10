@@ -1,3 +1,4 @@
+import { ImageUpload } from '@/components/ImageUpload';
 import { useCallback, useEffect, useState } from 'react';
 import { Card, Table, Button, Space, Tag, Modal, Form, Input, InputNumber, Switch, message, Popconfirm } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
@@ -157,6 +158,9 @@ export function CasesPage() {
           </Form.Item>
           <Form.Item name="title_en" label="英文标题">
             <Input placeholder="请输入英文标题" />
+          </Form.Item>
+          <Form.Item name="cover_image" label="封面图片">
+            <ImageUpload />
           </Form.Item>
           <Form.Item name="description_zh" label="中文描述">
             <Input.TextArea rows={3} placeholder="请输入案例描述" />

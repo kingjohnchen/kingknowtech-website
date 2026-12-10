@@ -1,3 +1,4 @@
+import { ImageUpload } from '@/components/ImageUpload';
 import { useCallback, useEffect, useState } from 'react';
 import { Card, Table, Button, Space, Tag, Modal, Form, Input, Switch, message, Popconfirm } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
@@ -162,6 +163,9 @@ export function StoresPage() {
           </Form.Item>
           <Form.Item name="address" label="详细地址" rules={[{ required: true, message: '请输入详细地址' }]}>
             <Input placeholder="请输入详细地址" />
+          </Form.Item>
+          <Form.Item name="cover_image" label="封面图片">
+            <ImageUpload />
           </Form.Item>
           <Form.Item name="phone" label="联系电话">
             <Input placeholder="请输入联系电话" />

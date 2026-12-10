@@ -109,6 +109,22 @@ export type StorePayload = Omit<AdminStore, 'id'>;
 export type CasePayload = Omit<AdminCase, 'id' | 'created_at'>;
 export type RecruitmentPayload = Omit<AdminRecruitment, 'id' | 'created_at' | 'updated_at'>;
 export type MilestonePayload = Omit<AdminMilestone, 'id' | 'created_at' | 'updated_at'>;
+export interface AdminBanner {
+  id: number;
+  title_zh: string;
+  title_en: string;
+  subtitle_zh?: string | null;
+  subtitle_en?: string | null;
+  image_url: string;
+  link_url?: string | null;
+  position: string;
+  sort_order: number;
+  is_active: boolean;
+  created_by?: number | null;
+  created_at: string;
+  updated_at: string;
+}
+export type BannerPayload = Omit<AdminBanner, 'id' | 'created_by' | 'created_at' | 'updated_at'>;
 
 export function isDemoMode(): boolean {
   return useAuthStore.getState().accessToken === 'demo-token';
@@ -165,4 +181,23 @@ export const contentApi = {
   createMilestone: (data: MilestonePayload) => { ensureApiMode(); return unwrap<AdminMilestone>(request.post<AdminMilestone>('/milestones', data)); },
   updateMilestone: (id: number, data: Partial<MilestonePayload>) => { ensureApiMode(); return unwrap<AdminMilestone>(request.put<AdminMilestone>(`/milestones/${id}`, data)); },
   deleteMilestone: (id: number) => { ensureApiMode(); return unwrap<void>(request.delete<void>(`/milestones/${id}`)); },
+  listBanners: () => { ensureApiMode(); return unwrap<ListResponse<AdminBanner>>(request.get<ListResponse<AdminBanner>>('/banners', { params: { page: 1, page_size: 100 } })); },
+  createBanner: (data: BannerPayload) => { ensureApiMode(); return unwrap<AdminBanner>(request.post<AdminBanner>('/banners', data)); },
+  updateBanner: (id: number, data: Partial<BannerPayload>) => { ensureApiMode(); return unwrap<AdminBanner>(request.put<AdminBanner>(`/banners/${id}`, data)); },
+  deleteBanner: (id: number) => { ensureApiMode(); return unwrap<void>(request.delete<void>(`/banners/${id}`)); },
 };
+
+export interface UploadImageResponse {
+  url: string;
+  filename: string;
+}
+
+export async function uploadImage(file: File): Promise<UploadImageResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  return unwrap<UploadImageResponse>(
+    request.post<UploadImageResponse>('/upload/image', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }),
+  );
+}

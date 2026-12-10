@@ -1,3 +1,4 @@
+import { ImageUpload } from '@/components/ImageUpload';
 import { useCallback, useEffect, useState } from 'react';
 import { Card, Table, Button, Space, Tag, Modal, Form, Input, Select, Switch, message, Popconfirm } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
@@ -172,6 +173,9 @@ export function NewsPage() {
             <Select placeholder="请选择分类">
               {categories.map(c => <Select.Option key={c.id} value={c.id}>{c.name_zh}</Select.Option>)}
             </Select>
+          </Form.Item>
+          <Form.Item name="cover_image" label="封面图片">
+            <ImageUpload />
           </Form.Item>
           <Form.Item name="summary_zh" label="摘要">
             <Input.TextArea rows={3} placeholder="请输入新闻摘要" />
