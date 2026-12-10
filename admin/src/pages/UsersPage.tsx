@@ -7,22 +7,15 @@ import request from '@/utils/request';
 interface UserRecord {
   id: number;
   username: string;
-  realName: string;
+  real_name: string;
   email?: string;
-  phone?: string;
-  role_id?: number;
-  status: string;
+  is_active: boolean;
+  is_superuser: boolean;
   created_at?: string;
-}
-
-interface RoleOption {
-  id: number;
-  name: string;
 }
 
 export function UsersPage() {
   const [users, setUsers] = useState<UserRecord[]>([]);
-  const [roles, setRoles] = useState<RoleOption[]>([]);
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -32,13 +25,10 @@ export function UsersPage() {
   const loadUsers = useCallback(async () => {
     setLoading(true);
     try {
-      const [userRes, roleRes] = await Promise.all([
-        request.get<{ items: UserRecord[] }>('/users'),
-        request.get<{ items: RoleOption[] }>('/roles'),
-      ]);
-      setUsers(userRes.data.items || []);
-      setRoles(roleRes.data.items || []);
+      const res: any = await request.get('/users');
+      setUsers(Array.isArray(res) ? res : (res?.items || []));
     } catch (error) {
+      console.error('Load users error:', error);
       message.error('加载用户列表失败');
     } finally {
       setLoading(false);
@@ -47,16 +37,13 @@ export function UsersPage() {
 
   useEffect(() => { void loadUsers(); }, [loadUsers]);
 
-  const roleName = (id?: number) => roles.find(r => r.id === id)?.name || '-';
-
   const columns: ColumnsType<UserRecord> = [
     { title: 'ID', dataIndex: 'id', width: 60 },
     { title: '用户名', dataIndex: 'username' },
-    { title: '姓名', dataIndex: 'realName' },
+    { title: '姓名', dataIndex: 'real_name' },
     { title: '邮箱', dataIndex: 'email' },
-    { title: '电话', dataIndex: 'phone' },
-    { title: '角色', dataIndex: 'role_id', render: (v: number) => <Tag color="blue">{roleName(v)}</Tag> },
-    { title: '状态', dataIndex: 'status', render: (v: string) => <Tag color={v === 'active' ? 'green' : 'red'}>{v === 'active' ? '启用' : '禁用'}</Tag> },
+    { title: '超级管理员', dataIndex: 'is_superuser', render: (v: boolean) => v ? <Tag color="gold">是</Tag> : <Tag>否</Tag> },
+    { title: '状态', dataIndex: 'is_active', render: (v: boolean) => <Tag color={v ? 'green' : 'red'}>{v ? '启用' : '禁用'}</Tag> },
     {
       title: '操作',
       width: 150,
@@ -77,14 +64,12 @@ export function UsersPage() {
     if (record) {
       form.setFieldsValue({
         username: record.username,
-        realName: record.realName,
+        real_name: record.real_name,
         email: record.email || '',
-        phone: record.phone || '',
-        role_id: record.role_id,
-        status: record.status,
+        is_active: record.is_active,
       });
     } else {
-      form.setFieldsValue({ status: 'active' });
+      form.setFieldsValue({ is_active: true });
     }
     setModalOpen(true);
   };
@@ -94,7 +79,7 @@ export function UsersPage() {
       const values = await form.validateFields();
       setSubmitting(true);
       if (editingId) {
-        await request.patch(`/users/${editingId}`, values);
+        await request.put(`/users/${editingId}`, values);
       } else {
         await request.post('/users', values);
       }
@@ -119,21 +104,11 @@ export function UsersPage() {
   };
 
   return (
-    <Card
-      title="用户管理"
-      extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>新增用户</Button>}
-    >
+    <Card title="用户管理" extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>新增用户</Button>}>
       <Spin spinning={loading}>
         <Table columns={columns} dataSource={users} rowKey="id" pagination={{ pageSize: 10 }} />
       </Spin>
-      <Modal
-        title={editingId ? '编辑用户' : '新增用户'}
-        open={modalOpen}
-        width={500}
-        onOk={handleSubmit}
-        confirmLoading={submitting}
-        onCancel={() => setModalOpen(false)}
-      >
+      <Modal title={editingId ? '编辑用户' : '新增用户'} open={modalOpen} width={500} onOk={handleSubmit} confirmLoading={submitting} onCancel={() => setModalOpen(false)}>
         <Form form={form} layout="vertical">
           <Form.Item name="username" label="用户名" rules={[{ required: true, message: '请输入用户名' }]}>
             <Input placeholder="请输入用户名" disabled={!!editingId} />
@@ -143,24 +118,14 @@ export function UsersPage() {
               <Input.Password placeholder="请输入密码" />
             </Form.Item>
           )}
-          <Form.Item name="realName" label="姓名" rules={[{ required: true, message: '请输入姓名' }]}>
+          <Form.Item name="real_name" label="姓名" rules={[{ required: true, message: '请输入姓名' }]}>
             <Input placeholder="请输入姓名" />
           </Form.Item>
-          <Form.Item name="email" label="邮箱">
-            <Input placeholder="请输入邮箱" />
-          </Form.Item>
-          <Form.Item name="phone" label="电话">
-            <Input placeholder="请输入电话" />
-          </Form.Item>
-          <Form.Item name="role_id" label="角色">
-            <Select placeholder="请选择角色">
-              {roles.map(r => <Select.Option key={r.id} value={r.id}>{r.name}</Select.Option>)}
-            </Select>
-          </Form.Item>
-          <Form.Item name="status" label="状态">
+          <Form.Item name="email" label="邮箱"><Input placeholder="请输入邮箱" /></Form.Item>
+          <Form.Item name="is_active" label="状态">
             <Select>
-              <Select.Option value="active">启用</Select.Option>
-              <Select.Option value="disabled">禁用</Select.Option>
+              <Select.Option value={true}>启用</Select.Option>
+              <Select.Option value={false}>禁用</Select.Option>
             </Select>
           </Form.Item>
         </Form>

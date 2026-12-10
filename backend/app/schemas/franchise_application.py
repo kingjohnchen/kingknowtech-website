@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel, Field
 from typing import Optional
 
@@ -32,9 +33,9 @@ class FranchiseApplicationResponse(BaseModel):
     status: str
     remark: Optional[str] = None
     reviewed_by: Optional[int] = None
-    reviewed_at: Optional[str] = None
-    created_at: str
-    updated_at: str
+    reviewed_at: Optional[datetime] = None
+    created_at: datetime
+    updated_at: datetime
 
     model_config = {"from_attributes": True}
 

@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel
 
 
@@ -6,6 +7,6 @@ class PermissionResponse(BaseModel):
     code: str
     name: str
     module: str
-    created_at: str
+    created_at: datetime
 
     model_config = {"from_attributes": True}

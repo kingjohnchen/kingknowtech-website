@@ -32,7 +32,7 @@ export function PermissionsPage() {
     setLoading(true);
     try {
       const res = await request.get<{ items: PermissionRecord[] }>('/permissions');
-      setPermissions(res.data.items || []);
+      const permData = res as any; setPermissions(Array.isArray(permData) ? permData : (permData?.items || []));
     } catch (error) {
       message.error('加载权限列表失败');
     } finally {

@@ -32,8 +32,8 @@ export function RolesPage() {
         request.get<{ items: RoleRecord[] }>('/roles'),
         request.get<{ items: PermissionOption[] }>('/permissions'),
       ]);
-      setRoles(roleRes.data.items || []);
-      setPermissions(permRes.data.items || []);
+      const roleData = roleRes as any; setRoles(Array.isArray(roleData) ? roleData : (roleData?.items || []));
+      const permData2 = permRes as any; setPermissions(Array.isArray(permData2) ? permData2 : (permData2?.items || []));
     } catch (error) {
       message.error('加载角色列表失败');
     } finally {
