@@ -43,7 +43,7 @@ services:
       ENVIRONMENT: production
       UPLOAD_DIR: /app/uploads
     volumes:
-      - uploads:/app/uploads
+      - ./backend/uploads:/app/uploads
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 30s
@@ -66,7 +66,7 @@ services:
       - ./nginx/nginx-prod.conf:/etc/nginx/conf.d/default.conf:ro
       - ./frontend/dist:/usr/share/nginx/html/frontend:ro
       - ./admin/dist:/usr/share/nginx/html/admin:ro
-      - uploads:/usr/share/nginx/html/uploads:ro
+      - ./backend/uploads:/usr/share/nginx/html/uploads:ro
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
       interval: 30s
