@@ -53,8 +53,8 @@ export function RolesPage() {
     { title: '描述', dataIndex: 'description', ellipsis: true },
     {
       title: '权限数',
-      dataIndex: 'permissions',
-      render: (v: number[]) => <Tag color="blue">{v?.length || 0} 项</Tag>,
+      dataIndex: 'permission_count',
+      render: (v: number) => <Tag color="blue">{v || 0} 项</Tag>,
     },
     {
       title: '操作',

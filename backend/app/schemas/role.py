@@ -27,6 +27,7 @@ class RoleResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
 
+    permission_count: int = 0
     model_config = {"from_attributes": True}
 
 

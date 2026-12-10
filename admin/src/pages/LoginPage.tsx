@@ -6,7 +6,6 @@ import { authApi } from '@/api/auth';
 import { useAuthStore } from '@/stores/auth';
 
 const { Title, Text } = Typography;
-
 const showDemoControls = import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO === 'true';
 
 export function LoginPage() {
@@ -22,6 +21,7 @@ export function LoginPage() {
         accessToken: res.accessToken || res.access_token,
         refreshToken: res.refreshToken || res.refresh_token,
         user: res.user,
+        permissions: res.permissions || [],
       });
       message.success('登录成功');
       navigate('/');
@@ -38,6 +38,8 @@ export function LoginPage() {
       accessToken: 'demo-token',
       refreshToken: 'demo-refresh-token',
       user: { id: 1, username: 'admin', realName: '演示管理员', avatar: null },
+      permissions: [],
+      isSuperuser: true,
     });
     message.success('已进入演示模式（不连接数据库，写入操作不可用）');
     navigate('/');
@@ -67,7 +69,6 @@ export function LoginPage() {
           </Title>
           <Text type="secondary">后台管理系统</Text>
         </div>
-
         <Form onFinish={onFinish} size="large" autoComplete="off">
           <Form.Item
             name="username"
@@ -75,21 +76,18 @@ export function LoginPage() {
           >
             <Input prefix={<UserOutlined />} placeholder="用户名" />
           </Form.Item>
-
           <Form.Item
             name="password"
             rules={[{ required: true, message: '请输入密码' }]}
           >
             <Input.Password prefix={<LockOutlined />} placeholder="密码" />
           </Form.Item>
-
           <Form.Item>
             <Button type="primary" htmlType="submit" loading={loading} block>
               登 录
             </Button>
           </Form.Item>
         </Form>
-
         {showDemoControls && (
           <div style={{ textAlign: 'center' }}>
             <Button

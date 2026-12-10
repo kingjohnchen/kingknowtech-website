@@ -9,6 +9,7 @@ export interface LoginResult {
   accessToken: string;
   refreshToken: string;
   user: { id: number; username: string; realName: string; avatar: string | null };
+  permissions?: string[];
 }
 
 export const authApi = {

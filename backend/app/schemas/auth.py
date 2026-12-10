@@ -21,3 +21,4 @@ class LoginResponse(BaseModel):
     accessToken: str
     refreshToken: str
     user: UserInfo
+    permissions: list[str] = []

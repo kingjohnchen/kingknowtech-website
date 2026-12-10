@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Outlet, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { Layout, Menu, Avatar, Dropdown, theme } from 'antd';
 import {
@@ -23,16 +23,26 @@ const { Header, Sider, Content } = Layout;
 
 type MenuItem = Required<MenuProps>['items'][number];
 
-const menuItems: MenuItem[] = [
-  { key: '/', icon: <DashboardOutlined />, label: '仪表盘' },
+// 菜单项与权限码映射
+interface MenuConfig {
+  key: string;
+  icon: React.ReactNode;
+  label: string;
+  permission?: string;
+  superuserOnly?: boolean;
+  children?: MenuConfig[];
+}
+
+const menuConfig: MenuConfig[] = [
+  { key: '/', icon: <DashboardOutlined />, label: '仪表盘', permission: 'dashboard:view' },
   {
     key: 'system',
     icon: <SettingOutlined />,
     label: '系统管理',
     children: [
-      { key: '/users', icon: <UserOutlined />, label: '用户管理' },
-      { key: '/roles', icon: <TeamOutlined />, label: '角色管理' },
-      { key: '/permissions', icon: <SafetyOutlined />, label: '权限管理' },
+      { key: '/users', icon: <UserOutlined />, label: '用户管理', permission: 'user:list' },
+      { key: '/roles', icon: <TeamOutlined />, label: '角色管理', permission: 'role:list' },
+      { key: '/permissions', icon: <SafetyOutlined />, label: '权限管理', permission: 'role:list' },
     ],
   },
   {
@@ -40,10 +50,10 @@ const menuItems: MenuItem[] = [
     icon: <FileTextOutlined />,
     label: '内容管理',
     children: [
-      { key: '/products', icon: <AppstoreOutlined />, label: '产品管理' },
-      { key: '/news', icon: <FileTextOutlined />, label: '新闻管理' },
-      { key: '/banners', icon: <CameraOutlined />, label: 'Banner管理' },
-      { key: '/cases', icon: <TeamOutlined />, label: '案例管理' },
+      { key: '/products', icon: <AppstoreOutlined />, label: '产品管理', permission: 'product:list' },
+      { key: '/news', icon: <FileTextOutlined />, label: '新闻管理', permission: 'news:list' },
+      { key: '/banners', icon: <CameraOutlined />, label: 'Banner管理', permission: 'banner:list' },
+      { key: '/cases', icon: <TeamOutlined />, label: '案例管理', permission: 'case:list' },
     ],
   },
   {
@@ -51,24 +61,85 @@ const menuItems: MenuItem[] = [
     icon: <ShopOutlined />,
     label: '业务管理',
     children: [
-      { key: '/stores', icon: <ShopOutlined />, label: '网点管理' },
-      { key: '/franchise', icon: <TeamOutlined />, label: '合作申请' },
-      { key: '/recruitment', icon: <TeamOutlined />, label: '招聘管理' },
+      { key: '/stores', icon: <ShopOutlined />, label: '网点管理', permission: 'store:list' },
+      { key: '/franchise', icon: <TeamOutlined />, label: '合作申请', permission: 'franchise:list' },
+      { key: '/recruitment', icon: <TeamOutlined />, label: '招聘管理', permission: 'recruitment:list' },
     ],
   },
-  { key: '/logs', icon: <BarChartOutlined />, label: '操作日志' },
+  { key: '/logs', icon: <BarChartOutlined />, label: '操作日志', permission: 'log:list' },
 ];
+
+function filterMenuByPermissions(
+  items: MenuConfig[],
+  permissions: string[],
+  isSuperuser: boolean,
+): MenuItem[] {
+  if (isSuperuser) {
+    // superuser 看到所有菜单，转换为 antd MenuItem 格式
+    return items.map((item) => {
+      if (item.children) {
+        return {
+          key: item.key,
+          icon: item.icon,
+          label: item.label,
+          children: item.children.map((child) => ({
+            key: child.key,
+            icon: child.icon,
+            label: child.label,
+          })),
+        };
+      }
+      return { key: item.key, icon: item.icon, label: item.label };
+    });
+  }
+
+  const permSet = new Set(permissions);
+  const result: MenuItem[] = [];
+
+  for (const item of items) {
+    if (item.children) {
+      // 父菜单：过滤子菜单，若全部无权限则隐藏整个父菜单
+      const visibleChildren = item.children.filter(
+        (child) => !child.permission || permSet.has(child.permission),
+      );
+      if (visibleChildren.length > 0) {
+        result.push({
+          key: item.key,
+          icon: item.icon,
+          label: item.label,
+          children: visibleChildren.map((child) => ({
+            key: child.key,
+            icon: child.icon,
+            label: child.label,
+          })),
+        });
+      }
+    } else {
+      // 顶级菜单项
+      if (!item.permission || permSet.has(item.permission)) {
+        result.push({ key: item.key, icon: item.icon, label: item.label });
+      }
+    }
+  }
+
+  return result;
+}
 
 export function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, logout } = useAuthStore();
+  const { user, logout, permissions, isSuperuser } = useAuthStore();
   const { token: themeToken } = theme.useToken();
 
   if (!useAuthStore.getState().accessToken) {
     return <Navigate to="/login" replace />;
   }
+
+  const filteredMenuItems = useMemo(
+    () => filterMenuByPermissions(menuConfig, permissions, isSuperuser),
+    [permissions, isSuperuser],
+  );
 
   const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
     navigate(key);
@@ -90,8 +161,8 @@ export function AdminLayout() {
   };
 
   const selectedKey = location.pathname;
-  const openKey = menuItems.find(
-    (item) => 'children' in (item || {}) && (item as any).children?.some((c: any) => c.key === selectedKey)
+  const openKey = filteredMenuItems.find(
+    (item) => 'children' in (item || {}) && (item as any).children?.some((c: any) => c.key === selectedKey),
   )?.key as string;
 
   return (
@@ -138,12 +209,11 @@ export function AdminLayout() {
           mode="inline"
           selectedKeys={[selectedKey]}
           defaultOpenKeys={openKey ? [openKey] : []}
-          items={menuItems}
+          items={filteredMenuItems}
           onClick={handleMenuClick}
           style={{ borderRight: 0 }}
         />
       </Sider>
-
       <Layout style={{ marginLeft: collapsed ? 80 : 220, transition: 'margin-left 0.2s' }}>
         <Header
           style={{
@@ -172,7 +242,6 @@ export function AdminLayout() {
             </div>
           </Dropdown>
         </Header>
-
         <Content style={{ margin: 24, minHeight: 280 }}>
           <Outlet />
         </Content>

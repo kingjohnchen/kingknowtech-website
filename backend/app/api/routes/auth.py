@@ -7,9 +7,27 @@ from app.core.config import settings
 from app.core.security import verify_password, create_access_token, create_refresh_token, hash_password
 from app.core.database import get_db
 from app.models.admin_user import AdminUser
+from app.models.permission import Permission
 from app.schemas.auth import LoginRequest, LoginResponse, RefreshTokenRequest
 
 router = APIRouter()
+
+async def _get_user_permissions(user, db: AsyncSession) -> list[str]:
+    """Get permission codes for a user. Superuser gets all permissions."""
+    from app.models.user_role import UserRole
+    from app.models.role_permission import RolePermission
+    from app.models.permission import Permission as PermModel
+    if user.is_superuser:
+        result = await db.execute(select(PermModel.code))
+        return [row[0] for row in result.all()]
+    result = await db.execute(
+        select(PermModel.code)
+        .join(RolePermission, RolePermission.permission_id == PermModel.id)
+        .join(UserRole, UserRole.role_id == RolePermission.role_id)
+        .where(UserRole.user_id == user.id)
+    )
+    return list(set(row[0] for row in result.all()))
+
 
 
 @router.post("/login", response_model=LoginResponse)
@@ -35,6 +53,7 @@ async def login(request: LoginRequest, db: AsyncSession = Depends(get_db)):
     access_token = create_access_token(data={"sub": str(user.id)})
     refresh_token = create_refresh_token(data={"sub": str(user.id)})
 
+    permissions = await _get_user_permissions(user, db)
     return LoginResponse(
         accessToken=access_token,
         refreshToken=refresh_token,
@@ -44,6 +63,7 @@ async def login(request: LoginRequest, db: AsyncSession = Depends(get_db)):
             "realName": user.real_name,
             "avatar": user.avatar,
         },
+        permissions=permissions,
     )
 
 
@@ -77,6 +97,7 @@ async def refresh_token(request: RefreshTokenRequest, db: AsyncSession = Depends
     access_token = create_access_token(data={"sub": str(user.id)})
     refresh_token = create_refresh_token(data={"sub": str(user.id)})
 
+    permissions = await _get_user_permissions(user, db)
     return LoginResponse(
         accessToken=access_token,
         refreshToken=refresh_token,
@@ -86,6 +107,7 @@ async def refresh_token(request: RefreshTokenRequest, db: AsyncSession = Depends
             "realName": user.real_name,
             "avatar": user.avatar,
         },
+        permissions=permissions,
     )
 
 

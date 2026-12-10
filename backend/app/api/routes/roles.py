@@ -37,8 +37,25 @@ async def list_roles(
     result = await db.execute(query)
     roles = result.scalars().all()
 
+    # 批量查询每个角色的权限数
+    role_ids = [r.id for r in roles]
+    perm_counts = {}
+    if role_ids:
+        pc_result = await db.execute(
+            select(RolePermission.role_id, func.count(RolePermission.permission_id))
+            .where(RolePermission.role_id.in_(role_ids))
+            .group_by(RolePermission.role_id)
+        )
+        perm_counts = dict(pc_result.all())
+
+    items = []
+    for r in roles:
+        resp = RoleResponse.model_validate(r)
+        resp.permission_count = perm_counts.get(r.id, 0)
+        items.append(resp)
+
     return RoleListResponse(
-        items=[RoleResponse.model_validate(r) for r in roles],
+        items=items,
         total=total,
         page=page,
         page_size=page_size,
