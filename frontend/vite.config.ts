@@ -9,13 +9,6 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  build: {
-    rollupOptions: {
-      treeshake: {
-        moduleSideEffects: true,
-      },
-    },
-  },
   server: {
     port: 3000,
     allowedHosts: ['frontend', 'localhost', '127.0.0.1'],
