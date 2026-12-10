@@ -21,6 +21,7 @@ async def list_news(
     is_published: Optional[bool] = Query(None),
     keyword: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("news:list")),
 ):
     query = select(News).where(News.is_deleted == False)
 
@@ -82,6 +83,7 @@ async def create_news(
 async def get_news(
     news_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("news:list")),
 ):
     result = await db.execute(
         select(News).where(News.id == news_id, News.is_deleted == False)

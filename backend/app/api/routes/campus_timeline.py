@@ -18,6 +18,7 @@ router = APIRouter()
 @router.get("", response_model=list[CampusTimelineResponse])
 async def list_campus_timeline(
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("campus:list")),
 ):
     result = await db.execute(
         select(CampusTimeline).order_by(CampusTimeline.sort_order.asc())
@@ -54,6 +55,7 @@ async def create_campus_timeline(
 async def get_campus_timeline(
     timeline_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("campus:list")),
 ):
     result = await db.execute(
         select(CampusTimeline).where(CampusTimeline.id == timeline_id)

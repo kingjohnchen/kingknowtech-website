@@ -5,6 +5,8 @@ from typing import Optional
 from datetime import datetime, timedelta
 
 from app.core.database import get_db
+from app.api.deps import require_permission
+from app.models.admin_user import AdminUser
 from app.models.page_view import PageView
 from app.schemas.page_view import PageViewStatsResponse
 
@@ -15,6 +17,7 @@ router = APIRouter()
 async def get_page_view_stats(
     days: int = Query(7, ge=1, le=90),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("dashboard:view")),
 ):
     start_date = datetime.utcnow() - timedelta(days=days)
 

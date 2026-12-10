@@ -20,6 +20,7 @@ router = APIRouter()
 async def list_news_categories(
     is_active: bool | None = None,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("news_category:list")),
 ):
     query = select(NewsCategory)
     if is_active is not None:
@@ -59,6 +60,7 @@ async def create_news_category(
 async def get_news_category(
     category_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("news_category:list")),
 ):
     result = await db.execute(
         select(NewsCategory).where(NewsCategory.id == category_id)

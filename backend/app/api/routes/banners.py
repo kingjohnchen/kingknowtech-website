@@ -20,6 +20,7 @@ async def list_banners(
     position: Optional[str] = Query(None),
     is_active: Optional[bool] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("banner:list")),
 ):
     query = select(Banner).where(Banner.is_deleted == False)
 
@@ -74,6 +75,7 @@ async def create_banner(
 async def get_banner(
     banner_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("banner:list")),
 ):
     result = await db.execute(
         select(Banner).where(Banner.id == banner_id, Banner.is_deleted == False)

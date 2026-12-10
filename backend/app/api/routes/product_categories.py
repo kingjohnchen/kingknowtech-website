@@ -21,6 +21,7 @@ router = APIRouter()
 async def list_categories(
     is_active: Optional[bool] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("category:list")),
 ):
     query = select(ProductCategory).where(ProductCategory.is_deleted == False)
 
@@ -72,6 +73,7 @@ async def create_category(
 async def get_category(
     category_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("category:list")),
 ):
     result = await db.execute(
         select(ProductCategory).where(

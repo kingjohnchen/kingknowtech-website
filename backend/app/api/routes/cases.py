@@ -25,6 +25,7 @@ async def list_cases(
     is_active: Optional[bool] = Query(None),
     keyword: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("case:list")),
 ):
     query = select(Case).where(Case.is_deleted == False)
 
@@ -87,6 +88,7 @@ async def create_case(
 async def get_case(
     case_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("case:list")),
 ):
     result = await db.execute(
         select(Case).where(Case.id == case_id, Case.is_deleted == False)

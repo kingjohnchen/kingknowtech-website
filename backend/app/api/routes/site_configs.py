@@ -15,6 +15,7 @@ router = APIRouter()
 @router.get("", response_model=list[SiteConfigResponse])
 async def list_site_configs(
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("config:list")),
 ):
     result = await db.execute(select(SiteConfig).order_by(SiteConfig.id))
     configs = result.scalars().all()

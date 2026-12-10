@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func
+from sqlalchemy import select, func, or_
 from typing import Optional
 
 from app.core.database import get_db
@@ -57,10 +57,11 @@ async def create_user(
     db: AsyncSession = Depends(get_db),
     current_user: AdminUser = Depends(require_permission("user:create")),
 ):
+    conditions = [AdminUser.username == data.username]
+    if data.email:
+        conditions.append(AdminUser.email == data.email)
     existing = await db.execute(
-        select(AdminUser).where(
-            (AdminUser.username == data.username) | (AdminUser.email == data.email)
-        )
+        select(AdminUser).where(or_(*conditions))
     )
     if existing.scalar_one_or_none():
         raise HTTPException(

@@ -4,7 +4,7 @@ from datetime import datetime
 
 class UserCreate(BaseModel):
     username: str = Field(..., min_length=1, max_length=50)
-    email: str = Field(..., max_length=100)
+    email: Optional[str] = Field(None, max_length=100)
     password: str = Field(..., min_length=6, max_length=128)
     real_name: str = Field(..., max_length=50)
     avatar: Optional[str] = None
@@ -24,7 +24,7 @@ class UserUpdate(BaseModel):
 class UserResponse(BaseModel):
     id: int
     username: str
-    email: str
+    email: Optional[str] = None
     real_name: str
     avatar: Optional[str] = None
     is_active: bool

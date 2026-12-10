@@ -27,6 +27,7 @@ async def list_recruitments(
     is_active: Optional[bool] = Query(None),
     keyword: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("recruitment:list")),
 ):
     query = select(Recruitment).where(Recruitment.is_deleted == False)
 
@@ -97,6 +98,7 @@ async def create_recruitment(
 async def get_recruitment(
     recruitment_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("recruitment:list")),
 ):
     result = await db.execute(
         select(Recruitment).where(

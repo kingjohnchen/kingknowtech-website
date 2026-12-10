@@ -22,6 +22,7 @@ async def list_stores(
     is_active: Optional[bool] = Query(None),
     keyword: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("store:list")),
 ):
     query = select(Store).where(Store.is_deleted == False)
 
@@ -83,6 +84,7 @@ async def create_store(
 async def get_store(
     store_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("store:list")),
 ):
     result = await db.execute(
         select(Store).where(Store.id == store_id, Store.is_deleted == False)

@@ -7,6 +7,7 @@ import request from '@/utils/request';
 interface RoleRecord {
   id: number;
   name: string;
+  code: string;
   description?: string;
   permissions?: number[];
 }
@@ -32,9 +33,11 @@ export function RolesPage() {
         request.get<{ items: RoleRecord[] }>('/roles'),
         request.get<{ items: PermissionOption[] }>('/permissions'),
       ]);
-      const roleData = roleRes as any; setRoles(Array.isArray(roleData) ? roleData : (roleData?.items || []));
-      const permData2 = permRes as any; setPermissions(Array.isArray(permData2) ? permData2 : (permData2?.items || []));
-    } catch (error) {
+      const roleData = roleRes as any;
+      setRoles(Array.isArray(roleData) ? roleData : (roleData?.items || []));
+      const permData2 = permRes as any;
+      setPermissions(Array.isArray(permData2) ? permData2 : (permData2?.items || []));
+    } catch {
       message.error('加载角色列表失败');
     } finally {
       setLoading(false);
@@ -46,6 +49,7 @@ export function RolesPage() {
   const columns: ColumnsType<RoleRecord> = [
     { title: 'ID', dataIndex: 'id', width: 60 },
     { title: '角色名称', dataIndex: 'name' },
+    { title: '编码', dataIndex: 'code' },
     { title: '描述', dataIndex: 'description', ellipsis: true },
     {
       title: '权限数',
@@ -72,8 +76,9 @@ export function RolesPage() {
     if (record) {
       form.setFieldsValue({
         name: record.name,
+        code: record.code,
         description: record.description || '',
-        permissions: record.permissions || [],
+        permission_ids: record.permissions || [],
       });
     }
     setModalOpen(true);
@@ -84,14 +89,14 @@ export function RolesPage() {
       const values = await form.validateFields();
       setSubmitting(true);
       if (editingId) {
-        await request.patch(`/roles/${editingId}`, values);
+        await request.put(`/roles/${editingId}`, values);
       } else {
         await request.post('/roles', values);
       }
       message.success(editingId ? '角色已更新' : '角色已创建');
       setModalOpen(false);
       await loadRoles();
-    } catch (error) {
+    } catch {
       message.error('操作失败');
     } finally {
       setSubmitting(false);
@@ -103,7 +108,7 @@ export function RolesPage() {
       await request.delete(`/roles/${id}`);
       message.success('已删除');
       await loadRoles();
-    } catch (error) {
+    } catch {
       message.error('删除失败');
     }
   };
@@ -126,12 +131,15 @@ export function RolesPage() {
       >
         <Form form={form} layout="vertical">
           <Form.Item name="name" label="角色名称" rules={[{ required: true, message: '请输入角色名称' }]}>
-            <Input placeholder="如：admin / editor" />
+            <Input placeholder="如：内容编辑员" />
+          </Form.Item>
+          <Form.Item name="code" label="角色编码" rules={[{ required: true, message: '请输入角色编码' }]}>
+            <Input placeholder="如：editor（英文，唯一标识）" disabled={!!editingId} />
           </Form.Item>
           <Form.Item name="description" label="描述">
             <Input.TextArea rows={2} placeholder="请输入角色描述" />
           </Form.Item>
-          <Form.Item name="permissions" label="关联权限">
+          <Form.Item name="permission_ids" label="关联权限">
             <Select mode="multiple" placeholder="请选择权限" allowClear>
               {permissions.map(p => <Select.Option key={p.id} value={p.id}>{p.name}</Select.Option>)}
             </Select>

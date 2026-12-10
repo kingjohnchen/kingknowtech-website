@@ -5,7 +5,7 @@ from typing import Optional
 from datetime import datetime
 
 from app.core.database import get_db
-from app.api.deps import require_permission
+from app.api.deps import require_permission, get_current_user
 from app.models.admin_user import AdminUser
 from app.models.campus import CampusProject
 from app.schemas.campus_project import (
@@ -24,6 +24,7 @@ async def list_campus_projects(
     page_size: int = Query(20, ge=1, le=100),
     is_active: Optional[bool] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(get_current_user),
 ):
     query = select(CampusProject)
 
@@ -79,6 +80,7 @@ async def create_campus_project(
 async def get_campus_project(
     project_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(get_current_user),
 ):
     result = await db.execute(
         select(CampusProject).where(CampusProject.id == project_id)

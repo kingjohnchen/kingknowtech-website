@@ -24,6 +24,7 @@ async def list_milestones(
     page_size: int = Query(20, ge=1, le=100),
     is_active: Optional[bool] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("milestone:list")),
 ):
     query = select(Milestone)
 
@@ -74,6 +75,7 @@ async def create_milestone(
 async def get_milestone(
     milestone_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("milestone:list")),
 ):
     result = await db.execute(
         select(Milestone).where(Milestone.id == milestone_id)

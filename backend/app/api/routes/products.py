@@ -22,6 +22,7 @@ async def list_products(
     is_featured: Optional[bool] = Query(None),
     keyword: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("product:list")),
 ):
     query = select(Product).where(Product.is_deleted == False)
 
@@ -88,6 +89,7 @@ async def create_product(
 async def get_product(
     product_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user: AdminUser = Depends(require_permission("product:list")),
 ):
     result = await db.execute(
         select(Product).where(Product.id == product_id, Product.is_deleted == False)
