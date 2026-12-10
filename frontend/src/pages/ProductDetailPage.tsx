@@ -89,9 +89,13 @@ export function ProductDetailPage() {
           <div className="product-detail">
             <div className="product-detail-grid">
               <div className="product-detail-image">
-                <div className="image-placeholder">
-                  <span>{product.name_zh}</span>
-                </div>
+                {product.cover_image ? (
+                  <img src={product.cover_image} alt={product.name_zh} className="product-cover" />
+                ) : (
+                  <div className="image-placeholder">
+                    <span>{product.name_zh}</span>
+                  </div>
+                )}
               </div>
               <div className="product-detail-info">
                 <h1>{product.name_zh}</h1>

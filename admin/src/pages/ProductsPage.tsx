@@ -21,6 +21,7 @@ interface ProductFormValues {
   is_featured?: boolean;
   is_active?: boolean;
   sort_order?: number;
+  cover_image?: string;
 }
 
 const mockCategories: CategoryOption[] = [
@@ -130,6 +131,7 @@ export function ProductsPage() {
         is_featured: !!values.is_featured,
         is_active: values.is_active !== false,
         sort_order: values.sort_order ?? 0,
+        cover_image: values.cover_image || '',
       };
       if (editingId) {
         await contentApi.updateProduct(editingId, payload);

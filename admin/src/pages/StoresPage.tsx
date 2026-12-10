@@ -18,6 +18,7 @@ interface StoreFormValues {
   address: string;
   phone?: string;
   business_hours?: string;
+  cover_image?: string;
   is_active?: boolean;
 }
 
@@ -106,6 +107,7 @@ export function StoresPage() {
         address: values.address,
         phone: values.phone || '',
         business_hours: values.business_hours || '',
+        cover_image: values.cover_image || '',
         is_active: values.is_active !== false,
       };
       if (editingId) {

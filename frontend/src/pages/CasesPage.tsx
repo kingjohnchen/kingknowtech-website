@@ -61,9 +61,13 @@ export function CasesPage() {
                 {cases.map(caseItem => (
                   <div key={caseItem.id} className="case-card">
                     <div className="case-image">
-                      <div className="image-placeholder" style={{ aspectRatio: '16/10' }}>
-                        <span>{caseItem.title_zh}</span>
-                      </div>
+                      {caseItem.cover_image ? (
+                        <img src={caseItem.cover_image} alt={caseItem.title_zh} style={{ width: '100%', height: '100%', objectFit: 'cover', aspectRatio: '16/10' }} />
+                      ) : (
+                        <div className="image-placeholder" style={{ aspectRatio: '16/10' }}>
+                          <span>{caseItem.title_zh}</span>
+                        </div>
+                      )}
                     </div>
                     <div className="case-info">
                       <h3 className="case-title">{caseItem.title_zh}</h3>

@@ -22,6 +22,7 @@ interface NewsFormValues {
   category_id: number;
   summary_zh?: string;
   content_zh?: string;
+  cover_image?: string;
   is_published?: boolean;
 }
 
@@ -120,6 +121,7 @@ export function NewsPage() {
         summary_zh: values.summary_zh || '',
         content_zh: values.content_zh || '',
         category_id: values.category_id,
+        cover_image: values.cover_image || '',
         is_published: !!values.is_published,
       };
       if (editingId) {

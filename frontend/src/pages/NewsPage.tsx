@@ -84,9 +84,13 @@ export function NewsPage() {
             {paginatedNews.map(newsItem => (
               <Link key={newsItem.id} to={`/news/${newsItem.id}`} className="news-list-item">
                 <div className="news-list-image">
-                  <div className="image-placeholder landscape">
-                    <span>{newsItem.category_name_zh || '新闻动态'}</span>
-                  </div>
+                  {newsItem.cover_image ? (
+                    <img src={newsItem.cover_image} alt={newsItem.title_zh} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <div className="image-placeholder landscape">
+                      <span>{newsItem.category_name_zh || '新闻动态'}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="news-list-content">
                   <div className="news-meta">

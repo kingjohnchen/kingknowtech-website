@@ -76,6 +76,7 @@ export function HomePage() {
               <div
                 key={banner.id}
                 className={`hero-slide ${index === currentBanner ? 'active' : ''}`}
+                style={banner.image_url ? { backgroundImage: `url(${banner.image_url})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
               >
                 <div className="hero-content">
                   <h1 className="hero-title">{banner.title_zh}</h1>
@@ -224,9 +225,13 @@ export function HomePage() {
                   className="news-card"
                 >
                   <div className="news-image">
-                    <div className="image-placeholder landscape">
-                      <span>{newsItem.category_name_zh || '新闻动态'}</span>
-                    </div>
+                    {newsItem.cover_image ? (
+                      <img src={newsItem.cover_image} alt={newsItem.title_zh} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    ) : (
+                      <div className="image-placeholder landscape">
+                        <span>{newsItem.category_name_zh || '新闻动态'}</span>
+                      </div>
+                    )}
                   </div>
                   <div className="news-info">
                     <div className="news-meta">

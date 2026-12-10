@@ -14,6 +14,7 @@ interface CaseFormValues {
   title_zh: string;
   title_en?: string;
   description_zh?: string;
+  cover_image?: string;
   is_active?: boolean;
   sort_order?: number;
 }
@@ -99,7 +100,7 @@ export function CasesPage() {
         title_en: values.title_en || '',
         description_zh: values.description_zh || '',
         description_en: '',
-        cover_image: '',
+        cover_image: values.cover_image || '',
         slug: '',
         sort_order: values.sort_order ?? 0,
         is_active: values.is_active !== false,

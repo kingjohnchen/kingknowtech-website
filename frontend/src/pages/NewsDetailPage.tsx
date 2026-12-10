@@ -74,6 +74,11 @@ export function NewsDetailPage() {
 
         <div className="container">
           <article className="news-detail">
+            {newsItem.cover_image && (
+              <div className="news-detail-cover" style={{ marginBottom: '24px' }}>
+                <img src={newsItem.cover_image} alt={newsItem.title_zh} style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', borderRadius: '8px' }} />
+              </div>
+            )}
             <div className="news-detail-header">
               <h1 className="news-detail-title">{newsItem.title_zh}</h1>
               <div className="news-detail-meta">
