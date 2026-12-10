@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Card, Table, Button, Space, Tag, Modal, Form, Input, InputNumber, Switch, message, Popconfirm } from 'antd';
+import { Card, Table, Button, Space, Tag, Modal, Form, Input, InputNumber, Switch, message, Popconfirm, Spin } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import {
   contentApi,
   getErrorMessage,
-  isDemoMode,
   type AdminMilestone,
 } from '@/api/content';
 
@@ -20,35 +19,25 @@ interface MilestoneFormValues {
   is_active?: boolean;
 }
 
-const mockMilestones: AdminMilestone[] = [
-  { id: 1, event_date: '2018-03', title_zh: '公司成立', title_en: 'Company Founded', description_zh: '金知科技在上海正式注册成立，开启数字化转型服务之路', sort_order: 1, is_active: true },
-  { id: 2, event_date: '2019-06', title_zh: '首个智能制造项目交付', title_en: 'First Smart Manufacturing Project Delivered', description_zh: '为大型制造企业交付MES系统，实现生产全流程数字化', sort_order: 2, is_active: true },
-  { id: 3, event_date: '2020-09', title_zh: '获得A轮融资', title_en: 'Series A Funding Secured', description_zh: '完成数千万元A轮融资，加速产品研发与市场拓展', sort_order: 3, is_active: true },
-  { id: 4, event_date: '2021-04', title_zh: '物联网平台上线', title_en: 'IoT Platform Launched', description_zh: '自主研发的企业级物联网平台正式发布，服务百余家客户', sort_order: 4, is_active: true },
-  { id: 5, event_date: '2022-08', title_zh: '全国门店突破50家', title_en: '50 Stores Nationwide', description_zh: '连锁门店网络覆盖全国主要城市，服务体系全面升级', sort_order: 5, is_active: true },
-  { id: 6, event_date: '2023-11', title_zh: '光储充一体化方案发布', title_en: 'Solar-Storage-Charging Solution Released', description_zh: '推出绿色能源综合解决方案，助力双碳目标实现', sort_order: 6, is_active: true },
-];
-
 export function MilestonesPage() {
   const [milestones, setMilestones] = useState<AdminMilestone[]>([]);
   const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<MilestoneFormValues>();
 
   const loadMilestones = useCallback(async () => {
+    setLoading(true);
     try {
-      if (isDemoMode()) {
-        setMilestones(mockMilestones);
-        setTotal(mockMilestones.length);
-        return;
-      }
       const list = await contentApi.listMilestones();
       setMilestones(list.items);
       setTotal(list.total);
     } catch (error) {
       message.error(getErrorMessage(error));
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -139,12 +128,14 @@ export function MilestonesPage() {
       title="发展历程管理"
       extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>新增里程碑</Button>}
     >
-      <Table
-        columns={columns}
-        dataSource={milestones}
-        rowKey="id"
-        pagination={{ total, showTotal: (t) => `共 ${t} 条`, pageSize: 10 }}
-      />
+      <Spin spinning={loading}>
+        <Table
+          columns={columns}
+          dataSource={milestones}
+          rowKey="id"
+          pagination={{ total, showTotal: (t) => `共 ${t} 条`, pageSize: 10 }}
+        />
+      </Spin>
       <Modal
         title={editingId ? '编辑里程碑' : '新增里程碑'}
         open={modalOpen}

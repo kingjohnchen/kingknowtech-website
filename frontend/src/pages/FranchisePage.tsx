@@ -32,9 +32,36 @@ export function FranchisePage() {
   })
   const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    if (!formData.agree_privacy) return
+    setSubmitting(true)
+    setSubmitError('')
+    try {
+      const res = await fetch('/api/v1/franchise-applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          applicant_name: formData.applicant_name,
+          phone: formData.phone,
+          email: formData.email,
+          city: formData.city,
+          investment_budget: formData.investment_budget,
+          message: formData.message || undefined,
+        }),
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error(err.detail?.[0]?.msg || err.message || '\u63d0\u4ea4\u5931\u8d25')
+      }
+      setSubmitted(true)
+    } catch (err: any) {
+      setSubmitError(err.message || '\u7f51\u7edc\u9519\u8bef\uff0c\u8bf7\u7a0d\u540e\u91cd\u8bd5')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -178,7 +205,8 @@ export function FranchisePage() {
                       <span>我已阅读并同意《隐私协议》和《合作条款》</span>
                     </label>
                   </div>
-                  <button type="submit" className="btn btn-submit">提交申请</button>
+                  {submitError && <div style={{ color: "#ff4d4f", marginBottom: 12, textAlign: "center" }}>{submitError}</div>}
+                  <button type="submit" className="btn btn-submit" disabled={submitting}>{submitting ? "提交中..." : "提交申请"}</button>
                 </form>
               )}
             </div>

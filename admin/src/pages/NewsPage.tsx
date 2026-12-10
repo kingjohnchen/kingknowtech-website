@@ -1,12 +1,11 @@
 import { ImageUpload } from '@/components/ImageUpload';
 import { useCallback, useEffect, useState } from 'react';
-import { Card, Table, Button, Space, Tag, Modal, Form, Input, Select, Switch, message, Popconfirm } from 'antd';
+import { Card, Table, Button, Space, Tag, Modal, Form, Input, Select, Switch, message, Popconfirm, Spin } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import {
   contentApi,
   getErrorMessage,
-  isDemoMode,
   type AdminNews,
   type CategoryOption,
 } from '@/api/content';
@@ -26,35 +25,18 @@ interface NewsFormValues {
   is_published?: boolean;
 }
 
-const mockCategories: CategoryOption[] = [
-  { id: 1, name_zh: '企业新闻', name_en: 'Corporate News' },
-  { id: 2, name_zh: '行业洞察', name_en: 'Industry Insights' },
-  { id: 3, name_zh: '技术动态', name_en: 'Tech Updates' },
-];
-
-const mockNews: NewsRecord[] = [
-  { id: 1, title_zh: '锦囊信息荣获"2026年度优秀数字化转型服务商"', title_en: '', category_id: 1, is_published: true, published_at: '2026-08-15' },
-  { id: 2, title_zh: '成都研发中心正式启用，强化西南区域服务能力', title_en: '', category_id: 3, is_published: true, published_at: '2026-08-10' },
-  { id: 3, title_zh: '2026年中国企业数字化转型趋势洞察', title_en: '', category_id: 2, is_published: true, published_at: '2026-08-05' },
-  { id: 4, title_zh: '锦囊信息与华东理工大学达成产学研战略合作', title_en: '', category_id: 1, is_published: true, published_at: '2026-07-28' },
-  { id: 5, title_zh: '新一代智能化产品家族隆重发布', title_en: '', category_id: 1, is_published: true, published_at: '2026-07-20' },
-];
-
 export function NewsPage() {
   const [news, setNews] = useState<NewsRecord[]>([]);
-  const [categories, setCategories] = useState<CategoryOption[]>(mockCategories);
+  const [categories, setCategories] = useState<CategoryOption[]>([]);
+  const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<NewsFormValues>();
 
   const loadNews = useCallback(async () => {
+    setLoading(true);
     try {
-      if (isDemoMode()) {
-        setNews(mockNews);
-        setCategories(mockCategories);
-        return;
-      }
       const [list, categoryList] = await Promise.all([
         contentApi.listNews(),
         contentApi.getNewsCategories(),
@@ -66,6 +48,8 @@ export function NewsPage() {
       setCategories(categoryList);
     } catch (error) {
       message.error(getErrorMessage(error));
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -154,8 +138,9 @@ export function NewsPage() {
       title="新闻管理"
       extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>发布新闻</Button>}
     >
-      <Table columns={columns} dataSource={news} rowKey="id" pagination={{ pageSize: 10 }} />
-
+      <Spin spinning={loading}>
+        <Table columns={columns} dataSource={news} rowKey="id" pagination={{ pageSize: 10 }} />
+      </Spin>
       <Modal
         title={editingId ? '编辑新闻' : '发布新闻'}
         open={modalOpen}

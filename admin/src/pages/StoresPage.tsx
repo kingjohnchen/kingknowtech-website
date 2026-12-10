@@ -1,12 +1,11 @@
 import { ImageUpload } from '@/components/ImageUpload';
 import { useCallback, useEffect, useState } from 'react';
-import { Card, Table, Button, Space, Tag, Modal, Form, Input, Switch, message, Popconfirm } from 'antd';
+import { Card, Table, Button, Space, Tag, Modal, Form, Input, Switch, message, Popconfirm, Spin } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import {
   contentApi,
   getErrorMessage,
-  isDemoMode,
   type AdminStore,
 } from '@/api/content';
 
@@ -22,32 +21,23 @@ interface StoreFormValues {
   is_active?: boolean;
 }
 
-const mockStores: AdminStore[] = [
-  { id: 1, name: '宁波总部', province: '浙江', city: '宁波', district: '江北区', address: '浙江省宁波市江北区长兴路689弄21号10幢112室', phone: '15858438256', business_hours: '09:00-18:00', is_active: true },
-  { id: 2, name: '北京分公司', province: '北京', city: '北京', district: '海淀区', address: '北京市海淀区中关村软件园二期9号楼', phone: '010-5888-6666', business_hours: '09:00-18:00', is_active: false },
-  { id: 3, name: '成都研发中心', province: '四川', city: '成都', district: '高新区', address: '成都市高新区天府软件园C区12栋', phone: '028-8888-6666', business_hours: '09:00-18:00', is_active: false },
-  { id: 4, name: '杭州分公司', province: '浙江', city: '杭州', district: '余杭区', address: '杭州市余杭区未来科技城海创园5号楼', phone: '0571-8888-6666', business_hours: '09:00-18:00', is_active: false },
-  { id: 5, name: '广州分公司', province: '广东', city: '广州', district: '天河区', address: '广州市天河区珠江新城华夏路10号', phone: '020-8888-6666', business_hours: '09:00-18:00', is_active: false },
-  { id: 6, name: '深圳研发中心', province: '广东', city: '深圳', district: '南山区', address: '深圳市南山区科技园南区科苑南路15号', phone: '0755-8888-6666', business_hours: '09:00-18:00', is_active: false },
-];
-
 export function StoresPage() {
   const [stores, setStores] = useState<AdminStore[]>([]);
+  const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<StoreFormValues>();
 
   const loadStores = useCallback(async () => {
+    setLoading(true);
     try {
-      if (isDemoMode()) {
-        setStores(mockStores);
-        return;
-      }
       const list = await contentApi.listStores();
       setStores(list.items);
     } catch (error) {
       message.error(getErrorMessage(error));
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -140,8 +130,9 @@ export function StoresPage() {
       title="网点管理"
       extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>新增网点</Button>}
     >
-      <Table columns={columns} dataSource={stores} rowKey="id" pagination={{ pageSize: 10 }} />
-
+      <Spin spinning={loading}>
+        <Table columns={columns} dataSource={stores} rowKey="id" pagination={{ pageSize: 10 }} />
+      </Spin>
       <Modal
         title={editingId ? '编辑网点' : '新增网点'}
         open={modalOpen}
