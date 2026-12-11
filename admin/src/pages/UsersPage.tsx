@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Card, Table, Button, Space, Tag, Modal, Form, Input, Select, message, Popconfirm, Spin } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SettingOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import request from '@/utils/request';
 
@@ -12,6 +12,12 @@ interface UserRecord {
   is_active: boolean;
   is_superuser: boolean;
   created_at?: string;
+  roles?: { id: number; name: string; code: string }[];
+}
+interface RoleOption {
+  id: number;
+  name: string;
+  code: string;
 }
 
 export function UsersPage() {
@@ -21,6 +27,12 @@ export function UsersPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm();
+  const [roleModalOpen, setRoleModalOpen] = useState(false);
+  const [roleAssignUserId, setRoleAssignUserId] = useState<number | null>(null);
+  const [roleAssignUserName, setRoleAssignUserName] = useState('');
+  const [roles, setRoles] = useState<RoleOption[]>([]);
+  const [selectedRoleId, setSelectedRoleId] = useState<number | undefined>(undefined);
+  const [roleSubmitting, setRoleSubmitting] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -42,7 +54,18 @@ export function UsersPage() {
     { title: '用户名', dataIndex: 'username' },
     { title: '姓名', dataIndex: 'real_name' },
     { title: '邮箱', dataIndex: 'email' },
-    { title: '超级管理员', dataIndex: 'is_superuser', render: (v: boolean) => v ? <Tag color="gold">是</Tag> : <Tag>否</Tag> },
+    {
+      title: '角色分配',
+      dataIndex: 'roles',
+      render: (_: any, record: UserRecord) => {
+        const roleName = record.roles && record.roles.length > 0 ? record.roles.map(r => r.name).join(', ') : '';
+        return (
+          <Button type="link" size="small" icon={<SettingOutlined />} onClick={() => handleOpenRoleAssign(record)}>
+            {roleName || '分配角色'}
+          </Button>
+        );
+      },
+    },
     { title: '状态', dataIndex: 'is_active', render: (v: boolean) => <Tag color={v ? 'green' : 'red'}>{v ? '启用' : '禁用'}</Tag> },
     {
       title: '操作',
@@ -103,6 +126,41 @@ export function UsersPage() {
     }
   };
 
+  const loadRoles = useCallback(async () => {
+    try {
+      const res: any = await request.get('/roles');
+      setRoles(Array.isArray(res) ? res : (res?.items || []));
+    } catch (error) {
+      console.error('Load roles error:', error);
+    }
+  }, []);
+
+  const handleOpenRoleAssign = async (record: UserRecord) => {
+    setRoleAssignUserId(record.id);
+    setRoleAssignUserName(record.real_name || record.username);
+    setSelectedRoleId(record.roles && record.roles.length > 0 ? record.roles[0].id : undefined);
+    if (roles.length === 0) await loadRoles();
+    setRoleModalOpen(true);
+  };
+
+  const handleSaveRole = async () => {
+    if (!roleAssignUserId || !selectedRoleId) {
+      message.warning('请选择角色');
+      return;
+    }
+    setRoleSubmitting(true);
+    try {
+      await request.put(`/users/${roleAssignUserId}`, { role_ids: [selectedRoleId] });
+      message.success('角色分配成功');
+      setRoleModalOpen(false);
+      await loadUsers();
+    } catch (error) {
+      message.error('角色分配失败');
+    } finally {
+      setRoleSubmitting(false);
+    }
+  };
+
   return (
     <Card title="用户管理" extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => handleOpen()}>新增用户</Button>}>
       <Spin spinning={loading}>
@@ -129,6 +187,14 @@ export function UsersPage() {
             </Select>
           </Form.Item>
         </Form>
+      </Modal>
+      <Modal title={`分配角色 - ${roleAssignUserName}`} open={roleModalOpen} width={400} onOk={handleSaveRole} confirmLoading={roleSubmitting} onCancel={() => setRoleModalOpen(false)}>
+        <div style={{ padding: '16px 0' }}>
+          <label style={{ display: 'block', marginBottom: 8 }}>选择角色</label>
+          <Select style={{ width: '100%' }} placeholder="请选择角色" value={selectedRoleId} onChange={(v) => setSelectedRoleId(v)}>
+            {roles.map(r => <Select.Option key={r.id} value={r.id}>{r.name}</Select.Option>)}
+          </Select>
+        </div>
       </Modal>
     </Card>
   );

@@ -21,6 +21,12 @@ class UserUpdate(BaseModel):
     is_superuser: Optional[bool] = None
     role_ids: Optional[list[int]] = None
 
+class RoleBrief(BaseModel):
+    id: int
+    name: str
+    code: str
+    model_config = {"from_attributes": True}
+
 class UserResponse(BaseModel):
     id: int
     username: str
@@ -29,6 +35,7 @@ class UserResponse(BaseModel):
     avatar: Optional[str] = None
     is_active: bool
     is_superuser: bool
+    roles: list[RoleBrief] = []
     last_login_at: Optional[datetime] = None
     created_at: datetime
     model_config = {"from_attributes": True}

@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, or_
+from sqlalchemy.orm import selectinload
 from typing import Optional
 
 from app.core.database import get_db
@@ -22,7 +23,7 @@ async def list_users(
     db: AsyncSession = Depends(get_db),
     current_user: AdminUser = Depends(require_permission("user:list")),
 ):
-    query = select(AdminUser).where(AdminUser.is_deleted == False)
+    query = select(AdminUser).options(selectinload(AdminUser.roles)).where(AdminUser.is_deleted == False)
 
     if keyword:
         query = query.where(

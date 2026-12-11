@@ -1153,12 +1153,12 @@ table.data-table tr:hover td { background: #FAFAFA; }
       </div>
       <div class="card">
         <table class="data-table">
-          <thead><tr><th>用户名</th><th>姓名</th><th>角色</th><th>状态</th><th>最后登录</th><th>操作</th></tr></thead>
+          <thead><tr><th>用户名</th><th>姓名</th><th>角色分配</th><th>状态</th><th>最后登录</th><th>操作</th></tr></thead>
           <tbody>
-            <tr><td>admin</td><td>系统管理员</td><td><span class="badge badge-danger">超级管理员</span></td><td><span class="badge badge-success">启用</span></td><td>2026-08-26 09:30</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button></td></tr>
-            <tr><td>editor01</td><td>张编辑</td><td><span class="badge badge-info">内容编辑员</span></td><td><span class="badge badge-success">启用</span></td><td>2026-08-25 14:20</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button><button class="btn btn-outline btn-sm btn-danger">删除</button></td></tr>
-            <tr><td>partnership01</td><td>李审核</td><td><span class="badge badge-warning">合作审核员</span></td><td><span class="badge badge-success">启用</span></td><td>2026-08-24 10:15</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button><button class="btn btn-outline btn-sm btn-danger">删除</button></td></tr>
-            <tr><td>store01</td><td>王店长</td><td><span class="badge badge-default">网点管理员</span></td><td><span class="badge badge-default">禁用</span></td><td>2026-08-20 16:45</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button><button class="btn btn-outline btn-sm btn-danger">删除</button></td></tr>
+            <tr><td>admin</td><td>系统管理员</td><td><button class="btn btn-outline btn-sm" onclick="openRoleAssign('admin', '系统管理员', '超级管理员')">分配角色</button></td><td><span class="badge badge-success">启用</span></td><td>2026-08-26 09:30</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button></td></tr>
+            <tr><td>editor01</td><td>张编辑</td><td><button class="btn btn-outline btn-sm" onclick="openRoleAssign('editor01', '张编辑', '内容编辑员')">分配角色</button></td><td><span class="badge badge-success">启用</span></td><td>2026-08-25 14:20</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button><button class="btn btn-outline btn-sm btn-danger">删除</button></td></tr>
+            <tr><td>partnership01</td><td>李审核</td><td><button class="btn btn-outline btn-sm" onclick="openRoleAssign('partnership01', '李审核', '合作审核员')">分配角色</button></td><td><span class="badge badge-success">启用</span></td><td>2026-08-24 10:15</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button><button class="btn btn-outline btn-sm btn-danger">删除</button></td></tr>
+            <tr><td>store01</td><td>王店长</td><td><button class="btn btn-outline btn-sm" onclick="openRoleAssign('store01', '王店长', '网点管理员')">分配角色</button></td><td><span class="badge badge-default">禁用</span></td><td>2026-08-20 16:45</td><td class="table-actions"><button class="btn btn-outline btn-sm">编辑</button><button class="btn btn-outline btn-sm">重置密码</button><button class="btn btn-outline btn-sm btn-danger">删除</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -1391,6 +1391,19 @@ table.data-table tr:hover td { background: #FAFAFA; }
   </div>
 </div>
 
+<!-- Role Assignment Modal -->
+<div class="modal-overlay" id="modalRoleAssign">
+  <div class="modal" style="width:460px;">
+    <div class="modal-header"><h3>分配角色</h3><span class="modal-close" onclick="hideModal('modalRoleAssign')">&times;</span></div>
+    <div class="modal-body">
+      <div class="form-group"><label>用户</label><input type="text" id="roleAssignUser" disabled></div>
+      <div class="form-group"><label>姓名</label><input type="text" id="roleAssignName" disabled></div>
+      <div class="form-group"><label>当前角色</label><input type="text" id="roleAssignCurrent" disabled></div>
+      <div class="form-group"><label>新角色 <span class="req">*</span></label><select id="roleAssignSelect"><option value="">请选择角色</option><option>超级管理员</option><option>内容编辑员</option><option>合作审核员</option><option>网点管理员</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="hideModal('modalRoleAssign')">取消</button><button class="btn btn-primary" onclick="saveRoleAssign()">保存</button></div>
+  </div>
+</div>
 <!-- History Node Modal -->
 <div class="modal-overlay" id="modalHistory">
   <div class="modal" style="width:480px;">
@@ -1451,6 +1464,38 @@ function switchTab(el, tabId) {
   if (target) target.style.display = 'block';
 }
 
+
+// ===== Role Assignment =====
+var currentRoleAssignRow = null;
+function openRoleAssign(username, name, currentRole) {
+  document.getElementById('roleAssignUser').value = username;
+  document.getElementById('roleAssignName').value = name;
+  document.getElementById('roleAssignCurrent').value = currentRole;
+  var sel = document.getElementById('roleAssignSelect');
+  sel.value = '';
+  // Disable super admin option for non-super-admin users is handled by select options
+  showModal('modalRoleAssign');
+}
+function saveRoleAssign() {
+  var newRole = document.getElementById('roleAssignSelect').value;
+  var username = document.getElementById('roleAssignUser').value;
+  // Find the row and update the button text to reflect new role
+  var rows = document.querySelectorAll('#page-users tbody tr');
+  for (var i = 0; i < rows.length; i++) {
+    var cells = rows[i].querySelectorAll('td');
+    if (cells[0] && cells[0].textContent === username) {
+      var btn = cells[2].querySelector('button');
+      if (btn) {
+        // Update onclick with new role
+        var name = document.getElementById('roleAssignName').value;
+        btn.setAttribute('onclick', "openRoleAssign('" + username + "', '" + name + "', '" + newRole + "')");
+      }
+      break;
+    }
+  }
+  hideModal('modalRoleAssign');
+  alert('角色已更新为：' + newRole);
+}
 // ===== Modals =====
 function showModal(id) { document.getElementById(id).classList.add('show'); }
 function hideModal(id) { document.getElementById(id).classList.remove('show'); }
